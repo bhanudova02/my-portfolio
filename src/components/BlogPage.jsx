@@ -8,7 +8,7 @@ export default function BlogPage({ onNavigate }) {
           <p className="inline-flex rounded-xs bg-teal-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-700">
             Blog
           </p>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-zinc-800 mt-4">Latest Shopify Section Insights</h1>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-zinc-800 mt-4">Latest Shopify Section Insights</h1>
           <p className="mt-4 text-sm md:text-base text-zinc-600 max-w-2xl mx-auto">
             Short practical articles on Liquid sections, UI patterns, and custom Shopify implementation.
           </p>

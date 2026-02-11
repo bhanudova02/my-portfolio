@@ -9,7 +9,6 @@ import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton"
 import Footer from "./components/Footer"
 import Header from "./components/Header"
 import Hero from "./components/Hero"
-import TutorialPage from "./components/TutorialPage"
 import TutorialVideoSection from "./components/TutorialVideoSection"
 import { getBlogBySlug } from "./lib/blogs"
 import { getCategoryBySlug } from "./lib/categories"
@@ -79,7 +78,6 @@ function App() {
   const isBlogRoute = pathname === "/blog"
   const isBlogPostRoute = pathname.startsWith("/blog/")
   const isContactRoute = pathname === "/contact"
-  const isTutorialsRoute = pathname === "/tutorials"
   const isCategoryRoute = pathname.startsWith("/categories/")
 
   return (
@@ -106,7 +104,6 @@ function App() {
         </main>
       )}
 
-      {isTutorialsRoute && <TutorialPage />}
       {isBlogRoute && <BlogPage onNavigate={handleNavigate} />}
       {isBlogPostRoute && activeBlogPost && <BlogPostPage post={activeBlogPost} />}
       {isContactRoute && <ContactPage />}

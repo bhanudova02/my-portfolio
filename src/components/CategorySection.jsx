@@ -3,6 +3,7 @@ import { MdOutlineViewCarousel } from "react-icons/md";
 import { TbLayoutNavbar } from "react-icons/tb";
 import { BsGrid } from "react-icons/bs";
 import { RiGalleryLine } from "react-icons/ri";
+import { FiArrowUpRight } from "react-icons/fi";
 import { categories } from "../lib/categories";
 
 export default function CategorySection({ onNavigate }) {
@@ -15,37 +16,37 @@ export default function CategorySection({ onNavigate }) {
     };
 
     return (
-        <div className="bg-gray-white border-b-2 border-gray-100">
-            <div className="py-12 md:py-16  w-[90%] max-w-6xl mx-auto space-y-6">
-
-                {/* Title */}
-                <div className="flex items-center justify-center gap-4">
-                    <hr className="w-full border-gray-200" />
-                    <h2 className="whitespace-nowrap text-gray-700 text-[26px] font-bold">
-                        Categories
-                    </h2>
-                    <hr className="w-full border-gray-200" />
+        <section className="bg-[#f4f7f6] border-b border-gray-200">
+            <div className="py-12 md:py-16 w-[90%] max-w-6xl mx-auto space-y-8">
+                <div className="text-center space-y-3">
+                   
+                    <h2 className="text-gray-800 text-[30px] font-bold">Browse By Section Type</h2>
+                    <p className="text-sm text-zinc-500 max-w-2xl mx-auto">
+                        Pick a category and explore ready-to-use Shopify section demos.
+                    </p>
                 </div>
 
-                {/* Category Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     {categories.map((item, index) => (
                         <button
                             key={index}
                             type="button"
                             onClick={() => onNavigate(`/categories/${item.slug}`)}
-                            className="bg-white shadow-xs px-4 py-8 border border-gray-100 hover:border-green-200 shadow-gray-500 hover:shadow-green-700 rounded-sm transition-all duration-300 cursor-pointer select-none active:scale-105"
+                            className="bg-white px-5 py-5 border border-gray-200 hover:border-teal-300 rounded-xs transition-all duration-200 cursor-pointer select-none text-left"
                         >
-                            <h3 className="text-gray-700 text-base flex items-center justify-center gap-2 font-semibold">
-                                {categoryIcons[item.slug]}
-                                {item.name}
-                            </h3>
+                            <div className="flex items-start justify-between gap-3">
+                                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xs bg-teal-50 text-teal-700">
+                                    {categoryIcons[item.slug]}
+                                </span>
+                                <FiArrowUpRight className="text-zinc-400 text-lg" />
+                            </div>
+                            <h3 className="text-gray-800 text-lg mt-4 font-semibold">{item.name}</h3>
+                            <p className="text-sm text-zinc-500 mt-2 leading-relaxed">{item.description}</p>
+                            <p className="text-sm font-semibold text-teal-700 mt-4">View demos</p>
                         </button>
                     ))}
-
                 </div>
             </div>
-        </div>
+        </section>
     );
 }

@@ -98,11 +98,6 @@ export default function Header({ pathname, onNavigate }) {
             </li>
 
             <li>
-              <button type="button" onClick={() => onNavigate("/tutorials")} className={navItemClass(pathname === "/tutorials")}>
-                <span className={navUnderlineClass(pathname === "/tutorials")}>Tutorials</span>
-              </button>
-            </li>
-            <li>
               <button type="button" onClick={() => onNavigate("/blog")} className={navItemClass(pathname === "/blog")}>
                 <span className={navUnderlineClass(pathname === "/blog")}>Blog</span>
               </button>

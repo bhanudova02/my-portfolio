@@ -26,12 +26,12 @@ export default function Footer() {
               </p>
 
               <div className="mt-6 flex items-center gap-3">
-                <button className="rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-widest hover:border-white/40 hover:text-white transition">
-                  Get Updates
-                </button>
-                <button className="rounded-full bg-white/10 px-4 py-2 text-xs uppercase tracking-widest hover:bg-white/20 hover:text-white transition">
-                  Submit Section
-                </button>
+                <a href="/blog" className="rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-widest hover:border-white/40 hover:text-white transition">
+                  Read Blog
+                </a>
+                <a href="/contact" className="rounded-full bg-white/10 px-4 py-2 text-xs uppercase tracking-widest hover:bg-white/20 hover:text-white transition">
+                  Request Section
+                </a>
               </div>
             </div>
 
@@ -44,9 +44,6 @@ export default function Footer() {
                   </li>
                   <li>
                     <a href="/categories/hero-sections" className="hover:text-white transition cursor-pointer">Categories</a>
-                  </li>
-                  <li>
-                    <a href="/tutorials" className="hover:text-white transition cursor-pointer">Tutorials</a>
                   </li>
                   <li>
                     <a href="/blog" className="hover:text-white transition cursor-pointer">Blog</a>
