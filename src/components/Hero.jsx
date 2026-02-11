@@ -18,7 +18,7 @@ export default function Hero() {
                                 Browse Sections
                             </button>
                             <button className="bg-gray-100 text-zinc-800 px-4 py-2.5 rounded-sm border border-gray-200">
-                                View Code
+                                Contact Us
                             </button>
                         </div>
                     </div>

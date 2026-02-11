@@ -1,5 +1,5 @@
 import { FaTwitter, FaYoutube, FaGithub } from "react-icons/fa";
-import { HiOutlineExternalLink } from "react-icons/hi";
+import { categories } from "../lib/categories";
 
 export default function Footer() {
   return (
@@ -10,7 +10,7 @@ export default function Footer() {
             <div className="lg:pr-6">
               <div className="flex items-center gap-3">
                 <img
-                  src="./shopify _icon.png"
+                  src="/shopify _icon.png"
                   className="w-10"
                   alt="logo"
                 />
@@ -39,22 +39,34 @@ export default function Footer() {
               <div>
                 <h3 className="text-white font-semibold mb-4">Quick Links</h3>
                 <ul className="space-y-2 text-sm">
-                  <li className="hover:text-white transition cursor-pointer">Home</li>
-                  <li className="hover:text-white transition cursor-pointer">Tutorials</li>
-                  <li className="hover:text-white transition cursor-pointer">About</li>
-                  <li className="hover:text-white transition cursor-pointer">Contact</li>
+                  <li>
+                    <a href="/" className="hover:text-white transition cursor-pointer">Home</a>
+                  </li>
+                  <li>
+                    <a href="/categories/hero-sections" className="hover:text-white transition cursor-pointer">Categories</a>
+                  </li>
+                  <li>
+                    <a href="/tutorials" className="hover:text-white transition cursor-pointer">Tutorials</a>
+                  </li>
+                  <li>
+                    <a href="/blog" className="hover:text-white transition cursor-pointer">Blog</a>
+                  </li>
+                  <li>
+                    <a href="/contact" className="hover:text-white transition cursor-pointer">Contact</a>
+                  </li>
                 </ul>
               </div>
 
               <div>
                 <h3 className="text-white font-semibold mb-4">Categories</h3>
                 <ul className="space-y-2 text-sm">
-                  <li className="hover:text-white transition cursor-pointer">Hero Sections</li>
-                  <li className="hover:text-white transition cursor-pointer">Product Layouts</li>
-                  <li className="hover:text-white transition cursor-pointer">Collection UI</li>
-                  <li className="hover:text-white transition cursor-pointer">Navigation</li>
-                  <li className="hover:text-white transition cursor-pointer">Cart Sections</li>
-                  <li className="hover:text-white transition cursor-pointer">Footer Designs</li>
+                  {categories.map((category) => (
+                    <li key={category.slug}>
+                      <a href={`/categories/${category.slug}`} className="hover:text-white transition cursor-pointer">
+                        {category.name}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div className="space-y-6">
