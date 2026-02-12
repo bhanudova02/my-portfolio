@@ -6,13 +6,17 @@ import BlogPage from './components/BlogPage'
 import BlogPostRoutePage from './components/BlogPostRoutePage'
 import CategoryRoutePage from './components/CategoryRoutePage'
 import ContactPage from './components/ContactPage'
+import DashboardAdminLoginPage from './components/DashboardAdminLoginPage'
 import DashboardLoginPage from './components/DashboardLoginPage'
-import DashboardPage from './components/DashboardPage'
 import DashboardProtectedRoute from './components/DashboardProtectedRoute'
 import Header from './components/Header'
 import HomePage from './components/HomePage'
 import Footer from './components/Footer'
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton'
+import CreateAdminPage from './components/dashboard/CreateAdminPage'
+import DashboardHomePage from './components/dashboard/DashboardHomePage'
+import DashboardLayout from './components/dashboard/DashboardLayout'
+import DashboardPlaceholderPage from './components/dashboard/DashboardPlaceholderPage'
 
 function AppShell() {
   const { pathname } = useLocation()
@@ -76,14 +80,15 @@ function AppShell() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/categories/:slug" element={<CategoryRoutePage />} />
         <Route path="/dashboard/login" element={<DashboardLoginPage />} />
-        <Route
-          path="/dashboard/*"
-          element={
-            <DashboardProtectedRoute>
-              <DashboardPage />
-            </DashboardProtectedRoute>
-          }
-        />
+        <Route path="/dashboard/admin-login" element={<DashboardAdminLoginPage />} />
+        <Route element={<DashboardProtectedRoute />}>
+          <Route path="/dashboard" element={<DashboardLayout />}>
+            <Route index element={<DashboardHomePage />} />
+            <Route path="notifications" element={<DashboardPlaceholderPage title="Notifications" />} />
+            <Route path="create-admin" element={<CreateAdminPage />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Route>
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {!isDashboardRoute ? (

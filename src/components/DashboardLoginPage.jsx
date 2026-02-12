@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react"
 import { FcGoogle } from "react-icons/fc"
-import { Navigate, useLocation } from "react-router-dom"
+import { Link, Navigate, useLocation } from "react-router-dom"
 import { isDashboardEmailAllowed } from "../lib/auth"
+import { getAdminSession } from "../lib/adminAuth"
 import { supabase } from "../lib/supabase"
 
 export default function DashboardLoginPage() {
@@ -15,6 +16,15 @@ export default function DashboardLoginPage() {
     let isMounted = true
 
     const checkSession = async () => {
+      const adminSession = getAdminSession()
+      if (adminSession?.id) {
+        if (isMounted) {
+          setIsAuthenticated(true)
+          setIsCheckingAuth(false)
+        }
+        return
+      }
+
       const {
         data: { session },
       } = await supabase.auth.getSession()
@@ -105,6 +115,18 @@ export default function DashboardLoginPage() {
           <FcGoogle size={22} />
           {isRedirecting ? "Redirecting..." : "Continue with Google"}
         </button>
+
+        <div className="flex items-center my-6">
+          <div className="flex-1 h-px bg-gray-200" />
+          <span className="px-3 text-sm text-gray-400">OR</span>
+          <div className="flex-1 h-px bg-gray-200" />
+        </div>
+
+        <div className="text-center">
+          <Link to="/dashboard/admin-login" className="font-medium text-blue-600 hover:text-blue-500">
+            Login as Admin
+          </Link>
+        </div>
 
         {errorMessage ? <p className="text-sm text-red-600 mt-4 text-center">{errorMessage}</p> : null}
 

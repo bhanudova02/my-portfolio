@@ -50,3 +50,58 @@ export async function createCategoryCard(payload) {
   if (error) throw error
   return data
 }
+
+export async function fetchAdmins() {
+  const { data, error } = await supabase
+    .from("dashboard_admins")
+    .select("id, username, permissions, created_at")
+    .order("created_at", { ascending: true })
+  if (error) throw error
+  return data || []
+}
+
+export async function fetchAdminById(id) {
+  const { data, error } = await supabase
+    .from("dashboard_admins")
+    .select("id, username, permissions, created_at")
+    .eq("id", id)
+    .single()
+  if (error) return null
+  return data
+}
+
+export async function fetchAdminWithPasswordByUsername(username) {
+  const { data, error } = await supabase
+    .from("dashboard_admins")
+    .select("id, username, password_hash, permissions, created_at")
+    .eq("username", username)
+    .single()
+  if (error) return null
+  return data
+}
+
+export async function createAdmin(payload) {
+  const { data, error } = await supabase
+    .from("dashboard_admins")
+    .insert(payload)
+    .select("id, username, permissions, created_at")
+    .single()
+  if (error) throw error
+  return data
+}
+
+export async function updateAdmin(id, payload) {
+  const { data, error } = await supabase
+    .from("dashboard_admins")
+    .update(payload)
+    .eq("id", id)
+    .select("id, username, permissions, created_at")
+    .single()
+  if (error) throw error
+  return data
+}
+
+export async function deleteAdmin(id) {
+  const { error } = await supabase.from("dashboard_admins").delete().eq("id", id)
+  if (error) throw error
+}

@@ -1,17 +1,40 @@
 import { useEffect, useState } from "react"
-import { Navigate, useLocation } from "react-router-dom"
+import { Navigate, Outlet, useLocation } from "react-router-dom"
+import { getAdminProfileFromSession } from "../lib/adminAuth"
 import { isDashboardEmailAllowed } from "../lib/auth"
 import { supabase } from "../lib/supabase"
 
-export default function DashboardProtectedRoute({ children }) {
+const ROUTE_PERMISSIONS = {
+  "/dashboard/notifications": "Notifications",
+  "/dashboard/create-admin": "Create Admin",
+}
+
+export default function DashboardProtectedRoute() {
   const location = useLocation()
   const [isCheckingAuth, setIsCheckingAuth] = useState(true)
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [user, setUser] = useState(null)
 
   useEffect(() => {
     let isMounted = true
 
-    const checkSession = async () => {
+    const checkAccess = async () => {
+      const adminUser = await getAdminProfileFromSession()
+      if (adminUser) {
+        if (isMounted) {
+          setUser({
+            id: adminUser.id,
+            displayName: adminUser.username,
+            username: adminUser.username,
+            email: "",
+            avatar: "",
+            isAdmin: true,
+            permissions: adminUser.permissions || [],
+          })
+          setIsCheckingAuth(false)
+        }
+        return
+      }
+
       const {
         data: { session },
       } = await supabase.auth.getSession()
@@ -22,29 +45,29 @@ export default function DashboardProtectedRoute({ children }) {
       }
 
       if (isMounted) {
-        setIsAuthenticated(!!session && isAllowed)
+        if (session && isAllowed) {
+          setUser({
+            id: session.user.id,
+            displayName:
+              session.user.user_metadata?.full_name ||
+              session.user.user_metadata?.name ||
+              session.user.email?.split("@")[0] ||
+              "User",
+            email: session.user.email || "",
+            avatar: session.user.user_metadata?.avatar_url || "",
+            isAdmin: false,
+            permissions: [],
+          })
+        } else {
+          setUser(null)
+        }
         setIsCheckingAuth(false)
       }
     }
 
-    checkSession()
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      const isAllowed = !!session?.user?.email && isDashboardEmailAllowed(session.user.email)
-      if (session && !isAllowed) {
-        await supabase.auth.signOut()
-        setIsAuthenticated(false)
-      } else {
-        setIsAuthenticated(!!session && isAllowed)
-      }
-      setIsCheckingAuth(false)
-    })
-
+    checkAccess()
     return () => {
       isMounted = false
-      subscription.unsubscribe()
     }
   }, [])
 
@@ -56,9 +79,16 @@ export default function DashboardProtectedRoute({ children }) {
     )
   }
 
-  if (!isAuthenticated) {
+  if (!user) {
     return <Navigate to="/dashboard/login" state={{ from: location }} replace />
   }
 
-  return children
+  if (user.isAdmin) {
+    const requiredPermission = ROUTE_PERMISSIONS[location.pathname]
+    if (requiredPermission && !(user.permissions || []).includes(requiredPermission)) {
+      return <Navigate to="/dashboard" replace />
+    }
+  }
+
+  return <Outlet context={{ user }} />
 }
