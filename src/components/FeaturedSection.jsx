@@ -11,7 +11,7 @@ export default function FeaturedSection({
 
     return (
         <div className={`${bgClass} border-b border-gray-200`}>
-            <div className="py-9 sm:py-12 md:py-16 w-[80%] max-w-6xl mx-auto space-y-6 sm:space-y-8">
+            <div className="py-9 sm:py-12 md:py-16 w-[90%] max-w-6xl mx-auto space-y-6 sm:space-y-8">
                 <div className={showTitle ? "block" : "hidden"}>
                     <div className="flex items-center justify-center gap-2 sm:gap-4">
                         <hr className="hidden sm:block w-full text-gray-200" />

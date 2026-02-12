@@ -61,7 +61,7 @@ export default function Modal({ fileName, mainCode, onClose }) {
                     </div>
                 </div>
             ) : null}
-            <div className="w-[40%] bg-white h-[85%] rounded-xs flex flex-col relative">
+            <div className="w-[90%] md:w-[60%] lg:w-[40%] bg-white h-[60%] md:h-[50%] lg:h-[85%] rounded-xs flex flex-col relative">
 
                 <div className="flex justify-between px-4 pb-1.5 pt-2.5 border-b-2 border-zinc-100">
                     <div>
@@ -74,14 +74,14 @@ export default function Modal({ fileName, mainCode, onClose }) {
                                 <div className="px-2 py-2 bg-gray-100 rounded-xs">
                                     <FiClipboard className="text-base text-gray-700" />
                                 </div>
-                                <h1 className="text-[15px] pr-2 font-semibold text-zinc-600 ">{fileName}</h1>
+                                <h1 className="text-[12px] md:text-[15px] pr-2 font-semibold text-zinc-600 ">{fileName}</h1>
                             </div>
                         ) : (
                             <div className="flex items-center gap-2 select-none border border-gray-200 bg-gray-50" title="Copied">
                                 <div className="px-2 py-2 bg-gray-100 rounded-xs">
                                     <BsClipboard2CheckFill className="text-base text-gray-700" />
                                 </div>
-                                <h1 className="text-[15px] pr-2 font-semibold text-zinc-600 ">Copied</h1>
+                                <h1 className="text-[12px] md:text-[15px] pr-2 font-semibold text-zinc-600 ">Copied</h1>
                             </div>
                         )}
                     </div>
@@ -102,7 +102,7 @@ export default function Modal({ fileName, mainCode, onClose }) {
                 </div>
 
                 <div className="border-t-2 border-zinc-100 pt-3 pb-2 px-3">
-                    <div className="flex justify-end items-center gap-2 text-[14px] font-semibold">
+                    <div className="flex justify-end items-center gap-2 text-[12px] md:text-[14px] font-semibold">
                         <button
                             className="bg-gray-100 text-zinc-800 px-4 py-1.5 hover:bg-gray-200 hover:border-gray-300 cursor-pointer active:scale-105 transition-all duration-300 rounded-sm border border-gray-200"
                             onClick={onClose}
@@ -115,11 +115,11 @@ export default function Modal({ fileName, mainCode, onClose }) {
                                     className="bg-zinc-800 text-white px-4 py-1.5 hover:bg-zinc-900 hover:shadow-md cursor-pointer active:scale-105 transition-all duration-300 rounded-sm border border-gray-200"
                                     onClick={() => copyToClipboard(formattedCode, "code")} title="Copy Main Code"
                                 >
-                                    <span className="flex items-center gap-1"><FiClipboard className="text-base text-gray-50" /> Copy Code </span>
+                                    <span className="flex items-center gap-1"><FiClipboard className="text-sm md:text-base text-gray-50" /> Copy Code </span>
                                 </button>
                             ) : (
                                 <button className="bg-zinc-800 text-white px-4 py-1.5 hover:bg-zinc-900 hover:shadow-md cursor-pointer active:scale-105 transition-all duration-300 rounded-sm border border-gray-200">
-                                    <span className="flex items-center gap-1"><BsClipboard2CheckFill className="text-base text-gray-200" />Copied</span>
+                                    <span className="flex items-center gap-1"><BsClipboard2CheckFill className="text-sm md:text-base text-gray-200" />Copied</span>
                                 </button>
                             )}
                         </div>
