@@ -15,7 +15,7 @@ export default function FeaturedSection({
                 <div className={showTitle ? "block" : "hidden"}>
                     <div className="flex items-center justify-center gap-2 sm:gap-4">
                         <hr className="hidden sm:block w-full text-gray-200" />
-                        <h2 className="text-gray-700 text-[27px] sm:text-3xl lg:text-4xl font-bold text-center leading-tight md:whitespace-nowrap">
+                        <h2 className="main-title-size text-gray-700 font-bold text-center leading-tight md:whitespace-nowrap">
                             {title}
                         </h2>
                         <hr className="hidden sm:block w-full text-gray-200" />

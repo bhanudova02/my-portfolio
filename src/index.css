@@ -58,3 +58,23 @@
   border-top-color: #0f766e;
   animation: page-loading-spin 620ms linear infinite;
 }
+
+.main-title-size {
+  font-size: 27px;
+}
+
+@media (min-width: 640px) {
+  .main-title-size {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .main-title-size {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+}
+
+

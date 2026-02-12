@@ -1,4 +1,5 @@
 import { FaTwitter, FaYoutube, FaGithub } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { categories } from "../lib/categories";
 
 export default function Footer() {
@@ -26,12 +27,12 @@ export default function Footer() {
               </p>
 
               <div className="mt-6 flex items-center gap-3">
-                <a href="/blog" className="rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-widest hover:border-white/40 hover:text-white transition">
+                <Link to="/blog" className="rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-widest hover:border-white/40 hover:text-white transition">
                   Read Blog
-                </a>
-                <a href="/contact" className="rounded-full bg-white/10 px-4 py-2 text-xs uppercase tracking-widest hover:bg-white/20 hover:text-white transition">
+                </Link>
+                <Link to="/contact" className="rounded-full bg-white/10 px-4 py-2 text-xs uppercase tracking-widest hover:bg-white/20 hover:text-white transition">
                   Request Section
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -40,16 +41,16 @@ export default function Footer() {
                 <h3 className="text-white font-semibold mb-4">Quick Links</h3>
                 <ul className="space-y-2 text-sm">
                   <li>
-                    <a href="/" className="hover:text-white transition cursor-pointer">Home</a>
+                    <Link to="/" className="hover:text-white transition cursor-pointer">Home</Link>
                   </li>
                   <li>
-                    <a href="/categories/hero-sections" className="hover:text-white transition cursor-pointer">Categories</a>
+                    <Link to="/categories/hero-sections" className="hover:text-white transition cursor-pointer">Categories</Link>
                   </li>
                   <li>
-                    <a href="/blog" className="hover:text-white transition cursor-pointer">Blog</a>
+                    <Link to="/blog" className="hover:text-white transition cursor-pointer">Blog</Link>
                   </li>
                   <li>
-                    <a href="/contact" className="hover:text-white transition cursor-pointer">Contact</a>
+                    <Link to="/contact" className="hover:text-white transition cursor-pointer">Contact</Link>
                   </li>
                 </ul>
               </div>
@@ -59,9 +60,9 @@ export default function Footer() {
                 <ul className="space-y-2 text-sm">
                   {categories.map((category) => (
                     <li key={category.slug}>
-                      <a href={`/categories/${category.slug}`} className="hover:text-white transition cursor-pointer">
+                      <Link to={`/categories/${category.slug}`} className="hover:text-white transition cursor-pointer">
                         {category.name}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

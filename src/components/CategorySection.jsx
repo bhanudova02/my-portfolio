@@ -5,8 +5,10 @@ import { BsGrid } from "react-icons/bs";
 import { RiGalleryLine } from "react-icons/ri";
 import { FiArrowUpRight } from "react-icons/fi";
 import { categories } from "../lib/categories";
+import { useNavigate } from "react-router-dom";
 
-export default function CategorySection({ onNavigate }) {
+export default function CategorySection() {
+    const navigate = useNavigate();
     const categoryIcons = {
         "hero-sections": <LuShieldCheck className="text-2xl" />,
         carousels: <MdOutlineViewCarousel className="text-2xl" />,
@@ -20,7 +22,7 @@ export default function CategorySection({ onNavigate }) {
             <div className="py-12 md:py-16 w-[90%] max-w-6xl mx-auto space-y-8">
                 <div className="text-center space-y-3">
                    
-                    <h2 className="text-gray-800 text-[27px] sm:text-3xl lg:text-4xl font-bold">Browse By Section Type</h2>
+                    <h2 className="main-title-size text-gray-800 font-bold">Browse By Section Type</h2>
                     <p className="text-sm text-zinc-500 max-w-2xl mx-auto">
                         Pick a category and explore ready-to-use Shopify section demos.
                     </p>
@@ -31,7 +33,7 @@ export default function CategorySection({ onNavigate }) {
                         <button
                             key={index}
                             type="button"
-                            onClick={() => onNavigate(`/categories/${item.slug}`)}
+                            onClick={() => navigate(`/categories/${item.slug}`)}
                             className="bg-white px-5 py-5 border border-gray-200 hover:border-teal-300 rounded-xs transition-all duration-200 cursor-pointer select-none text-left"
                         >
                             <div className="flex items-start justify-between gap-3">

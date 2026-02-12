@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function TutorialVideoSection() {
   const tutorialVideoUrl = "PASTE_YOUTUBE_EMBED_URL_HERE";
   const hasVideoUrl = tutorialVideoUrl.startsWith("http");
@@ -6,7 +8,7 @@ export default function TutorialVideoSection() {
     <section className="bg-gray-50 border-b border-gray-200">
       <div className="py-12 md:py-16 w-[90%] max-w-6xl mx-auto space-y-6">
         <div className="text-center">
-          <h2 className="text-[27px] sm:text-3xl lg:text-4xl font-bold text-gray-700">Watch Full Tutorial Video</h2>
+          <h2 className="main-title-size font-bold text-gray-700">Watch Full Tutorial Video</h2>
           <p className="text-sm text-gray-500 mt-2">Step-by-step walkthrough for setup and code copy</p>
         </div>
 
@@ -47,12 +49,12 @@ export default function TutorialVideoSection() {
                 <p className="text-sm text-teal-800 mt-1">
                   Create your own custom design concept, then contact me to build it for your Shopify store.
                 </p>
-                <a
-                  href="/contact"
+                <Link
+                  to="/contact"
                   className="inline-block mt-3 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 px-3 py-1.5 rounded-xs transition-colors"
                 >
                   Create Your Custom Design
-                </a>
+                </Link>
               </div>
             </div>
           </div>

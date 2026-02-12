@@ -7,7 +7,7 @@ export default function ContactPage() {
             <p className="inline-flex rounded-xs bg-teal-100 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-700">
               <span className="mt-1">Contact Us</span>
             </p>
-            <h1 className="text-[27px] sm:text-3xl lg:text-4xl font-extrabold text-zinc-800 mt-4 leading-tight">
+            <h1 className="main-title-size font-extrabold text-zinc-800 mt-4 leading-tight">
               Let&apos;s Build Your
               <br />
               Custom Section

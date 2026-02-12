@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { FiBookOpen, FiChevronDown, FiFolder, FiGrid, FiHome, FiMail, FiMenu, FiX } from "react-icons/fi";
+import { useLocation, useNavigate } from "react-router-dom";
 import { categories } from "../lib/categories";
 
-export default function Header({ pathname, onNavigate }) {
+export default function Header() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const [isMobileMenuVisible, setIsMobileMenuVisible] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -42,6 +45,13 @@ export default function Header({ pathname, onNavigate }) {
   const selectedCategorySlug = pathname.startsWith("/categories/")
     ? pathname.replace("/categories/", "")
     : "";
+  const handleNavigate = (to) => {
+    if (pathname === to) {
+      return;
+    }
+    navigate(to);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const openMobileMenu = () => {
     if (mobileMenuCloseTimeoutRef.current) {
       window.clearTimeout(mobileMenuCloseTimeoutRef.current);
@@ -91,7 +101,7 @@ export default function Header({ pathname, onNavigate }) {
         <button
           type="button"
           onClick={() => {
-            onNavigate("/");
+            handleNavigate("/");
             closeMobileMenu();
           }}
           className="flex items-center gap-1 cursor-pointer"
@@ -106,7 +116,7 @@ export default function Header({ pathname, onNavigate }) {
       <div className="hidden md:flex justify-between items-center w-[90%] mx-auto">
         <button
           type="button"
-          onClick={() => onNavigate("/")}
+          onClick={() => handleNavigate("/")}
           className="flex items-center gap-px cursor-pointer"
         >
           <img src="/shopify _icon.png" width="100%" height="100%" className="w-9 h-full" />
@@ -118,7 +128,7 @@ export default function Header({ pathname, onNavigate }) {
         <div>
           <ul className="flex items-center gap-6 text-[15px] font-semibold">
             <li>
-              <button type="button" onClick={() => onNavigate("/")} className={navItemClass(pathname === "/")}>
+              <button type="button" onClick={() => handleNavigate("/")} className={navItemClass(pathname === "/")}>
                 <span className={navUnderlineClass(pathname === "/")}>Home</span>
               </button>
             </li>
@@ -144,7 +154,7 @@ export default function Header({ pathname, onNavigate }) {
                         key={category.slug}
                         type="button"
                         onClick={() => {
-                          onNavigate(`/categories/${category.slug}`);
+                          handleNavigate(`/categories/${category.slug}`);
                           setIsCategoriesOpen(false);
                         }}
                         className={`w-full text-left px-3.5 py-2 text-sm cursor-pointer transition-colors ${
@@ -170,12 +180,12 @@ export default function Header({ pathname, onNavigate }) {
             </li>
 
             <li>
-              <button type="button" onClick={() => onNavigate("/blog")} className={navItemClass(pathname === "/blog")}>
+              <button type="button" onClick={() => handleNavigate("/blog")} className={navItemClass(pathname === "/blog")}>
                 <span className={navUnderlineClass(pathname === "/blog")}>Blog</span>
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => onNavigate("/contact")} className={navItemClass(pathname === "/contact")}>
+              <button type="button" onClick={() => handleNavigate("/contact")} className={navItemClass(pathname === "/contact")}>
                 <span className={navUnderlineClass(pathname === "/contact")}>Contact</span>
               </button>
             </li>
@@ -203,7 +213,7 @@ export default function Header({ pathname, onNavigate }) {
               <button
                 type="button"
                 onClick={() => {
-                  onNavigate("/");
+                  handleNavigate("/");
                   closeMobileMenu();
                 }}
                 className="flex items-center gap-1 cursor-pointer"
@@ -228,7 +238,7 @@ export default function Header({ pathname, onNavigate }) {
               <button
                 type="button"
                 onClick={() => {
-                  onNavigate("/");
+                  handleNavigate("/");
                   closeMobileMenu();
                 }}
                 className={mobileNavButtonClass(pathname === "/")}
@@ -268,7 +278,7 @@ export default function Header({ pathname, onNavigate }) {
                         key={category.slug}
                         type="button"
                         onClick={() => {
-                          onNavigate(`/categories/${category.slug}`);
+                          handleNavigate(`/categories/${category.slug}`);
                           closeMobileMenu();
                         }}
                         className={mobileCategoryButtonClass(selectedCategorySlug === category.slug)}
@@ -283,7 +293,7 @@ export default function Header({ pathname, onNavigate }) {
               <button
                 type="button"
                 onClick={() => {
-                  onNavigate("/blog");
+                  handleNavigate("/blog");
                   closeMobileMenu();
                 }}
                 className={mobileNavButtonClass(pathname === "/blog")}
@@ -297,7 +307,7 @@ export default function Header({ pathname, onNavigate }) {
               <button
                 type="button"
                 onClick={() => {
-                  onNavigate("/contact");
+                  handleNavigate("/contact");
                   closeMobileMenu();
                 }}
                 className={mobileNavButtonClass(pathname === "/contact")}

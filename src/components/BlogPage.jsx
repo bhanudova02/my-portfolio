@@ -1,6 +1,9 @@
 import { blogPosts } from "../lib/blogs";
+import { useNavigate } from "react-router-dom";
 
-export default function BlogPage({ onNavigate }) {
+export default function BlogPage() {
+  const navigate = useNavigate();
+
   return (
     <main className="bg-gray-50">
       <section>
@@ -8,7 +11,7 @@ export default function BlogPage({ onNavigate }) {
           <p className="inline-flex rounded-xs bg-teal-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-700">
             Blog
           </p>
-          <h1 className="text-[27px] sm:text-3xl lg:text-4xl font-extrabold text-zinc-800 mt-4">Latest Shopify Section Insights</h1>
+          <h1 className="main-title-size font-extrabold text-zinc-800 mt-4">Latest Shopify Section Insights</h1>
           <p className="mt-4 text-sm md:text-base text-zinc-600 max-w-2xl mx-auto">
             Short practical articles on Liquid sections, UI patterns, and custom Shopify implementation.
           </p>
@@ -22,7 +25,7 @@ export default function BlogPage({ onNavigate }) {
               <button
                 key={post.title}
                 type="button"
-                onClick={() => onNavigate(`/blog/${post.slug}`)}
+                onClick={() => navigate(`/blog/${post.slug}`)}
                 className="w-full text-left rounded-xs bg-white p-5 border border-gray-200 cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-4">

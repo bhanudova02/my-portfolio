@@ -1,11 +1,15 @@
 import HeroImg from "../assets/hero.png"
-export default function Hero({ onNavigate }) {
+import { useNavigate } from "react-router-dom"
+
+export default function Hero() {
+    const navigate = useNavigate()
+
     return (
         <div className="bg-gray-50 border-b-2 border-gray-100">
             <div className="grid grid-cols-1 md:grid-cols-2 py-9 md:py-12 w-[90%] max-w-6xl mx-auto gap-8 md:gap-0">
                 <div className="flex justify-center items-center">
                     <div className="space-y-4 text-left">
-                        <div className="w-full max-w-65 sm:max-w-none text-[30px] sm:text-3xl lg:text-4xl font-bold leading-tight break-words space-y-1.5 text-zinc-800">
+                        <div className="main-title-size w-full max-w-65 sm:max-w-none font-bold leading-tight break-words space-y-1.5 text-zinc-800">
                             <h2 className="whitespace-normal">Ready-To-Use</h2>
                             <h2 className="whitespace-normal">Shopify Sections</h2>
                             <h2 className="whitespace-normal">& Liquid Code</h2>
@@ -28,7 +32,7 @@ export default function Hero({ onNavigate }) {
                             </button>
                             <button
                                 type="button"
-                                onClick={() => onNavigate("/contact")}
+                                onClick={() => navigate("/contact")}
                                 className="bg-gray-100 text-zinc-800 px-3 sm:px-4 py-2.5 rounded-sm border border-gray-200 whitespace-nowrap cursor-pointer"
                             >
                                 Contact Us
