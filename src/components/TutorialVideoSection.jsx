@@ -6,7 +6,7 @@ export default function TutorialVideoSection() {
     <section className="bg-gray-50 border-b border-gray-200">
       <div className="py-12 md:py-16 w-[90%] max-w-6xl mx-auto space-y-6">
         <div className="text-center">
-          <h2 className="text-[30px] font-bold text-gray-700">Watch Full Tutorial Video</h2>
+          <h2 className="text-[27px] sm:text-3xl lg:text-4xl font-bold text-gray-700">Watch Full Tutorial Video</h2>
           <p className="text-sm text-gray-500 mt-2">Step-by-step walkthrough for setup and code copy</p>
         </div>
 

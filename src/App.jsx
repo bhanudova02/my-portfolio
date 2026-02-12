@@ -83,7 +83,7 @@ function App() {
   return (
     <>
       {isPageLoading && (
-        <div className="fixed inset-0 z-[70] pointer-events-none page-loading-overlay">
+        <div className="fixed inset-0 z-70 pointer-events-none page-loading-overlay">
           <div className="page-loading-bar" />
           <div className="h-full w-full flex items-center justify-center">
             <div className="page-loading-spinner" />
@@ -97,7 +97,7 @@ function App() {
 
       {isHome && (
         <main>
-          <Hero />
+          <Hero onNavigate={handleNavigate} />
           <FeaturedSection />
           <TutorialVideoSection />
           <CategorySection onNavigate={handleNavigate} />
@@ -115,7 +115,7 @@ function App() {
       {isCategoryRoute && !activeCategory && (
         <main className="bg-gray-50 min-h-[40vh]">
           <div className="w-[90%] max-w-6xl mx-auto py-16">
-            <h1 className="text-3xl font-bold text-zinc-800">Category not found</h1>
+            <h1 className="text-[27px] sm:text-3xl lg:text-4xl font-bold text-zinc-800">Category not found</h1>
             <p className="text-gray-600 mt-3">The selected category does not exist.</p>
             <button
               type="button"
@@ -131,7 +131,7 @@ function App() {
       {isBlogPostRoute && !activeBlogPost && (
         <main className="bg-gray-50 min-h-[40vh]">
           <div className="w-[90%] max-w-6xl mx-auto py-16">
-            <h1 className="text-3xl font-bold text-zinc-800">Blog not found</h1>
+            <h1 className="text-[27px] sm:text-3xl lg:text-4xl font-bold text-zinc-800">Blog not found</h1>
             <p className="text-gray-600 mt-3">The requested article does not exist.</p>
             <button
               type="button"

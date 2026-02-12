@@ -1,30 +1,43 @@
 import HeroImg from "../assets/hero.png"
-export default function Hero() {
+export default function Hero({ onNavigate }) {
     return (
         <div className="bg-gray-50 border-b-2 border-gray-100">
-            <div className="grid grid-cols-2 py-12 w-[90%] max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 py-9 md:py-12 w-[90%] max-w-6xl mx-auto gap-8 md:gap-0">
                 <div className="flex justify-center items-center">
-                    <div className="space-y-4">
-                        <div className="text-5xl font-bold space-y-1.5 text-zinc-800">
-                            <h2>Ready-To-Use</h2>
-                            <h2>Shopify Sections</h2>
-                            <h2>& Liquid Code</h2>
+                    <div className="space-y-4 text-left">
+                        <div className="w-full max-w-65 sm:max-w-none text-[30px] sm:text-3xl lg:text-4xl font-bold leading-tight break-words space-y-1.5 text-zinc-800">
+                            <h2 className="whitespace-normal">Ready-To-Use</h2>
+                            <h2 className="whitespace-normal">Shopify Sections</h2>
+                            <h2 className="whitespace-normal">& Liquid Code</h2>
                         </div>
-                        <div className="text-xl">
+                        <div className="text-base sm:text-lg md:text-xl text-gray-700">
                             <h3>Modern Shopify UI Setions, reusable Liqud snippets and desgin inspiration for developers and store owners</h3>
                         </div>
-                        <div className="font-semibold flex items-center gap-3">
-                            <button className="bg-zinc-800 text-white px-4 py-2.5 rounded-sm border border-gray-200">
+                        <div className="font-semibold flex items-center gap-2 sm:gap-3 justify-start">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    const target = document.getElementById("browse-section-type")
+                                    if (target) {
+                                        target.scrollIntoView({ behavior: "smooth", block: "start" })
+                                    }
+                                }}
+                                className="bg-zinc-800 text-white px-3 sm:px-4 py-2.5 rounded-sm border border-gray-200 whitespace-nowrap cursor-pointer"
+                            >
                                 Browse Sections
                             </button>
-                            <button className="bg-gray-100 text-zinc-800 px-4 py-2.5 rounded-sm border border-gray-200">
+                            <button
+                                type="button"
+                                onClick={() => onNavigate("/contact")}
+                                className="bg-gray-100 text-zinc-800 px-3 sm:px-4 py-2.5 rounded-sm border border-gray-200 whitespace-nowrap cursor-pointer"
+                            >
                                 Contact Us
                             </button>
                         </div>
                     </div>
                 </div>
                 <div className="flex justify-center items-center">
-                    <img src={HeroImg} width="100%" height="100%" alt="Hero" className="w-[80%]" />
+                    <img src={HeroImg} width="100%" height="100%" alt="Hero" className="w-full max-w-[420px] md:w-[80%]" />
                 </div>
             </div>
         </div>

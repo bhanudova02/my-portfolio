@@ -16,11 +16,11 @@ export default function CategorySection({ onNavigate }) {
     };
 
     return (
-        <section className="bg-[#f4f7f6] border-b border-gray-200">
+        <section id="browse-section-type" className="bg-[#f4f7f6] border-b border-gray-200 scroll-mt-24">
             <div className="py-12 md:py-16 w-[90%] max-w-6xl mx-auto space-y-8">
                 <div className="text-center space-y-3">
                    
-                    <h2 className="text-gray-800 text-[30px] font-bold">Browse By Section Type</h2>
+                    <h2 className="text-gray-800 text-[27px] sm:text-3xl lg:text-4xl font-bold">Browse By Section Type</h2>
                     <p className="text-sm text-zinc-500 max-w-2xl mx-auto">
                         Pick a category and explore ready-to-use Shopify section demos.
                     </p>

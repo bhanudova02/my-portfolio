@@ -6,7 +6,7 @@ export default function BlogPostPage({ post }) {
           <p className="inline-flex rounded-xs bg-teal-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-700">
             {post.tag}
           </p>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-zinc-800 mt-4 leading-tight">{post.title}</h1>
+          <h1 className="text-[27px] sm:text-3xl lg:text-4xl font-extrabold text-zinc-800 mt-4 leading-tight">{post.title}</h1>
           <div className="mt-4 flex items-center gap-3 text-sm text-zinc-500">
             <span>{post.date}</span>
             <span>•</span>

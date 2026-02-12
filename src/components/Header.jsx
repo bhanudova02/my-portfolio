@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { FiChevronDown } from "react-icons/fi";
+import { FiBookOpen, FiChevronDown, FiFolder, FiGrid, FiHome, FiMail, FiMenu, FiX } from "react-icons/fi";
 import { categories } from "../lib/categories";
 
 export default function Header({ pathname, onNavigate }) {
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+  const [isMobileMenuVisible, setIsMobileMenuVisible] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileCategoriesOpen, setIsMobileCategoriesOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const mobileMenuCloseTimeoutRef = useRef(null);
+
+  const mobileTransitionMs = 280;
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -15,6 +21,14 @@ export default function Header({ pathname, onNavigate }) {
 
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (mobileMenuCloseTimeoutRef.current) {
+        window.clearTimeout(mobileMenuCloseTimeoutRef.current);
+      }
+    };
   }, []);
 
   const navItemClass = (isActive) =>
@@ -28,10 +42,68 @@ export default function Header({ pathname, onNavigate }) {
   const selectedCategorySlug = pathname.startsWith("/categories/")
     ? pathname.replace("/categories/", "")
     : "";
+  const openMobileMenu = () => {
+    if (mobileMenuCloseTimeoutRef.current) {
+      window.clearTimeout(mobileMenuCloseTimeoutRef.current);
+      mobileMenuCloseTimeoutRef.current = null;
+    }
+
+    setIsMobileMenuVisible(true);
+    window.requestAnimationFrame(() => {
+      setIsMobileMenuOpen(true);
+    });
+  };
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setIsMobileCategoriesOpen(false);
+
+    if (mobileMenuCloseTimeoutRef.current) {
+      window.clearTimeout(mobileMenuCloseTimeoutRef.current);
+    }
+
+    mobileMenuCloseTimeoutRef.current = window.setTimeout(() => {
+      setIsMobileMenuVisible(false);
+    }, mobileTransitionMs);
+  };
+  const mobileNavButtonClass = (isActive) =>
+    `w-full text-left px-4 py-3.5 rounded-md border text-sm font-semibold transition-colors ${
+      isActive
+        ? "border-teal-200 bg-teal-50 text-teal-700"
+        : "border-gray-200 text-gray-700 hover:border-teal-200 hover:bg-teal-50 hover:text-teal-700"
+    }`;
+  const mobileCategoryButtonClass = (isActive) =>
+    `w-full text-left px-4 py-3 rounded-md text-sm transition-colors ${
+      isActive ? "bg-teal-50 text-teal-700 font-semibold" : "text-gray-600 hover:bg-teal-50 hover:text-teal-700"
+    }`;
 
   return (
     <div className="border-b border-gray-100 py-3 px-4">
-      <div className="flex justify-between items-center w-[90%] mx-auto">
+      <div className="flex items-center justify-between md:hidden w-[94%] mx-auto">
+        <button
+          type="button"
+          aria-label="Open menu"
+          onClick={openMobileMenu}
+          className="h-11 w-11 inline-flex items-center justify-center rounded-md border border-gray-200 text-gray-700 hover:text-teal-700 hover:border-teal-200 transition-colors"
+        >
+          <FiMenu className="text-[22px]" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            onNavigate("/");
+            closeMobileMenu();
+          }}
+          className="flex items-center gap-1 cursor-pointer"
+        >
+          <img src="/shopify _icon.png" width="100%" height="100%" className="w-8 h-full" />
+          <h2 className="text-[18px] font-extrabold mt-1 text-gray-700">
+            Section<span className="text-teal-700">Lab</span>
+          </h2>
+        </button>
+      </div>
+
+      <div className="hidden md:flex justify-between items-center w-[90%] mx-auto">
         <button
           type="button"
           onClick={() => onNavigate("/")}
@@ -110,6 +182,135 @@ export default function Header({ pathname, onNavigate }) {
           </ul>
         </div>
       </div>
+
+      {isMobileMenuVisible && (
+        <div className="md:hidden fixed inset-0 z-[60]">
+          <button
+            type="button"
+            aria-label="Close menu overlay"
+            onClick={closeMobileMenu}
+            className={`absolute inset-0 bg-black/35 transition-opacity duration-300 ${
+              isMobileMenuOpen ? "opacity-100" : "opacity-0"
+            }`}
+          />
+
+          <aside
+            className={`absolute left-0 top-0 h-full w-[84%] max-w-[340px] bg-white border-r border-gray-100 shadow-xl p-4 transition-transform duration-300 ease-out ${
+              isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+            }`}
+          >
+            <div className="flex items-center justify-between pb-4 border-b border-gray-100">
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate("/");
+                  closeMobileMenu();
+                }}
+                className="flex items-center gap-1 cursor-pointer"
+              >
+                <img src="/shopify _icon.png" width="100%" height="100%" className="w-8 h-full" />
+                <h2 className="text-[18px] font-extrabold mt-1 text-gray-700">
+                  Section<span className="text-teal-700">Lab</span>
+                </h2>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={closeMobileMenu}
+                className="h-10 w-10 inline-flex items-center justify-center rounded-md border border-gray-200 text-gray-600 hover:text-teal-700 hover:border-teal-200 transition-colors"
+              >
+                <FiX className="text-[20px]" />
+              </button>
+            </div>
+
+            <nav className="mt-5 space-y-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate("/");
+                  closeMobileMenu();
+                }}
+                className={mobileNavButtonClass(pathname === "/")}
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <FiHome className="text-base" />
+                  <span>Home</span>
+                </span>
+              </button>
+
+              <div className="border border-gray-200 rounded-md">
+                <button
+                  type="button"
+                  onClick={() => setIsMobileCategoriesOpen((prev) => !prev)}
+                  className={`w-full px-4 py-3.5 text-sm font-semibold flex items-center justify-between transition-colors ${
+                    pathname.startsWith("/categories/")
+                      ? "text-teal-700 bg-teal-50"
+                      : "text-gray-700 hover:bg-teal-50 hover:text-teal-700"
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <FiGrid className="text-base" />
+                    <span>Categories</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <FiFolder className="text-base opacity-80" />
+                    <FiChevronDown
+                      className={`text-base transition-transform duration-200 ${isMobileCategoriesOpen ? "rotate-180" : ""}`}
+                    />
+                  </span>
+                </button>
+
+                {isMobileCategoriesOpen && (
+                  <div className="px-2.5 pb-2.5 space-y-1.5">
+                    {categories.map((category) => (
+                      <button
+                        key={category.slug}
+                        type="button"
+                        onClick={() => {
+                          onNavigate(`/categories/${category.slug}`);
+                          closeMobileMenu();
+                        }}
+                        className={mobileCategoryButtonClass(selectedCategorySlug === category.slug)}
+                      >
+                        {category.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate("/blog");
+                  closeMobileMenu();
+                }}
+                className={mobileNavButtonClass(pathname === "/blog")}
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <FiBookOpen className="text-base" />
+                  <span>Blog</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate("/contact");
+                  closeMobileMenu();
+                }}
+                className={mobileNavButtonClass(pathname === "/contact")}
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <FiMail className="text-base" />
+                  <span>Contact</span>
+                </span>
+              </button>
+            </nav>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
