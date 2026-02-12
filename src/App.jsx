@@ -4,13 +4,17 @@ import BlogPage from "./components/BlogPage"
 import BlogPostRoutePage from "./components/BlogPostRoutePage"
 import CategoryRoutePage from "./components/CategoryRoutePage"
 import ContactPage from "./components/ContactPage"
+import AdminProtectedRoute from "./components/AdminProtectedRoute"
 import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton"
 import Footer from "./components/Footer"
 import Header from "./components/Header"
 import HomePage from "./components/HomePage"
+import AdminDashboardPage from "./pages/AdminDashboardPage"
+import AdminLoginPage from "./pages/AdminLoginPage"
 
 function App() {
   const { pathname } = useLocation()
+  const isAdminRoute = pathname.startsWith("/admin")
   const [isPageLoading, setIsPageLoading] = useState(false)
   const hasMountedRef = useRef(false)
   const loadingTimeoutRef = useRef(null)
@@ -59,9 +63,11 @@ function App() {
         </div>
       )}
 
-      <header className="sticky top-0 z-50 bg-white">
-        <Header />
-      </header>
+      {!isAdminRoute && (
+        <header className="sticky top-0 z-50 bg-white">
+          <Header />
+        </header>
+      )}
 
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -69,13 +75,25 @@ function App() {
         <Route path="/blog/:slug" element={<BlogPostRoutePage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/categories/:slug" element={<CategoryRoutePage />} />
+        <Route path="/admin" element={<AdminLoginPage />} />
+        <Route
+          path="/admin/dashboard"
+          element={(
+            <AdminProtectedRoute>
+              <AdminDashboardPage />
+            </AdminProtectedRoute>
+          )}
+        />
+        <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <footer>
-        <Footer />
-      </footer>
-      {pathname === "/contact" && <FloatingWhatsAppButton />}
+      {!isAdminRoute && (
+        <footer>
+          <Footer />
+        </footer>
+      )}
+      {!isAdminRoute && pathname === "/contact" && <FloatingWhatsAppButton />}
     </>
   )
 }
