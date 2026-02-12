@@ -13,7 +13,6 @@ import Header from './components/Header'
 import HomePage from './components/HomePage'
 import Footer from './components/Footer'
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton'
-import CreateAdminPage from './components/dashboard/CreateAdminPage'
 import DashboardHomePage from './components/dashboard/DashboardHomePage'
 import DashboardLayout from './components/dashboard/DashboardLayout'
 import DashboardPlaceholderPage from './components/dashboard/DashboardPlaceholderPage'
@@ -85,7 +84,6 @@ function AppShell() {
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<DashboardHomePage />} />
             <Route path="notifications" element={<DashboardPlaceholderPage title="Notifications" />} />
-            <Route path="create-admin" element={<CreateAdminPage />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>
         </Route>

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { FaUser, FaUserCircle } from "react-icons/fa"
 import { LuCheck, LuMenu } from "react-icons/lu"
-import { MdLogout } from "react-icons/md"
+import { MdInfoOutline, MdLogout } from "react-icons/md"
 
 export default function DashboardHeader({ user, mobileNavOpen, setMobileNavOpen, onLogout }) {
   const [profileOpen, setProfileOpen] = useState(false)
@@ -37,15 +37,32 @@ export default function DashboardHeader({ user, mobileNavOpen, setMobileNavOpen,
 
       {profileOpen && (
         <div className="fixed inset-0 z-50" onClick={() => setProfileOpen(false)}>
-          <div className="absolute w-[66%] md:w-[35%] lg:w-[25%] bg-white rounded-lg border border-gray-200 z-30 top-[8.5%] right-3" onClick={(e) => e.stopPropagation()}>
-            <div className="flex justify-between items-center text-xs md:text-sm font-semibold text-gray-800 p-1.5 px-2 m-1.5 bg-gray-100 rounded-md">
-              <div className="flex items-center gap-1">
-                <h2>{user?.displayName || "User"} Profile</h2>
+          <div
+            className="absolute w-[66%] md:w-[35%] lg:w-[25%] bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-950 rounded-lg border border-zinc-800 text-slate-100 z-30 top-[7.5%] right-6 overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative">
+              <div className="absolute -top-8 -right-2 group z-40">
+                <MdInfoOutline className="w-4 h-4 text-slate-400 cursor-help" />
+                <div className="absolute right-0 top-full mt-1 hidden group-hover:block w-48 p-2 bg-zinc-950 border border-zinc-700 rounded-md text-[11px] text-slate-300 shadow-lg">
+                  View and manage your account details here
+                </div>
               </div>
-              <LuCheck />
+              <div className="absolute -right-12 top-2 group z-40">
+                <MdInfoOutline className="w-4 h-4 text-slate-400 cursor-help" />
+                <div className="absolute right-0 top-0 mt-8 hidden group-hover:block w-48 p-2 bg-zinc-950 border border-zinc-700 rounded-md text-[11px] text-slate-300 shadow-lg">
+                  Account settings and information
+                </div>
+              </div>
+              <div className="flex justify-between items-center text-xs md:text-sm font-semibold text-slate-100 p-1.5 px-2 m-1.5 bg-zinc-900/60 border border-zinc-900 rounded-md">
+                <div className="flex items-center gap-1">
+                  <h2>{user?.displayName || "User"} Profile</h2>
+                </div>
+                <LuCheck />
+              </div>
             </div>
 
-            <div className="px-3 pt-1.5 pb-3 text-xs md:text-sm space-y-1.5 text-zinc-700">
+            <div className="px-3 pt-1.5 pb-3 text-xs md:text-sm space-y-1.5 text-slate-200">
               <h6>Name: <span className="font-semibold">{user?.displayName || "User"}</span></h6>
               {user?.email ? <h6>Email: <span className="font-semibold">{user.email}</span></h6> : null}
               {user?.isAdmin ? <h6>Role: <span className="font-semibold">Admin</span></h6> : null}
@@ -54,7 +71,7 @@ export default function DashboardHeader({ user, mobileNavOpen, setMobileNavOpen,
             <button
               type="button"
               onClick={onLogout}
-              className="w-full text-left hover:bg-gray-100 p-1.5 cursor-pointer m-2 border-t border-gray-200 text-gray-600"
+              className="w-full text-left px-4 py-3 cursor-pointer border-t border-zinc-800 text-slate-100 hover:bg-zinc-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-300 rounded-b-lg"
             >
               <span className="flex items-center gap-1 text-[13px] font-bold">
                 <span className="p-1 rounded-md">

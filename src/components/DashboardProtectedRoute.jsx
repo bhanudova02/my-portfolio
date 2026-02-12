@@ -6,7 +6,6 @@ import { supabase } from "../lib/supabase"
 
 const ROUTE_PERMISSIONS = {
   "/dashboard/notifications": "Notifications",
-  "/dashboard/create-admin": "Create Admin",
 }
 
 export default function DashboardProtectedRoute() {
