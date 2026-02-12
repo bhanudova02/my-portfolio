@@ -11,7 +11,7 @@ export default function Footer() {
             <div className="lg:pr-6">
               <div className="flex items-center gap-3">
                 <img
-                  src="/shopify _icon.png"
+                  src="/logo.png"
                   className="w-10"
                   alt="logo"
                 />
