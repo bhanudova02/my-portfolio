@@ -50,7 +50,7 @@ export default function Header() {
       return;
     }
     navigate(to);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
   const openMobileMenu = () => {
     if (mobileMenuCloseTimeoutRef.current) {

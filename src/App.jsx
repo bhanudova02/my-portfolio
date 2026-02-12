@@ -34,7 +34,7 @@ function App() {
       setIsPageLoading(false)
     }, 420)
 
-    window.scrollTo({ top: 0, behavior: "smooth" })
+    window.scrollTo({ top: 0, behavior: "auto" })
   }, [pathname])
 
   useEffect(() => {
