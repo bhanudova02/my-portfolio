@@ -60,21 +60,6 @@
 }
 
 .main-title-size {
-  font-size: 27px;
+  @apply text-[27px] sm:text-3xl sm:leading-9 lg:text-[32px] lg:leading-[1.1];
 }
-
-@media (min-width: 640px) {
-  .main-title-size {
-    font-size: 1.875rem;
-    line-height: 2.25rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .main-title-size {
-    font-size: 32px;
-    line-height: 1.1;
-  }
-}
-
 

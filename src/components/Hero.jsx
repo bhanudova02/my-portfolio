@@ -9,15 +9,15 @@ export default function Hero() {
             <div className="grid grid-cols-1 md:grid-cols-2 py-9 md:py-12 w-[90%] max-w-6xl mx-auto gap-8 md:gap-0">
                 <div className="flex justify-center items-center">
                     <div className="space-y-4 text-left">
-                        <div className="main-title-size w-full max-w-65 sm:max-w-none font-bold leading-tight break-words space-y-1.5 text-zinc-800">
-                            <h2 className="whitespace-normal">Ready-To-Use</h2>
+                        <div className="text-[30px] lg:text-[42px]  w-full max-w-65 sm:max-w-none font-bold leading-tight wrap-break-word space-y-1.5 text-zinc-800">
+                            <h1 className="whitespace-normal">Ready-To-Use</h1>
                             <h2 className="whitespace-normal">Shopify Sections</h2>
-                            <h2 className="whitespace-normal">& Liquid Code</h2>
+                            <h3 className="whitespace-normal">& Liquid Code</h3>
                         </div>
-                        <div className="text-base sm:text-lg md:text-xl text-gray-700">
+                        <div className="text-sm md:text-base lg:text-xl text-gray-700">
                             <h3>Modern Shopify UI Setions, reusable Liqud snippets and desgin inspiration for developers and store owners</h3>
                         </div>
-                        <div className="font-semibold flex items-center gap-2 sm:gap-3 justify-start">
+                        <div className="font-semibold flex items-center gap-2 sm:gap-3 justify-start text-sm md:text-base">
                             <button
                                 type="button"
                                 onClick={() => {
