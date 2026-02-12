@@ -6,6 +6,9 @@ import BlogPage from './components/BlogPage'
 import BlogPostRoutePage from './components/BlogPostRoutePage'
 import CategoryRoutePage from './components/CategoryRoutePage'
 import ContactPage from './components/ContactPage'
+import DashboardLoginPage from './components/DashboardLoginPage'
+import DashboardPage from './components/DashboardPage'
+import DashboardProtectedRoute from './components/DashboardProtectedRoute'
 import Header from './components/Header'
 import HomePage from './components/HomePage'
 import Footer from './components/Footer'
@@ -13,6 +16,7 @@ import FloatingWhatsAppButton from './components/FloatingWhatsAppButton'
 
 function AppShell() {
   const { pathname } = useLocation()
+  const isDashboardRoute = pathname.startsWith('/dashboard')
   const [isPageLoading, setIsPageLoading] = useState(false)
   const hasMountedRef = useRef(false)
   const loadingTimeoutRef = useRef(null)
@@ -60,21 +64,36 @@ function AppShell() {
           </div>
         </div>
       )}
-      <header className="sticky top-0 z-50 bg-white">
-        <Header />
-      </header>
+      {!isDashboardRoute ? (
+        <header className="sticky top-0 z-50 bg-white">
+          <Header />
+        </header>
+      ) : null}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostRoutePage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/categories/:slug" element={<CategoryRoutePage />} />
+        <Route path="/dashboard/login" element={<DashboardLoginPage />} />
+        <Route
+          path="/dashboard/*"
+          element={
+            <DashboardProtectedRoute>
+              <DashboardPage />
+            </DashboardProtectedRoute>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <footer>
-        <Footer />
-      </footer>
-      {pathname === '/contact' && <FloatingWhatsAppButton />}
+      {!isDashboardRoute ? (
+        <>
+          <footer>
+            <Footer />
+          </footer>
+          {pathname === '/contact' && <FloatingWhatsAppButton />}
+        </>
+      ) : null}
     </>
   )
 }

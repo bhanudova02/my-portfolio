@@ -1,14 +1,16 @@
+import { useEffect, useState } from "react";
 import { LuShieldCheck } from "react-icons/lu";
 import { MdOutlineViewCarousel } from "react-icons/md";
 import { TbLayoutNavbar } from "react-icons/tb";
 import { BsGrid } from "react-icons/bs";
 import { RiGalleryLine } from "react-icons/ri";
 import { FiArrowUpRight } from "react-icons/fi";
-import { categories } from "../lib/categories";
 import { useNavigate } from "react-router-dom";
+import { fetchCategories } from "../lib/api";
 
 export default function CategorySection() {
     const navigate = useNavigate();
+    const [categories, setCategories] = useState([]);
     const categoryIcons = {
         "hero-sections": <LuShieldCheck className="text-2xl" />,
         carousels: <MdOutlineViewCarousel className="text-2xl" />,
@@ -16,6 +18,25 @@ export default function CategorySection() {
         grids: <BsGrid className="text-2xl" />,
         gallery: <RiGalleryLine className="text-2xl" />,
     };
+
+    useEffect(() => {
+        let isMounted = true;
+
+        const loadCategories = async () => {
+            try {
+                const data = await fetchCategories();
+                if (isMounted) setCategories(data);
+            } catch {
+                if (isMounted) setCategories([]);
+            }
+        };
+
+        loadCategories();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     return (
         <section id="browse-section-type" className="bg-[#f4f7f6] border-b border-gray-200 scroll-mt-24">

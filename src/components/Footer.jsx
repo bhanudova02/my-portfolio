@@ -1,8 +1,30 @@
+import { useEffect, useState } from "react";
 import { FaGithub, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { categories } from "../lib/categories";
+import { fetchCategories } from "../lib/api";
 
 export default function Footer() {
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadCategories = async () => {
+      try {
+        const data = await fetchCategories();
+        if (isMounted) setCategories(data);
+      } catch {
+        if (isMounted) setCategories([]);
+      }
+    };
+
+    loadCategories();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const socialLinks = [
     { name: "WhatsApp", icon: <FaWhatsapp />, href: import.meta.env.VITE_SOCIAL_WHATSAPP || "#" },
     { name: "Instagram", icon: <FaInstagram />, href: import.meta.env.VITE_SOCIAL_INSTAGRAM || "#" },
