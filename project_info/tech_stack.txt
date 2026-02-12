@@ -1,0 +1,49 @@
+TECH STACK DOCUMENT - SECTIONLAB
+
+1) CORE FRONTEND STACK
+- React 19.2.0
+- React DOM 19.2.0
+- Vite 7.2.4
+
+2) STYLING
+- Tailwind CSS 4.1.18
+- @tailwindcss/vite 4.1.18
+
+3) UI / ICONS
+- react-icons 5.5.0
+
+4) CODE QUALITY
+- ESLint 9.39.1
+- @eslint/js 9.39.1
+- eslint-plugin-react-hooks 7.0.1
+- eslint-plugin-react-refresh 0.4.24
+- globals 16.5.0
+
+5) BUILD / DEV TOOLING
+- @vitejs/plugin-react 5.1.1
+- ESM project type ("type": "module")
+
+6) PROJECT SCRIPTS
+- npm run dev -> starts Vite development server
+- npm run build -> creates production build in dist/
+- npm run preview -> previews production build locally
+- npm run lint -> runs ESLint across project
+
+7) APPLICATION ARCHITECTURE (CURRENT)
+- SPA-style React app with manual routing via History API (no react-router currently).
+- Data-driven UI using local static data files in src/lib/.
+- Tailwind utility classes for responsive layout and visual styling.
+
+8) KEY SOURCE FILES
+- package.json
+- vite.config.js
+- src/main.jsx
+- src/App.jsx
+- src/index.css
+- src/lib/data.js
+- src/lib/categories.js
+- src/lib/blogs.js
+
+9) CURRENT DEPLOYMENT READINESS NOTES
+- Build pipeline is ready for static frontend deployment.
+- Contact form and lead capture are UI-only right now (no backend integration).

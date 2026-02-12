@@ -1,0 +1,60 @@
+BUSINESS REQUIREMENTS DOCUMENT - SECTIONLAB
+
+1) PRODUCT GOAL
+SectionLab should help Shopify developers/store owners quickly find reusable section ideas and Liquid snippets, while generating custom Shopify section development leads.
+
+2) PRIMARY BUSINESS OBJECTIVES
+- Showcase quality prebuilt section demos to build trust.
+- Reduce implementation effort by offering copy-ready code patterns.
+- Convert visitors into inquiries for custom Shopify section work.
+
+3) TARGET USERS
+- Shopify developers
+- Shopify store owners
+- Freelancers/agencies implementing theme customization
+
+4) CORE USER VALUE
+- Faster section discovery by category
+- Faster implementation through code/file copy flow
+- Practical learning via blog/tutorial content
+- Easy contact path for custom section requests
+
+5) FUNCTIONAL BUSINESS REQUIREMENTS
+- Home page must clearly present value proposition.
+- Users must browse section demos by categories.
+- Users must open a section modal and copy file name/code.
+- Users must access educational content (blog/tutorial guidance).
+- Users must be able to submit/request custom section service.
+- WhatsApp/direct contact option should exist for faster conversion.
+
+6) CONVERSION FUNNEL REQUIREMENT
+- Entry: Home page
+- Engagement: Categories + Featured demos + Blog/Tutorial
+- Intent: Code copy / solution exploration
+- Conversion: Contact form submission or WhatsApp click
+
+7) CONTENT REQUIREMENTS
+- Maintain category taxonomy (hero, carousels, headers, grids, gallery).
+- Keep demo cards with meaningful titles, file names, and Liquid snippets.
+- Publish helpful short-form blog posts around Shopify sections.
+- Keep contact copy focused on custom section outcomes.
+
+8) QUALITY / UX REQUIREMENTS
+- Responsive experience on desktop and mobile.
+- Clear, simple navigation among Home/Categories/Blog/Contact.
+- Quick perceived page transitions.
+- Minimal friction for copying code and taking action.
+
+9) CURRENT GAP VS BUSINESS NEED
+- Contact form lacks live backend/CRM integration.
+- Tutorial video is placeholder and should be real instructional content.
+- Some CTA/navigation links need final wiring.
+- Demo snippets should be replaced with production-ready section-specific code.
+- Social/contact channels should use real business endpoints.
+
+10) IMPLEMENTATION PRIORITY FOR BUSINESS IMPACT
+1. Lead capture integration (contact + tracking).
+2. Real demo content (actual Liquid snippets per section).
+3. Real tutorial video + guided onboarding.
+4. CTA/link completion and copy polish.
+5. Analytics to measure conversion rates.
