@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { FiBookOpen, FiChevronDown, FiFolder, FiGrid, FiHome, FiMail, FiMenu, FiX } from "react-icons/fi";
+import { FiBookOpen, FiChevronDown, FiFolder, FiGrid, FiHome, FiMail, FiX } from "react-icons/fi";
+import { HiOutlineBars3 } from "react-icons/hi2";
 import { useLocation, useNavigate } from "react-router-dom";
 import { categories } from "../lib/categories";
 
@@ -76,13 +77,13 @@ export default function Header() {
     }, mobileTransitionMs);
   };
   const mobileNavButtonClass = (isActive) =>
-    `w-full text-left px-4 py-3.5 rounded-md border text-sm font-semibold transition-colors ${
+    `w-full text-left px-3.5 py-3 rounded-md border text-sm font-semibold transition-colors ${
       isActive
         ? "border-teal-200 bg-teal-50 text-teal-700"
         : "border-gray-200 text-gray-700 hover:border-teal-200 hover:bg-teal-50 hover:text-teal-700"
     }`;
   const mobileCategoryButtonClass = (isActive) =>
-    `w-full text-left px-4 py-3 rounded-md text-sm transition-colors ${
+    `w-full text-left px-3.5 py-2.5 rounded-md text-sm transition-colors ${
       isActive ? "bg-teal-50 text-teal-700 font-semibold" : "text-gray-600 hover:bg-teal-50 hover:text-teal-700"
     }`;
 
@@ -93,9 +94,9 @@ export default function Header() {
           type="button"
           aria-label="Open menu"
           onClick={openMobileMenu}
-          className="h-11 w-11 inline-flex items-center justify-center rounded-md border border-gray-200 text-gray-700 hover:text-teal-700 hover:border-teal-200 transition-colors"
+          className="h-10 w-10 inline-flex items-center justify-center rounded-md border border-gray-200 text-gray-700 hover:text-teal-700 hover:border-teal-200 transition-colors"
         >
-          <FiMenu className="text-[22px]" />
+          <HiOutlineBars3 className="text-[18px]" />
         </button>
 
         <button
@@ -107,7 +108,7 @@ export default function Header() {
           className="flex items-center gap-1 cursor-pointer"
         >
           <img src="/shopify _icon.png" width="100%" height="100%" className="w-8 h-full" />
-          <h2 className="text-[18px] font-extrabold mt-1 text-gray-700">
+          <h2 className="text-[19px] font-extrabold mt-1 text-gray-700">
             Section<span className="text-teal-700">Lab</span>
           </h2>
         </button>
@@ -219,7 +220,7 @@ export default function Header() {
                 className="flex items-center gap-1 cursor-pointer"
               >
                 <img src="/shopify _icon.png" width="100%" height="100%" className="w-8 h-full" />
-                <h2 className="text-[18px] font-extrabold mt-1 text-gray-700">
+                <h2 className="text-[19px] font-extrabold mt-1 text-gray-700">
                   Section<span className="text-teal-700">Lab</span>
                 </h2>
               </button>
@@ -228,9 +229,9 @@ export default function Header() {
                 type="button"
                 aria-label="Close menu"
                 onClick={closeMobileMenu}
-                className="h-10 w-10 inline-flex items-center justify-center rounded-md border border-gray-200 text-gray-600 hover:text-teal-700 hover:border-teal-200 transition-colors"
+                className="h-9 w-9 inline-flex items-center justify-center rounded-md border border-gray-200 text-gray-600 hover:text-teal-700 hover:border-teal-200 transition-colors"
               >
-                <FiX className="text-[20px]" />
+                <FiX className="text-[18px]" />
               </button>
             </div>
 
@@ -244,7 +245,7 @@ export default function Header() {
                 className={mobileNavButtonClass(pathname === "/")}
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <FiHome className="text-base" />
+                  <FiHome className="text-[15px]" />
                   <span>Home</span>
                 </span>
               </button>
@@ -253,20 +254,20 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => setIsMobileCategoriesOpen((prev) => !prev)}
-                  className={`w-full px-4 py-3.5 text-sm font-semibold flex items-center justify-between transition-colors ${
+                  className={`w-full px-3.5 py-3 text-sm font-semibold flex items-center justify-between transition-colors ${
                     pathname.startsWith("/categories/")
                       ? "text-teal-700 bg-teal-50"
                       : "text-gray-700 hover:bg-teal-50 hover:text-teal-700"
                   }`}
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <FiGrid className="text-base" />
+                    <FiGrid className="text-[15px]" />
                     <span>Categories</span>
                   </span>
                   <span className="inline-flex items-center gap-2">
-                    <FiFolder className="text-base opacity-80" />
+                    <FiFolder className="text-[15px] opacity-80" />
                     <FiChevronDown
-                      className={`text-base transition-transform duration-200 ${isMobileCategoriesOpen ? "rotate-180" : ""}`}
+                      className={`text-[15px] transition-transform duration-200 ${isMobileCategoriesOpen ? "rotate-180" : ""}`}
                     />
                   </span>
                 </button>
@@ -299,7 +300,7 @@ export default function Header() {
                 className={mobileNavButtonClass(pathname === "/blog")}
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <FiBookOpen className="text-base" />
+                  <FiBookOpen className="text-[15px]" />
                   <span>Blog</span>
                 </span>
               </button>
@@ -313,7 +314,7 @@ export default function Header() {
                 className={mobileNavButtonClass(pathname === "/contact")}
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <FiMail className="text-base" />
+                  <FiMail className="text-[15px]" />
                   <span>Contact</span>
                 </span>
               </button>
