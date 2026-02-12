@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { FaUserCircle } from "react-icons/fa"
+import { FaUser, FaUserCircle } from "react-icons/fa"
 import { LuCheck, LuMenu } from "react-icons/lu"
 import { MdLogout } from "react-icons/md"
 
@@ -25,11 +25,13 @@ export default function DashboardHeader({ user, mobileNavOpen, setMobileNavOpen,
 
       <button
         onClick={() => setProfileOpen((prev) => !prev)}
-        title={profileOpen ? "Close profile panel" : "Open profile panel"}
-        className={`flex items-center gap-2 px-2 py-1 rounded-md bg-white/5 backdrop-blur-sm text-white shadow-sm shadow-black/40 transition-all duration-300 active:scale-95 ${profileOpen ? "border-zinc-600" : ""
-          }`}
+        className={`flex items-center gap-1.5 px-1.5 py-1 bg-white/5 shadow-sm border border-gray-800 hover:border-gray-600 transition-all duration-300 cursor-pointer rounded-md select-none active:scale-[0.97] active:bg-gray-700
+                    ${profileOpen ? "border-zinc-700" : ""}
+                `}
       >
-        <FaUserCircle className="text-2xl" />
+        <div className='bg-blue-500 p-1.5 rounded-md'>
+          <FaUser className='w-3 h-3 text-white' />
+        </div>
         <span className="text-[12px] font-semibold tracking-wide">Profile</span>
       </button>
 
