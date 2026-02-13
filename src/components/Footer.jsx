@@ -1,36 +1,8 @@
-import { useEffect, useState } from "react";
-import { FaGithub, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaTwitter, FaYoutube, FaGithub } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { fetchCategories } from "../lib/api";
+import { categories } from "../lib/categories";
 
 export default function Footer() {
-  const [categories, setCategories] = useState([]);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const loadCategories = async () => {
-      try {
-        const data = await fetchCategories();
-        if (isMounted) setCategories(data);
-      } catch {
-        if (isMounted) setCategories([]);
-      }
-    };
-
-    loadCategories();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  const socialLinks = [
-    { name: "WhatsApp", icon: <FaWhatsapp />, href: import.meta.env.VITE_SOCIAL_WHATSAPP || "#" },
-    { name: "Instagram", icon: <FaInstagram />, href: import.meta.env.VITE_SOCIAL_INSTAGRAM || "#" },
-    { name: "GitHub", icon: <FaGithub />, href: import.meta.env.VITE_SOCIAL_GITHUB || "#" },
-  ];
-
   return (
     <footer className="w-full bg-linear-to-r from-[#1f232a] via-[#1c2127] to-[#1f232a] text-gray-300">
       <div className="border-t border-white/10">
@@ -99,20 +71,26 @@ export default function Footer() {
                 <div>
                   <h3 className="text-white font-semibold mb-4">Follow Us</h3>
                   <div className="space-y-3 text-sm">
-                    {socialLinks.map((social) => (
-                      <a
-                        key={social.name}
-                        href={social.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-3 hover:text-white transition cursor-pointer"
-                      >
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-                          {social.icon}
-                        </span>
-                        {social.name}
-                      </a>
-                    ))}
+                    <div className="flex items-center gap-3 hover:text-white transition cursor-pointer">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+                        <FaTwitter />
+                      </span>
+                      Twitter
+                    </div>
+
+                    <div className="flex items-center gap-3 hover:text-white transition cursor-pointer">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+                        <FaYoutube />
+                      </span>
+                      Youtube
+                    </div>
+
+                    <div className="flex items-center gap-3 hover:text-white transition cursor-pointer">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+                        <FaGithub />
+                      </span>
+                      GitHub
+                    </div>
                   </div>
                 </div>
 

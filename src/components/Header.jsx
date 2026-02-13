@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FiBookOpen, FiChevronDown, FiFolder, FiGrid, FiHome, FiMail, FiX } from "react-icons/fi";
 import { HiOutlineBars3 } from "react-icons/hi2";
 import { useLocation, useNavigate } from "react-router-dom";
-import { fetchCategories } from "../lib/api";
+import { categories } from "../lib/categories";
 
 export default function Header() {
   const { pathname } = useLocation();
@@ -11,7 +11,6 @@ export default function Header() {
   const [isMobileMenuVisible, setIsMobileMenuVisible] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileCategoriesOpen, setIsMobileCategoriesOpen] = useState(false);
-  const [categories, setCategories] = useState([]);
   const dropdownRef = useRef(null);
   const mobileMenuCloseTimeoutRef = useRef(null);
 
@@ -26,25 +25,6 @@ export default function Header() {
 
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const loadCategories = async () => {
-      try {
-        const data = await fetchCategories();
-        if (isMounted) setCategories(data);
-      } catch {
-        if (isMounted) setCategories([]);
-      }
-    };
-
-    loadCategories();
-
-    return () => {
-      isMounted = false;
-    };
   }, []);
 
   useEffect(() => {
