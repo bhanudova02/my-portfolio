@@ -1,0 +1,579 @@
+export const Custom_Hero_Banner = `
+    {% assign section_id = section.id %}
+
+{%- style -%}
+.hero-banner-{{ section_id }} {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: {{ section.settings.bg_color }};
+  z-index: 1; /* Lower container z-index */
+}
+
+.hero-slider-{{ section_id }} {
+  display: flex;
+  transition: transform 500ms ease-in-out;
+  touch-action: pan-y;
+  height: {% if section.settings.image_1 == blank and section.settings.image_2 == blank and section.settings.image_3 == blank %}400px{% elsif section.settings.full_height_mobile %}100%{% else %}{{ section.settings.image_height_mobile }}px{% endif %};
+}
+
+@media (min-width: 750px) {
+  .hero-slider-{{ section_id }} {
+    height: {% if section.settings.image_1 == blank and section.settings.image_2 == blank and section.settings.image_3 == blank %}400px{% elsif section.settings.full_height_tablet %}100%{% else %}{{ section.settings.image_height_tablet }}px{% endif %};
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-slider-{{ section_id }} {
+    height: {% if section.settings.image_1 == blank and section.settings.image_2 == blank and section.settings.image_3 == blank %}400px{% elsif section.settings.full_height_desktop %}100%{% else %}{{ section.settings.image_height_desktop }}px{% endif %};
+  }
+}
+
+.hero-slide-{{ section_id }} {
+  min-width: 100%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hero-slide-{{ section_id }} img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+/* SKELETON UI */
+.hero-sk-wrapper-{{ section_id }} {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.sk-pulse-{{ section_id }} {
+  background: #e0e0e0;
+  border-radius: 4px;
+  animation: heroSkPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes heroSkPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ARROW NAVIGATION - REDUCED Z-INDEX */
+.hero-nav-{{ section_id }} {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5; /* Reduced from 10 to avoid dominating header */
+  padding: 8px;
+  transition: background 0.3s;
+}
+
+.hero-nav-{{ section_id }} svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  width: {{ section.settings.arrow_size_mobile }}px;
+  height: {{ section.settings.arrow_size_mobile }}px;
+}
+
+@media (min-width: 750px) {
+  .hero-nav-{{ section_id }} svg { width: {{ section.settings.arrow_size_tablet }}px; height: {{ section.settings.arrow_size_tablet }}px; }
+}
+
+@media (min-width: 1024px) {
+  .hero-nav-{{ section_id }} svg { width: {{ section.settings.arrow_size_desktop }}px; height: {{ section.settings.arrow_size_desktop }}px; }
+}
+
+.prev-{{ section_id }} { left: 15px; }
+.next-{{ section_id }} { right: 15px; }
+
+/* PROGRESS DOTS */
+.hero-dots-{{ section_id }} {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  z-index: 5; /* Reduced to match arrows */
+}
+
+.hero-dot-{{ section_id }} {
+  height: 6px;
+  width: 6px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.3);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-dot-{{ section_id }}.active { width: 20px; }
+
+.progress-bar-{{ section_id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.active .progress-bar-{{ section_id }} {
+  animation: fillProgress-{{ section_id }} {{ section.settings.auto_time }}s linear forwards;
+}
+
+@keyframes fillProgress-{{ section_id }} {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+{%- endstyle -%}
+
+<div class="hero-banner-{{ section_id }}" data-auto-time="{{ section.settings.auto_time }}">
+  <div class="hero-slider-{{ section_id }}" id="Slider-{{ section_id }}">
+    
+    {%- liquid
+      assign images_count = 0
+      if section.settings.image_1 != blank
+        assign images_count = images_count | plus: 1
+      endif
+      if section.settings.image_2 != blank
+        assign images_count = images_count | plus: 1
+      endif
+      if section.settings.image_3 != blank
+        assign images_count = images_count | plus: 1
+      endif
+    -%}
+
+    {% if images_count > 0 %}
+      <div class="hero-slide-{{ section_id }} clone">
+         {% if section.settings.image_3 != blank %}
+           {{ section.settings.image_3 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}
+         {% elsif section.settings.image_2 != blank %}
+           {{ section.settings.image_2 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}
+         {% else %}
+           {{ section.settings.image_1 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}
+         {% endif %}
+      </div>
+
+      {% if section.settings.image_1 != blank %}<div class="hero-slide-{{ section_id }}">{{ section.settings.image_1 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}</div>{% endif %}
+      {% if section.settings.image_2 != blank %}<div class="hero-slide-{{ section_id }}">{{ section.settings.image_2 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}</div>{% endif %}
+      {% if section.settings.image_3 != blank %}<div class="hero-slide-{{ section_id }}">{{ section.settings.image_3 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}</div>{% endif %}
+
+      <div class="hero-slide-{{ section_id }} clone">
+        {% if section.settings.image_1 != blank %}
+          {{ section.settings.image_1 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="hero-slide-{{ section_id }}">
+        <div class="hero-sk-wrapper-{{ section_id }}">
+           <div class="sk-pulse-{{ section_id }}" style="width: 70%; height: 30px;"></div>
+           <div class="sk-pulse-{{ section_id }}" style="width: 50%; height: 15px;"></div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if images_count > 1 %}
+    <button class="hero-nav-{{ section_id }} prev-{{ section_id }}" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="hero-nav-{{ section_id }} next-{{ section_id }}" aria-label="Next">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="hero-dots-{{ section_id }}">
+      {% for i in (1..images_count) %}
+        <button class="hero-dot-{{ section_id }}{% if forloop.first %} active{% endif %}" data-index="{{ i }}">
+          <div class="progress-bar-{{ section_id }}"></div>
+        </button>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.querySelector('.hero-banner-{{ section_id }}');
+  if (!container) return;
+  const slider = container.querySelector('#Slider-{{ section_id }}');
+  const dots = container.querySelectorAll('.hero-dot-{{ section_id }}');
+  const totalRealSlides = {{ images_count }};
+  if (totalRealSlides <= 1) return;
+
+  let currentIndex = 1;
+  let isAnimating = false;
+  const autoTime = {{ section.settings.auto_time }} * 1000;
+  let autoSlide;
+
+  function updateSlider(animate = true) {
+    slider.style.transition = animate ? "transform 500ms ease-in-out" : "none";
+    slider.style.transform = "translateX(-" + (currentIndex * 100) + "%)";
+    
+    let activeDotIndex = currentIndex - 1;
+    if (currentIndex === totalRealSlides + 1) activeDotIndex = 0;
+    if (currentIndex === 0) activeDotIndex = totalRealSlides - 1;
+
+    dots.forEach((dot, idx) => {
+      dot.classList.remove('active');
+      if (idx === activeDotIndex) {
+        void dot.offsetWidth; 
+        dot.classList.add('active');
+      }
+    });
+  }
+
+  function next() { if (!isAnimating) { isAnimating = true; currentIndex++; updateSlider(); } }
+  function prev() { if (!isAnimating) { isAnimating = true; currentIndex--; updateSlider(); } }
+
+  slider.addEventListener('transitionend', () => {
+    if (currentIndex === totalRealSlides + 1) { currentIndex = 1; updateSlider(false); }
+    else if (currentIndex === 0) { currentIndex = totalRealSlides; updateSlider(false); }
+    isAnimating = false;
+  });
+
+  container.querySelector('.next-{{ section_id }}')?.addEventListener('click', () => { next(); resetAuto(); });
+  container.querySelector('.prev-{{ section_id }}')?.addEventListener('click', () => { prev(); resetAuto(); });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => { currentIndex = parseInt(dot.dataset.index); updateSlider(); resetAuto(); });
+  });
+
+  function startAuto() { autoSlide = setInterval(next, autoTime); }
+  function resetAuto() { clearInterval(autoSlide); startAuto(); }
+  startAuto();
+});
+</script>
+
+{% schema %}
+{
+  "name": "Hero Banner Slider",
+  "settings": [
+    { "type": "header", "content": "Images" },
+    { "type": "image_picker", "id": "image_1", "label": "Image 1" },
+    { "type": "image_picker", "id": "image_2", "label": "Image 2" },
+    { "type": "image_picker", "id": "image_3", "label": "Image 3" },
+    { "type": "header", "content": "Desktop Height" },
+    { "type": "checkbox", "id": "full_height_desktop", "label": "Full Height (100%)", "default": false },
+    { "type": "range", "id": "image_height_desktop", "label": "Height (px)", "min": 300, "max": 800, "step": 10, "default": 600 },
+    { "type": "header", "content": "Tablet Height" },
+    { "type": "checkbox", "id": "full_height_tablet", "label": "Full Height (100%)", "default": false },
+    { "type": "range", "id": "image_height_tablet", "label": "Height (px)", "min": 300, "max": 800, "step": 10, "default": 500 },
+    { "type": "header", "content": "Mobile Height" },
+    { "type": "checkbox", "id": "full_height_mobile", "label": "Full Height (100%)", "default": false },
+    { "type": "range", "id": "image_height_mobile", "label": "Height (px)", "min": 200, "max": 600, "step": 10, "default": 400 },
+    { "type": "header", "content": "Arrow Navigation" },
+    { "type": "range", "id": "arrow_size_mobile", "label": "Mobile Arrow Size", "min": 2, "max": 40, "step": 1, "default": 14 },
+    { "type": "range", "id": "arrow_size_tablet", "label": "Tablet Arrow Size", "min": 2, "max": 40, "step": 1, "default": 16 },
+    { "type": "range", "id": "arrow_size_desktop", "label": "Desktop Arrow Size", "min": 2, "max": 40, "step": 1, "default": 20 },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#f8f6f6" },
+    { "type": "range", "id": "auto_time", "label": "Auto Slide (Sec)", "min": 2, "max": 10, "default": 4 }
+  ],
+  "presets": [{ "name": "Hero Banner Slider" }]
+}
+{% endschema %}
+`
+
+
+
+export const Announcement_Bar_Slider = `
+{% assign section_id = section.id %}
+
+{%- style -%}
+.ai-announcement-bar-{{ section_id }} {
+  width: 100%;
+  background: {{ section.settings.bg_color }};
+  color: {{ section.settings.text_color }};
+  position: relative;
+  overflow: hidden;
+  {% if section.settings.show_border %}
+    border-bottom: {{ section.settings.border_thickness }}px solid {{ section.settings.border_color }};
+  {% else %}
+    border-bottom: none;
+  {% endif %}
+  z-index: 10;
+}
+
+.ai-announcement-bar-inner-{{ section_id }} {
+  padding-top: {{ section.settings.padding_vertical }}px;
+  padding-bottom: {{ section.settings.padding_vertical }}px;
+  padding-left: 50px;
+  padding-right: 50px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  margin: 0 auto;
+}
+
+.ai-announcement-viewport-{{ section_id }} {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.ai-announcement-track-{{ section_id }} {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-announcement-slide-{{ section_id }} {
+  min-width: 100%;
+  text-align: center;
+  font-weight: {{ section.settings.font_weight }};
+  font-family: 'Noto Sans', sans-serif;
+  font-size: {{ section.settings.font_size_mobile }}px;
+  display: block;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 5px;
+}
+
+@media (min-width: 750px) {
+  .ai-announcement-slide-{{ section_id }} {
+    font-size: {{ section.settings.font_size_tablet }}px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ai-announcement-slide-{{ section_id }} {
+    font-size: {{ section.settings.font_size_desktop }}px;
+  }
+}
+
+.announcement-nav-{{ section_id }} {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45px;
+  background: {{ section.settings.bg_color }};
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+}
+
+.announcement-nav-{{ section_id }} svg {
+  fill: none;
+  stroke: {{ section.settings.arrow_color }};
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* MOBILE ARROW SIZE (2px - 40px) */
+  width: {{ section.settings.arrow_size_mobile }}px;
+  height: {{ section.settings.arrow_size_mobile }}px;
+}
+
+@media (min-width: 750px) {
+  .announcement-nav-{{ section_id }} svg {
+    /* TABLET ARROW SIZE (2px - 40px) */
+    width: {{ section.settings.arrow_size_tablet }}px;
+    height: {{ section.settings.arrow_size_tablet }}px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .announcement-nav-{{ section_id }} svg {
+    /* DESKTOP ARROW SIZE (2px - 40px) */
+    width: {{ section.settings.arrow_size_desktop }}px;
+    height: {{ section.settings.arrow_size_desktop }}px;
+  }
+}
+
+.announcement-nav-{{ section_id }}:hover svg {
+  transform: scale(1.2);
+}
+
+.nav-prev-{{ section_id }} { left: 0; }
+.nav-next-{{ section_id }} { right: 0; }
+
+.announcement-sk-{{ section_id }} {
+  width: 160px;
+  height: 12px;
+  background-color: {{ section.settings.text_color | color_modify: 'alpha', 0.2 }};
+  border-radius: 4px;
+  display: inline-block;
+  animation: barPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes barPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+{%- endstyle -%}
+
+<div class="ai-announcement-bar-{{ section_id }}" data-interval="{{ section.settings.slide_interval }}">
+  <div class="ai-announcement-bar-inner-{{ section_id }}">
+    
+    {%- liquid
+      assign valid_slides = ""
+      if section.settings.text_1 != blank and section.settings.text_1 != " "
+        assign valid_slides = valid_slides | append: section.settings.text_1 | append: "||"
+      endif
+      if section.settings.text_2 != blank and section.settings.text_2 != " "
+        assign valid_slides = valid_slides | append: section.settings.text_2 | append: "||"
+      endif
+      if section.settings.text_3 != blank and section.settings.text_3 != " "
+        assign valid_slides = valid_slides | append: section.settings.text_3 | append: "||"
+      endif
+      if section.settings.text_4 != blank and section.settings.text_4 != " "
+        assign valid_slides = valid_slides | append: section.settings.text_4 | append: "||"
+      endif
+      if section.settings.text_5 != blank and section.settings.text_5 != " "
+        assign valid_slides = valid_slides | append: section.settings.text_5 | append: "||"
+      endif
+      
+      assign slides_array = valid_slides | split: "||"
+      assign slides_count = slides_array.size
+    -%}
+
+    {% if slides_count > 1 %}
+      <button class="announcement-nav-{{ section_id }} nav-prev-{{ section_id }}" aria-label="Previous">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    {% endif %}
+
+    <div class="ai-announcement-viewport-{{ section_id }}">
+      <div class="ai-announcement-track-{{ section_id }}">
+        {% if slides_count > 0 %}
+          {% for slide_text in slides_array %}
+            <div class="ai-announcement-slide-{{ section_id }}">{{ slide_text }}</div>
+          {% endfor %}
+          <div class="ai-announcement-slide-{{ section_id }} clone">{{ slides_array[0] }}</div>
+        {% else %}
+          <div class="ai-announcement-slide-{{ section_id }}">
+            <div class="announcement-sk-{{ section_id }}"></div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if slides_count > 1 %}
+      <button class="announcement-nav-{{ section_id }} nav-next-{{ section_id }}" aria-label="Next">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+(function() {
+  const container = document.querySelector('.ai-announcement-bar-{{ section_id }}');
+  if (!container) return;
+  const track = container.querySelector('.ai-announcement-track-{{ section_id }}');
+  const totalSlides = {{ slides_count }};
+  if (totalSlides <= 1) return;
+
+  let index = 0;
+  let isMoving = false;
+  const intervalTime = (parseInt(container.dataset.interval) || 4) * 1000;
+  let autoPlay;
+
+  function updateSlide(animate = true) {
+    track.style.transition = animate ? 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)' : 'none';
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+  }
+
+  function nextSlide() {
+    if (isMoving) return;
+    isMoving = true;
+    index++;
+    updateSlide();
+    track.addEventListener('transitionend', function handleEnd() {
+      if (index >= totalSlides) { index = 0; updateSlide(false); }
+      isMoving = false;
+      track.removeEventListener('transitionend', handleEnd);
+    });
+  }
+
+  function prevSlide() {
+    if (isMoving) return;
+    isMoving = true;
+    if (index <= 0) {
+      index = totalSlides;
+      updateSlide(false);
+      setTimeout(() => { index--; updateSlide(true); }, 10);
+    } else {
+      index--;
+      updateSlide();
+    }
+    setTimeout(() => { isMoving = false; }, 600);
+  }
+
+  function startAuto() { autoPlay = setInterval(nextSlide, intervalTime); }
+  function stopAuto() { clearInterval(autoPlay); }
+
+  container.querySelector('.nav-next-{{ section_id }}')?.addEventListener('click', () => { stopAuto(); nextSlide(); startAuto(); });
+  container.querySelector('.nav-prev-{{ section_id }}')?.addEventListener('click', () => { stopAuto(); prevSlide(); startAuto(); });
+
+  startAuto();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Announcement Bar Slider",
+  "settings": [
+    { "type": "header", "content": "Content (5 Slides)" },
+    { "type": "text", "id": "text_1", "label": "Slide text 1", "default": "Free shipping on orders over ₹999" },
+    { "type": "text", "id": "text_2", "label": "Slide text 2", "default": "New Arrivals: Authentic Mango Pickle" },
+    { "type": "text", "id": "text_3", "label": "Slide text 3", "default": "Flat 10% Off on your first order!" },
+    { "type": "text", "id": "text_4", "label": "Slide text 4" },
+    { "type": "text", "id": "text_5", "label": "Slide text 5" },
+    { "type": "header", "content": "Border & Layout" },
+    { "type": "checkbox", "id": "show_border", "label": "Enable Bottom Border", "default": true },
+    { "type": "range", "id": "border_thickness", "label": "Border Thickness", "min": 1, "max": 10, "default": 1, "unit": "px" },
+    { "type": "color", "id": "border_color", "label": "Border Color", "default": "#333333" },
+    { "type": "range", "id": "padding_vertical", "label": "Vertical Padding", "min": 0, "max": 40, "default": 8 },
+    { "type": "header", "content": "Typography Settings" },
+    { "type": "range", "id": "font_size_mobile", "label": "Mobile Font Size", "min": 10, "max": 20, "default": 12 },
+    { "type": "range", "id": "font_size_tablet", "label": "Tablet Font Size", "min": 10, "max": 22, "default": 14 },
+    { "type": "range", "id": "font_size_desktop", "label": "Desktop Font Size", "min": 10, "max": 24, "default": 15 },
+    { "type": "select", "id": "font_weight", "label": "Font Weight", "default": "500", "options": [{"value":"400","label":"400"},{"value":"500","label":"500"},{"value":"600","label":"600"},{"value":"700","label":"700"}] },
+    { "type": "header", "content": "Arrow Navigation" },
+    { "type": "range", "id": "arrow_size_mobile", "label": "Mobile Arrow Size", "min": 2, "max": 40, "step": 1, "default": 14 },
+    { "type": "range", "id": "arrow_size_tablet", "label": "Tablet Arrow Size", "min": 2, "max": 40, "step": 1, "default": 16 },
+    { "type": "range", "id": "arrow_size_desktop", "label": "Desktop Arrow Size", "min": 2, "max": 40, "step": 1, "default": 18 },
+    { "type": "color", "id": "arrow_color", "label": "Arrow Color", "default": "#ffffff" },
+    { "type": "header", "content": "Colors & Timing" },
+    { "type": "color", "id": "bg_color", "label": "BG Color", "default": "#000000" },
+    { "type": "color", "id": "text_color", "label": "Text Color", "default": "#ffffff" },
+    { "type": "range", "id": "slide_interval", "label": "Slide Interval (Sec)", "min": 2, "max": 10, "default": 4 }
+  ],
+  "presets": [{ "name": "Announcement Bar Slider" }]
+}
+{% endschema %}
+`

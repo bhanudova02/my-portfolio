@@ -1,4 +1,14 @@
+import { FaGithub, FaInstagram, FaLinkedin, FaTelegramPlane, FaWhatsapp } from "react-icons/fa";
+
 export default function ContactPage() {
+  const socialLinks = [
+    { name: "Instagram", icon: FaInstagram, href: "#" },
+    { name: "WhatsApp", icon: FaWhatsapp, href: "#" },
+    { name: "Telegram", icon: FaTelegramPlane, href: "#" },
+    { name: "LinkedIn", icon: FaLinkedin, href: "#" },
+    { name: "GitHub", icon: FaGithub, href: "#" },
+  ];
+
   return (
     <main className="bg-gray-50">
       <section>
@@ -8,9 +18,9 @@ export default function ContactPage() {
               <span className="mt-1">Contact Us</span>
             </p>
             <h1 className="main-title-size font-extrabold text-zinc-800 mt-4 leading-tight">
-              Let&apos;s Build Your
+              Customize Your
               <br />
-              Custom Section
+              Shopify Theme
             </h1>
             <p className="mt-4 text-sm md:text-base text-zinc-600 max-w-md">
               Share your requirement and we will help you create the exact custom section design for your Shopify
@@ -21,6 +31,19 @@ export default function ContactPage() {
               <p>1. Tell us your idea.</p>
               <p>2. Share your store style.</p>
               <p>3. Get your custom section plan.</p>
+            </div>
+
+            <div className="mt-6 inline-flex items-center gap-2.5 rounded-xs border border-zinc-200 bg-white px-3 py-2">
+              {socialLinks.map(({ name, icon: Icon, href }) => (
+                <a
+                  key={name}
+                  href={href}
+                  aria-label={name}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition hover:border-teal-500 hover:text-teal-700"
+                >
+                  <Icon className="text-sm" />
+                </a>
+              ))}
             </div>
           </div>
 

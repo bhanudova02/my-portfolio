@@ -31,7 +31,7 @@ export default function FeaturedSection({
                                         alt={data.title}
                                         width="100%"
                                         height="100%"
-                                        className="w-full h-44 sm:h-48 object-cover rounded-sm"
+                                        className="w-full h-full rounded-sm"
                                     />
                                 </div>
                                 <div className="">

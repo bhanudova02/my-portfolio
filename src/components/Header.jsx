@@ -107,9 +107,9 @@ export default function Header() {
           }}
           className="flex items-center gap-1 cursor-pointer"
         >
-          <img src="/logo.png" width="100%" height="100%" className="w-8 h-full" alt="SectionLab logo" />
+          <img src="/logo.png" width="100%" height="100%" className="w-8 h-full" alt="bhanudova.in logo" />
           <h2 className="text-[19px] font-extrabold mt-1 text-gray-700">
-            Section<span className="text-teal-700">Lab</span>
+            bhanudova.<span className="text-teal-700">in</span>
           </h2>
         </button>
       </div>
@@ -120,9 +120,9 @@ export default function Header() {
           onClick={() => handleNavigate("/")}
           className="flex items-center gap-px cursor-pointer"
         >
-          <img src="/logo.png" width="100%" height="100%" className="w-9 h-full" alt="SectionLab logo" />
+          <img src="/logo.png" width="100%" height="100%" className="w-9 h-full" alt="bhanudova.in logo" />
           <h2 className="text-[20px] font-extrabold mt-1 text-gray-700">
-            Section<span className="text-teal-700">Lab</span>
+            bhanudova.<span className="text-teal-700">in</span>
           </h2>
         </button>
 
@@ -219,9 +219,9 @@ export default function Header() {
                 }}
                 className="flex items-center gap-1 cursor-pointer"
               >
-                <img src="/logo.png" width="100%" height="100%" className="w-8 h-full" alt="SectionLab logo" />
+                <img src="/logo.png" width="100%" height="100%" className="w-8 h-full" alt="bhanudova.in logo" />
                 <h2 className="text-[19px] font-extrabold mt-1 text-gray-700">
-                  Section<span className="text-teal-700">Lab</span>
+                  bhanudova.in
                 </h2>
               </button>
 
