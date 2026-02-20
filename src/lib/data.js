@@ -1,6 +1,8 @@
-import { Announcement_Bar_Slider, Custom_Hero_Banner } from "./sections_code";
+import { Announcement_Bar_Slider, Custom_Hero_Banner, CategorySlider } from "./sections_code";
 import AnnouncementImg from "../assets/cards_img/Announcement_Card.png";
 import CarouselImg from "../assets/cards_img/Carousel_Card.png";
+import ShopByCategory from "../assets/cards_img/ShopByCategory.png";
+
 const demoLiquidCode = `
 {% schema %}
 {
@@ -40,10 +42,10 @@ export const FeaturedSectionData = [
     mianCode: Announcement_Bar_Slider,
   },
   {
-    imgSrc: CarouselImg,
-    title: "Collection Highlights",
-    fileName: "collection-highlights.liquid",
-    mianCode: demoLiquidCode,
+    imgSrc: ShopByCategory,
+    title: "Category Slider Section",
+    fileName: "category_slider.liquid",
+    mianCode: CategorySlider,
   },
 ];
 

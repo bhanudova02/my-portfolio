@@ -25,7 +25,7 @@ export default function FeaturedSection({
                     {items.map((data, i) =>
                         <div key={`${data.title}-${i}`}>
                             <div className="bg-white p-3.5 sm:p-4 border border-gray-200 rounded-md space-y-3.5 sm:space-y-4 shadow-sm">
-                                <div>
+                                <div className="border-b-2 border-gray-100">
                                     <img
                                         src={data.imgSrc}
                                         alt={data.title}

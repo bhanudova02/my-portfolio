@@ -577,3 +577,274 @@ export const Announcement_Bar_Slider = `
 }
 {% endschema %}
 `
+
+
+
+export const CategorySlider = `
+{%- style -%}
+  /* TRUE FULL WIDTH BREAKOUT */
+  .section-container-{{ section.id }} {
+    position: relative;
+    width: 100% !important;
+    left: 50% !important;
+    right: 50% !important;
+    margin-left: -50% !important;
+    margin-right: -50% !important;
+    overflow: hidden;
+    box-sizing: border-box;
+    background-color: {{ section.settings.bg_color }};
+  }
+
+  .section-inner-{{ section.id }} {
+    width: 100%;
+    box-sizing: border-box;
+    padding: {{ section.settings.padding_mobile }}px;
+  }
+
+  /* MAIN TITLE STYLING */
+  .main-title-{{ section.id }} {
+    margin: 0 0 24px 0;
+    line-height: 1.2;
+    font-family: "Work Sans", sans-serif;
+    color: {{ section.settings.main_title_color }};
+    text-align: {{ section.settings.main_title_align }};
+    font-weight: {{ section.settings.main_title_weight }};
+    font-size: {{ section.settings.main_title_size_mobile }}px;
+    outline: none !important;
+  }
+
+  .scroll-track-{{ section.id }} {
+    display: flex;
+    flex-wrap: nowrap; 
+    overflow-x: auto; 
+    gap: 16px;
+    padding-bottom: 12px;
+    scrollbar-width: none; 
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    outline: none !important;
+  }
+
+  .scroll-track-{{ section.id }}:focus, 
+  .scroll-track-{{ section.id }}:active {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .scroll-track-{{ section.id }}:active {
+    cursor: grabbing;
+  }
+
+  .scroll-track-{{ section.id }}::-webkit-scrollbar { display: none; }
+
+  .item-{{ section.id }} {
+    flex: 0 0 auto; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    width: {{ section.settings.image_size_mobile }}px;
+    -webkit-user-drag: none;
+    outline: none !important;
+  }
+
+  .img-wrapper-{{ section.id }} {
+    background-color: #f3f4f6;
+    border-radius: 50%;
+    margin-bottom: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: {{ section.settings.image_size_mobile }}px;
+    height: {{ section.settings.image_size_mobile }}px;
+    pointer-events: none; 
+  }
+
+  .title-{{ section.id }} {
+    text-align: center;
+    font-family: "Noto Sans", sans-serif;
+    font-weight: 700;
+    color: {{ section.settings.text_color }};
+    margin: 0;
+    line-height: 1.2;
+    font-size: {{ section.settings.font_size_mobile }}px;
+  }
+
+  /* TABLET VIEW */
+  @media (min-width: 768px) {
+    .section-inner-{{ section.id }} { padding: {{ section.settings.padding_tablet }}px; }
+    .main-title-{{ section.id }} { font-size: {{ section.settings.main_title_size_tablet }}px; margin-bottom: 32px; }
+    .scroll-track-{{ section.id }} { gap: 24px; }
+    .item-{{ section.id }} { width: {{ section.settings.image_size_tablet }}px; }
+    .img-wrapper-{{ section.id }} { 
+      width: {{ section.settings.image_size_tablet }}px; 
+      height: {{ section.settings.image_size_tablet }}px; 
+    }
+    .title-{{ section.id }} { font-size: {{ section.settings.font_size_tablet }}px; }
+  }
+
+  /* DESKTOP VIEW */
+  @media (min-width: 1024px) {
+    .section-inner-{{ section.id }} { padding: {{ section.settings.padding_desktop }}px; }
+    .main-title-{{ section.id }} { font-size: {{ section.settings.main_title_size_desktop }}px; margin-bottom: 40px; }
+    .scroll-track-{{ section.id }} { gap: 32px; }
+    .item-{{ section.id }} { width: {{ section.settings.image_size_desktop }}px; }
+    .img-wrapper-{{ section.id }} { 
+      width: {{ section.settings.image_size_desktop }}px; 
+      height: {{ section.settings.image_size_desktop }}px; 
+    }
+    .title-{{ section.id }} { font-size: {{ section.settings.font_size_desktop }}px; }
+  }
+
+  .img-{{ section.id }} { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+  /* SKELETON UI */
+  .sk-main-title-{{ section.id }} {
+    height: 30px; width: 40%; background: #e5e7eb; border-radius: 4px; margin-bottom: 24px;
+    {% if section.settings.main_title_align == 'center' %} margin-left: auto; margin-right: auto; {% elsif section.settings.main_title_align == 'right' %} margin-left: auto; {% endif %}
+  }
+  .sk-box-{{ section.id }} {
+    background: #e5e7eb; width: 100%; height: 100%;
+    animation: sk-pulse 1.5s infinite ease-in-out;
+  }
+  .sk-text-{{ section.id }} {
+    width: 80%; height: 12px; background: #e5e7eb; border-radius: 4px; margin-top: 8px;
+  }
+  @keyframes sk-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+{%- endstyle -%}
+
+<section class="section-container-{{ section.id }}">
+  <div class="section-inner-{{ section.id }}">
+    
+    {% if section.settings.main_title != blank %}
+      <h2 class="main-title-{{ section.id }}">{{ section.settings.main_title }}</h2>
+    {% else %}
+      <div class="sk-main-title-{{ section.id }} sk-box-{{ section.id }}"></div>
+    {% endif %}
+
+    <div id="Slider-{{ section.id }}" class="scroll-track-{{ section.id }}" tabindex="0">
+      {% if section.settings.collection_list != blank %}
+        {% for col in section.settings.collection_list %}
+          <a href="{{ col.url }}" class="item-{{ section.id }} drag-link-{{ section.id }}">
+            <div class="img-wrapper-{{ section.id }}">
+              {% if col.featured_image != blank %}
+                <img src="{{ col.featured_image | image_url: width: 400 }}" alt="{{ col.title }}" class="img-{{ section.id }}" width="100%" height="100%" loading="lazy">
+              {% else %}
+                <div class="sk-box-{{ section.id }}"></div>
+              {% endif %}
+            </div>
+            <p class="title-{{ section.id }}">{{ col.title }}</p>
+          </a>
+        {% endfor %}
+      {% else %}
+        {% for i in (1..8) %}
+          <div class="item-{{ section.id }}">
+            <div class="img-wrapper-{{ section.id }}"><div class="sk-box-{{ section.id }}"></div></div>
+            <div class="sk-text-{{ section.id }}"></div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    const el = document.querySelector('#Slider-{{ section.id }}');
+    if (!el) return;
+    
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    let isDragging = false; // New flag to track actual movement
+
+    el.addEventListener('mousedown', (e) => {
+      isDown = true;
+      isDragging = false; 
+      el.style.scrollBehavior = 'auto';
+      startX = e.pageX - el.offsetLeft;
+      scrollLeft = el.scrollLeft;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDown = false;
+      el.style.scrollBehavior = 'smooth';
+      // Short timeout to let the click event fire before resetting the drag flag
+      setTimeout(() => { isDragging = false; }, 50);
+    });
+
+    el.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      const x = e.pageX - el.offsetLeft;
+      const walk = (x - startX) * 2; 
+      
+      // If the mouse moves more than 5 pixels, it's a drag, not a click
+      if (Math.abs(x - startX) > 5) {
+        isDragging = true;
+      }
+      
+      if (isDragging) {
+        e.preventDefault();
+        el.scrollLeft = scrollLeft - walk;
+      }
+    });
+
+    // PREVENT LINK OPENING IF DRAGGING
+    const links = el.querySelectorAll('.drag-link-{{ section.id }}');
+    links.forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (isDragging) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Category Slider Section",
+  "settings": [
+    { "type": "collection_list", "id": "collection_list", "label": "Collections" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Collection Title Color", "default": "#111827" },
+    { "type": "header", "content": "Main Title Settings" },
+    { "type": "text", "id": "main_title", "label": "Main Title", "default": "Shop by Category" },
+    { "type": "color", "id": "main_title_color", "label": "Main Title Color", "default": "#111827" },
+    { "type": "select", "id": "main_title_align", "label": "Main Title Alignment", "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ], "default": "center" },
+    { "type": "select", "id": "main_title_weight", "label": "Main Title Weight", "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "900", "label": "Black" }
+      ], "default": "700" },
+    { "type": "range", "id": "main_title_size_desktop", "min": 10, "max": 100, "step": 1, "default": 32, "unit": "px", "label": "Main Title Size (Desktop)" },
+    { "type": "range", "id": "main_title_size_tablet", "min": 10, "max": 80, "step": 1, "default": 28, "unit": "px", "label": "Main Title Size (Tablet)" },
+    { "type": "range", "id": "main_title_size_mobile", "min": 10, "max": 60, "step": 1, "default": 24, "unit": "px", "label": "Main Title Size (Mobile)" },
+    { "type": "header", "content": "Section Padding (All Sides)" },
+    { "type": "range", "id": "padding_desktop", "min": 0, "max": 100, "step": 1, "default": 40, "unit": "px", "label": "Desktop Padding" },
+    { "type": "range", "id": "padding_tablet", "min": 0, "max": 100, "step": 1, "default": 30, "unit": "px", "label": "Tablet Padding" },
+    { "type": "range", "id": "padding_mobile", "min": 0, "max": 100, "step": 1, "default": 20, "unit": "px", "label": "Mobile Padding" },
+    { "type": "header", "content": "Image Size Controls" },
+    { "type": "range", "id": "image_size_desktop", "min": 50, "max": 250, "step": 2, "default": 110, "unit": "px", "label": "Desktop Image" },
+    { "type": "range", "id": "image_size_tablet", "min": 40, "max": 200, "step": 2, "default": 90, "unit": "px", "label": "Tablet Image" },
+    { "type": "range", "id": "image_size_mobile", "min": 30, "max": 150, "step": 2, "default": 80, "unit": "px", "label": "Mobile Image" },
+    { "type": "header", "content": "Collection Title Font Size" },
+    { "type": "range", "id": "font_size_desktop", "min": 10, "max": 30, "step": 1, "default": 14, "unit": "px", "label": "Desktop Font" },
+    { "type": "range", "id": "font_size_tablet", "min": 10, "max": 26, "step": 1, "default": 13, "unit": "px", "label": "Tablet Font" },
+    { "type": "range", "id": "font_size_mobile", "min": 8, "max": 20, "step": 1, "default": 12, "unit": "px", "label": "Mobile Font" }
+  ],
+  "presets": [{ "name": "Category Slider Section" }]
+}
+{% endschema %}
+`
