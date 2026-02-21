@@ -357,7 +357,7 @@ export const Announcement_Bar_Slider = `
   padding: 0 5px;
 }
 
-@media (min-width: 750px) {
+@media (min-width: 768px) {
   .ai-announcement-slide-{{ section_id }} {
     font-size: {{ section.settings.font_size_tablet }}px;
   }
@@ -391,14 +391,12 @@ export const Announcement_Bar_Slider = `
   stroke-linejoin: round;
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   
-  /* MOBILE ARROW SIZE (2px - 40px) */
   width: {{ section.settings.arrow_size_mobile }}px;
   height: {{ section.settings.arrow_size_mobile }}px;
 }
 
-@media (min-width: 750px) {
+@media (min-width: 768px) {
   .announcement-nav-{{ section_id }} svg {
-    /* TABLET ARROW SIZE (2px - 40px) */
     width: {{ section.settings.arrow_size_tablet }}px;
     height: {{ section.settings.arrow_size_tablet }}px;
   }
@@ -406,7 +404,6 @@ export const Announcement_Bar_Slider = `
 
 @media (min-width: 1024px) {
   .announcement-nav-{{ section_id }} svg {
-    /* DESKTOP ARROW SIZE (2px - 40px) */
     width: {{ section.settings.arrow_size_desktop }}px;
     height: {{ section.settings.arrow_size_desktop }}px;
   }
@@ -459,7 +456,7 @@ export const Announcement_Bar_Slider = `
       assign slides_count = slides_array.size
     -%}
 
-    {% if slides_count > 1 %}
+    {% if section.settings.enable_arrows and slides_count > 1 %}
       <button class="announcement-nav-{{ section_id }} nav-prev-{{ section_id }}" aria-label="Previous">
         <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
@@ -480,7 +477,7 @@ export const Announcement_Bar_Slider = `
       </div>
     </div>
 
-    {% if slides_count > 1 %}
+    {% if section.settings.enable_arrows and slides_count > 1 %}
       <button class="announcement-nav-{{ section_id }} nav-next-{{ section_id }}" aria-label="Next">
         <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
@@ -564,6 +561,7 @@ export const Announcement_Bar_Slider = `
     { "type": "range", "id": "font_size_desktop", "label": "Desktop Font Size", "min": 10, "max": 24, "default": 15 },
     { "type": "select", "id": "font_weight", "label": "Font Weight", "default": "500", "options": [{"value":"400","label":"400"},{"value":"500","label":"500"},{"value":"600","label":"600"},{"value":"700","label":"700"}] },
     { "type": "header", "content": "Arrow Navigation" },
+    { "type": "checkbox", "id": "enable_arrows", "label": "Show Arrow Navigation", "default": true },
     { "type": "range", "id": "arrow_size_mobile", "label": "Mobile Arrow Size", "min": 2, "max": 40, "step": 1, "default": 14 },
     { "type": "range", "id": "arrow_size_tablet", "label": "Tablet Arrow Size", "min": 2, "max": 40, "step": 1, "default": 16 },
     { "type": "range", "id": "arrow_size_desktop", "label": "Desktop Arrow Size", "min": 2, "max": 40, "step": 1, "default": 18 },
@@ -845,6 +843,205 @@ export const CategorySlider = `
     { "type": "range", "id": "font_size_mobile", "min": 8, "max": 20, "step": 1, "default": 12, "unit": "px", "label": "Mobile Font" }
   ],
   "presets": [{ "name": "Category Slider Section" }]
+}
+{% endschema %}
+`
+
+
+export const CustomCatGrid = `
+{%- style -%}
+  /* PARENT FULL WIDTH BREAKOUT */
+  .section-container-{{ section.id }} {
+    position: relative;
+    width: 100% !important;
+    left: 50% !important;
+    right: 50% !important;
+    margin-left: -50% !important;
+    margin-right: -50% !important;
+    background-color: {{ section.settings.bg_color }};
+    overflow: hidden;
+    box-sizing: border-box;
+    
+    /* MOBILE SPACING (FOLLOWING CUSTOM MEDIA QUERIES) */
+    padding-top: {{ section.settings.pv_mobile }}px;
+    padding-bottom: {{ section.settings.pv_mobile }}px;
+  }
+
+  .section-inner-{{ section.id }} {
+    width: 100%;
+    box-sizing: border-box;
+    /* MOBILE SIDE SPACING */
+    padding-left: {{ section.settings.ph_mobile }}px;
+    padding-right: {{ section.settings.ph_mobile }}px;
+  }
+
+  /* GRID TRACK - FORCED 4 COLUMNS ON ALL SCREENS */
+  .gallery-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none !important;
+  }
+
+  /* CARD STYLE */
+  .gallery-card-{{ section.id }} {
+    text-decoration: none;
+    outline: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .img-box-{{ section.id }} {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #f3f4f6;
+    margin-bottom: 8px;
+    border-radius: {{ section.settings.border_radius }}px;
+    position: relative;
+  }
+
+  .img-box-{{ section.id }} img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    pointer-events: none;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-card-{{ section.id }}:hover img {
+    transform: scale(1.05);
+  }
+
+  .title-{{ section.id }} {
+    margin: 0;
+    font-family: "Noto Sans", sans-serif;
+    color: {{ section.settings.text_color }};
+    text-align: center;
+    font-size: {{ section.settings.font_size_mobile }}px;
+    font-weight: {{ section.settings.font_weight }};
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  /* TABLET VIEW SPACING & FONTS */
+  @media (min-width: 768px) {
+    .section-container-{{ section.id }} { 
+      padding-top: {{ section.settings.pv_tablet }}px;
+      padding-bottom: {{ section.settings.pv_tablet }}px;
+    }
+    .section-inner-{{ section.id }} {
+      padding-left: {{ section.settings.ph_tablet }}px;
+      padding-right: {{ section.settings.ph_tablet }}px;
+    }
+    .gallery-grid-{{ section.id }} { gap: 15px; }
+    .title-{{ section.id }} { font-size: {{ section.settings.font_size_tablet }}px; }
+  }
+
+  /* DESKTOP VIEW SPACING & FONTS */
+  @media (min-width: 1024px) {
+    .section-container-{{ section.id }} { 
+      padding-top: {{ section.settings.pv_desktop }}px;
+      padding-bottom: {{ section.settings.pv_desktop }}px;
+    }
+    .section-inner-{{ section.id }} {
+      padding-left: {{ section.settings.ph_desktop }}px;
+      padding-right: {{ section.settings.ph_desktop }}px;
+    }
+    .gallery-grid-{{ section.id }} { gap: 24px; }
+    .title-{{ section.id }} { font-size: {{ section.settings.font_size_desktop }}px; }
+  }
+
+  /* VISUAL SKELETON UI */
+  .sk-box-{{ section.id }} {
+    width: 100%; height: 100%; background: #e5e7eb;
+    animation: sk-pulse 1.5s infinite ease-in-out;
+  }
+  .sk-text-{{ section.id }} {
+    width: 70%; height: 8px; background: #e5e7eb; margin: 8px auto 0; border-radius: 2px;
+  }
+  @keyframes sk-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+{%- endstyle -%}
+
+<section class="section-container-{{ section.id }}">
+  <div class="section-inner-{{ section.id }}">
+    <div class="gallery-grid-{{ section.id }}">
+      
+      {%- assign collection_count = 0 -%}
+      
+      {%- for i in (1..4) -%}
+        {%- capture col_id -%}collection_{{ i }}{%- endcapture -%}
+        {%- assign collection = section.settings[col_id] -%}
+        
+        {%- if collection != blank -%}
+          {%- assign collection_count = collection_count | plus: 1 -%}
+          <a href="{{ collection.url }}" class="gallery-card-{{ section.id }}">
+            <div class="img-box-{{ section.id }}">
+              {% if collection.featured_image != blank %}
+                <img src="{{ collection.featured_image | image_url: width: 800 }}" 
+                     alt="{{ collection.title | escape }}" 
+                     width="100%" height="100%" 
+                     loading="lazy">
+              {% else %}
+                <div class="sk-box-{{ section.id }}"></div>
+              {% endif %}
+            </div>
+            <p class="title-{{ section.id }}">{{ collection.title }}</p>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if collection_count == 0 -%}
+        {%- for i in (1..4) -%}
+          <div class="gallery-card-{{ section.id }}">
+            <div class="img-box-{{ section.id }}"><div class="sk-box-{{ section.id }}"></div></div>
+            <div class="sk-text-{{ section.id }}"></div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "custom-cat-grid",
+  "settings": [
+    { "type": "header", "content": "Select Exactly 4 Collections" },
+    { "type": "collection", "id": "collection_1", "label": "Collection 1" },
+    { "type": "collection", "id": "collection_2", "label": "Collection 2" },
+    { "type": "collection", "id": "collection_3", "label": "Collection 3" },
+    { "type": "collection", "id": "collection_4", "label": "Collection 4" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#f8f6f6" },
+    { "type": "color", "id": "text_color", "label": "Category Title Color", "default": "#221310" },
+    { "type": "range", "id": "border_radius", "min": 0, "max": 100, "step": 2, "default": 0, "unit": "px", "label": "Image Roundness" },
+    { "type": "header", "content": "Desktop Spacing" },
+    { "type": "range", "id": "pv_desktop", "min": 0, "max": 200, "step": 2, "default": 60, "unit": "px", "label": "Top & Bottom Space" },
+    { "type": "range", "id": "ph_desktop", "min": 0, "max": 200, "step": 2, "default": 40, "unit": "px", "label": "Left & Right Space" },
+    { "type": "header", "content": "Tablet Spacing" },
+    { "type": "range", "id": "pv_tablet", "min": 0, "max": 150, "step": 2, "default": 40, "unit": "px", "label": "Top & Bottom Space" },
+    { "type": "range", "id": "ph_tablet", "min": 0, "max": 150, "step": 2, "default": 20, "unit": "px", "label": "Left & Right Space" },
+    { "type": "header", "content": "Mobile Spacing" },
+    { "type": "range", "id": "pv_mobile", "min": 0, "max": 100, "step": 2, "default": 20, "unit": "px", "label": "Top & Bottom Space" },
+    { "type": "range", "id": "ph_mobile", "min": 0, "max": 100, "step": 2, "default": 16, "unit": "px", "label": "Left & Right Space" },
+    { "type": "header", "content": "Category Title Styling" },
+    { "type": "select", "id": "font_weight", "label": "Font Weight", "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-Bold" },
+        { "value": "700", "label": "Bold" }
+      ], "default": "500" },
+    { "type": "range", "id": "font_size_desktop", "min": 10, "max": 50, "step": 1, "default": 18, "label": "Desktop Font Size" },
+    { "type": "range", "id": "font_size_tablet", "min": 10, "max": 40, "step": 1, "default": 16, "label": "Tablet Font Size" },
+    { "type": "range", "id": "font_size_mobile", "min": 8, "max": 30, "step": 1, "default": 14, "label": "Mobile Font Size" }
+  ],
+  "presets": [{ "name": "custom-cat-grid" }]
 }
 {% endschema %}
 `
