@@ -43,6 +43,11 @@ export default function Header() {
     `relative inline-block after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-1/2 after:rounded-full after:bg-teal-600 after:transition-transform after:duration-200 ${
       isActive ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
     }`;
+  const mobileUnderlineClass = (isActive) =>
+    `relative inline-block after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-1/2 after:rounded-full after:bg-teal-600 ${
+      isActive ? "after:scale-x-100" : "after:scale-x-0"
+    }`;
+  const isBlogRoute = pathname === "/blog" || pathname.startsWith("/blog/");
   const selectedCategorySlug = pathname.startsWith("/categories/")
     ? pathname.replace("/categories/", "")
     : "";
@@ -181,8 +186,8 @@ export default function Header() {
             </li>
 
             <li>
-              <button type="button" onClick={() => handleNavigate("/blog")} className={navItemClass(pathname === "/blog")}>
-                <span className={navUnderlineClass(pathname === "/blog")}>Blog</span>
+              <button type="button" onClick={() => handleNavigate("/blog")} className={navItemClass(isBlogRoute)}>
+                <span className={navUnderlineClass(isBlogRoute)}>Blog</span>
               </button>
             </li>
             <li>
@@ -297,11 +302,11 @@ export default function Header() {
                   handleNavigate("/blog");
                   closeMobileMenu();
                 }}
-                className={mobileNavButtonClass(pathname === "/blog")}
+                className={mobileNavButtonClass(isBlogRoute)}
               >
                 <span className="inline-flex items-center gap-2.5">
                   <FiBookOpen className="text-[15px]" />
-                  <span>Blog</span>
+                  <span className={mobileUnderlineClass(isBlogRoute)}>Blog</span>
                 </span>
               </button>
 

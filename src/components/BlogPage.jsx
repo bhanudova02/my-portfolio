@@ -7,7 +7,7 @@ export default function BlogPage() {
   return (
     <main className="bg-gray-50">
       <section>
-        <div className="pt-8 pb-14 md:py-14 lg:py-[72px] w-[90%] max-w-6xl mx-auto text-center">
+        <div className="pt-8 pb-14 md:py-14 lg:py-18 w-[90%] max-w-6xl mx-auto text-center">
           <p className="inline-flex rounded-xs bg-teal-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-700">
             Blog
           </p>
@@ -35,7 +35,7 @@ export default function BlogPage() {
                     </span>
                     <p className="text-xs text-zinc-500">{post.readTime}</p>
                   </div>
-                  <img src={post.image} alt={post.title} className="h-16 w-24 rounded-xs object-cover" />
+                  <img src={post.logo || post.image} alt={post.title} className="w-48 rounded-xs object-cover" />
                 </div>
                 <h2 className="mt-4 text-xl font-bold text-zinc-800">{post.title}</h2>
                 <p className="mt-3 text-sm text-zinc-600 leading-relaxed">{post.excerpt}</p>
