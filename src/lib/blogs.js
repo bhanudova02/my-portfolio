@@ -8,6 +8,30 @@ import google_login_step_img_2 from "../assets/blog/mian/google_login_step_img_2
 import google_login_step_img_3 from "../assets/blog/mian/google_login_step_img_3.png";
 import google_login_step_img_4 from "../assets/blog/mian/google_login_step_img_4.png";
 import google_login_step_img_5 from "../assets/blog/mian/google_login_step_img_5.png";
+import google_login_step_img_6 from "../assets/blog/mian/google_login_step_img_6.png";
+import google_login_step_img_7 from "../assets/blog/mian/google_login_step_img_7.png";
+import google_login_step_img_8 from "../assets/blog/mian/google_login_step_img_8.png";
+import google_login_step_img_9 from "../assets/blog/mian/google_login_step_img_9.png";
+import google_login_step_img_10 from "../assets/blog/mian/google_login_step_img_10.png";
+import google_login_step_img_11 from "../assets/blog/mian/google_login_step_img_11.png";
+import google_login_step_img_12 from "../assets/blog/mian/google_login_step_img_12.png";
+import google_login_step_img_13 from "../assets/blog/mian/google_login_step_img_13.png";
+import google_login_step_img_14 from "../assets/blog/mian/google_login_step_img_14.png";
+import google_login_step_img_15 from "../assets/blog/mian/google_login_step_img_15.png";
+import google_login_step_img_16 from "../assets/blog/mian/google_login_step_img_16.png";
+import google_login_step_img_17 from "../assets/blog/mian/google_login_step_img_17.png";
+import google_login_step_img_18 from "../assets/blog/mian/google_login_step_img_18.png";
+import google_login_step_img_19 from "../assets/blog/mian/google_login_step_img_19.png";
+import google_login_step_img_20 from "../assets/blog/mian/google_login_step_img_20.png";
+import google_login_step_img_21 from "../assets/blog/mian/google_login_step_img_21.png";
+import google_login_step_img_22 from "../assets/blog/mian/google_login_step_img_22.png";
+import google_login_step_img_23 from "../assets/blog/mian/google_login_step_img_23.png";
+import google_login_step_img_24 from "../assets/blog/mian/google_login_step_img_24.png";
+import google_login_step_img_25 from "../assets/blog/mian/google_login_step_img_25.png";
+import google_login_step_img_26 from "../assets/blog/mian/google_login_step_img_26.png";
+import google_login_step_img_27 from "../assets/blog/mian/google_login_step_img_27.png";
+import google_login_step_img_28 from "../assets/blog/mian/google_login_step_img_28.png";
+import google_login_step_img_29 from "../assets/blog/mian/google_login_step_img_29.png";
 
 
 export const blogPosts = [
@@ -66,18 +90,116 @@ export const blogPosts = [
         setps_img: [google_login_step_img_1, google_login_step_img_2, google_login_step_img_3, google_login_step_img_4, google_login_step_img_5]
       },
 
+
       {
         title: "Step 2 — Configure Google Cloud Console",
-        subTitle: "Generate your API Credentials",
+        subTitle: "Create OAuth app, consent screen, and credentials",
         description_one: "• Open the <a class='underline text-blue-800'  href='https://console.cloud.google.com/' target='_blank'><b>https://console.cloud.google.com</b></a> in a new tab.",
-        description_two: "• On the top navigation bar, click <b>Select a project</b> and then <b>New Project</b> to name it after your store.",
-        description_three: "• Navigate to <b>APIs & Services > OAuth consent screen</b> from the left-hand menu.",
-        description_four: "• Choose <b>External</b> as the User Type and click <b>Create</b>.",
-        description_five: "• Fill in the <b>App name</b>, <b>User support email</b>, and <b>Developer contact information</b>.",
-        description_six: "• Go to the <b>Credentials</b> tab, click <b>+ Create Credentials</b>, and select <b>OAuth client ID</b>.",
-        description_seven: "• Set the Application type to <b>Web application</b> and add your <b>Authorized JavaScript origins</b> and <b>Redirect URIs</b> provided by Shopify.",
-        description_eight: "• Click <b>Create</b>, then copy the generated <b>Client ID</b> and <b>Client Secret</b> to use in your Shopify settings."
+        description_two: "• Sign in with your Google account. If you are new to Google Cloud, complete the initial setup prompts first.",
       },
+      {
+        para_setps_img_slider: [
+          {
+            paragraph: "• From the top bar, click <b>Select a project</b> and then click <b>New Project</b>. Enter a clear project name (for example, your store name), then click <b>Create</b>.",
+            image: google_login_step_img_6
+          },
+          {
+            paragraph: "• Now select <b>“New Project”</b> from this modal to continue.",
+            image: google_login_step_img_7
+          },
+          {
+            paragraph: "• On this page, enter your project name, select your organization and parent resource, then click the Create button.",
+            image: google_login_step_img_8
+          },
+          {
+            paragraph: "• You Need Wait Few Seconds For Project Creation. After Project Creation You WIll See A Notifaiton On That Notifation Click <b>Select Project</b> Button.",
+            image: google_login_step_img_9
+          },
+          {
+            paragraph: "• Top Bar Click <b>Navigation Menu</b> (three horizontal lines) and Go To <b>APIs & Services</b> > <b>OAuth consent screen</b>.",
+            image: google_login_step_img_10
+          },
+          {
+            paragraph: "• Click APIs And Services > OAuth consent screen from the left sidebar. ",
+            image: google_login_step_img_11
+          },
+          {
+            paragraph: "• Click The Get Stated Button ",
+            image: google_login_step_img_12
+          },
+          {
+            paragraph: "• Fill The Project Inforamtion Section Form And Click Next Audience Section Select Etnernally Only And Click Next",
+            image: google_login_step_img_13
+          },
+          {
+            paragraph: "• Enter the contact email and click Next. Then select the “I agree” checkbox, click Continue, and finally click the Create button.",
+            image: google_login_step_img_14
+          },
+          {
+            paragraph: "• Click the “Create OAuth client” button to continue.",
+            image: google_login_step_img_15
+          },
+          {
+            paragraph: "• On the Create OAuth Client ID page, select the Application Type as “Web application.” Then enter any name in the Application Name field. This name is only for identification purposes and will not be visible to users. After entering the details, continue with the next configuration steps.",
+            image: google_login_step_img_16
+          },
+          {
+            paragraph: "• Click the “Add URI” button twice under Authorized JavaScript Origins and add both required URLs.",
+            image: google_login_step_img_17
+          },
+          {
+            paragraph: "• Copy the Authorized JavaScript Origins URLs from your Shopify Sign in with Google settings page. Then go back to the Google Cloud Console and paste these URLs into the Authorized JavaScript Origins “Add URI” fields. Make sure both URLs are added correctly before proceeding.",
+            image: google_login_step_img_18
+          },
+          {
+            paragraph: "• After adding the two Authorized JavaScript Origins URLs, scroll down to the Authorized Redirect URIs section. Click the “Add URI” button twice to create two fields, then enter the required redirect URLs provided by Shopify. Make sure both URLs are added correctly before continuing.",
+            image: google_login_step_img_19
+          },
+          {
+            paragraph: "• Copy the Authorized Redirect URLs from your Shopify Sign in with Google settings page. Then paste both URLs into the Authorized Redirect URIs fields in the Google Cloud Console. Ensure the URLs match exactly to avoid authentication errors. After adding all URLs, continue to the next step.",
+            image: google_login_step_img_20
+          },
+           {
+            paragraph: "• After adding the Authorized JavaScript Origins URLs and Authorized Redirect URLs, review all the entered details carefully. Once everything is correct, click the Create button to generate your OAuth Client ID and complete the setup.",
+            image: google_login_step_img_21
+          },
+           {
+            paragraph: "• After the OAuth client is created, copy the Client ID from the Google Cloud popup. Then go to your Shopify “Sign in with Google” settings page and paste the Client ID into the Credentials Client ID field. Make sure the value is copied correctly to avoid login issues.",
+            image: google_login_step_img_22
+          },
+           {
+            paragraph: "• Go to the Clients section and click your OAuth project name. You will be redirected to the project details page. Scroll down to the Client Secrets section and copy the Client Secret value, which will be required for the Shopify Google Sign-In setup.",
+            image: google_login_step_img_23
+          },
+           {
+            paragraph: "• On the Client details page, scroll down to the Client Secrets section. Copy the Client Secret value and go back to your Shopify “Sign in with Google” settings page. Paste the Client Secret into the Client Secret field to complete the credential setup.",
+            image: google_login_step_img_24
+          },
+           {
+            paragraph: "• After successfully pasting the Client ID and Client Secret into the Shopify Google Sign-In credentials fields, review the details carefully. Then click the Save button at the top to apply the changes and activate the configuration.",
+            image: google_login_step_img_25
+          },
+           {
+            paragraph: "• Now go back to the Customer Accounts page in your Shopify admin. Under the Authentication section, click the Manage button to configure the Google sign-in option.",
+            image: google_login_step_img_26
+          },
+           {
+            paragraph: "• In the Sign-in options section, click the three dots next to Google and select “Turn On.” After enabling it, open your live store website to verify that the Google login option is working properly.",
+            image: google_login_step_img_27
+          },
+           {
+            paragraph: "• Open your live store website and click the Account button in the header. Then select “Other sign-in options,” where you will see the “Continue with Google” login option available for users.",
+            image: google_login_step_img_28
+          },
+           {
+            paragraph: "• Setup is now complete. Users can successfully log in to your store using their Google account through the “Continue with Google” option.",
+            image: google_login_step_img_29
+          },
+        ]
+      },
+
+
+
 
     ],
 
