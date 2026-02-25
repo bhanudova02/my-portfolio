@@ -48,6 +48,8 @@ export const blogPosts = [
     // ✅ Added extra useful blog metadata (optional but recommended)
     author: "Bhanu Dova",
     category: "Shopify Development",
+    rating: 4.9,
+    ratingCount: 126,
     keywords: [
       "Shopify Google login",
       "Shopify OAuth",
