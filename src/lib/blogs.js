@@ -91,8 +91,6 @@ export const blogPosts = [
       {
         setps_img: [google_login_step_img_1, google_login_step_img_2, google_login_step_img_3, google_login_step_img_4, google_login_step_img_5]
       },
-
-
       {
         title: "Step 2 — Configure Google Cloud Console",
         subTitle: "Create OAuth app, consent screen, and credentials",
@@ -199,13 +197,7 @@ export const blogPosts = [
           },
         ]
       },
-
-
-
-
     ],
-
-
   },
 ];
 
