@@ -15,8 +15,11 @@ export default function Hero() {
                             <h3 className="whitespace-normal">& Liquid Code</h3>
                         </div>
                         <div className="text-sm md:text-base lg:text-xl text-gray-700">
-                            <h3>Modern Shopify UI Setions, reusable Liqud snippets and desgin inspiration for developers and store owners</h3>
+                            <h3>Modern Shopify UI sections, reusable Liquid snippets, and design inspiration for developers and store owners.</h3>
                         </div>
+                        <p className="text-xs md:text-sm text-gray-600">
+                            Bhanu Dova (BhanuDova, Bhanudova, Bhanu Dova) is a Telugu Shopify developer sharing practical Shopify Liquid code, theme sections, and ecommerce UI patterns.
+                        </p>
                         <div className="font-semibold flex items-center gap-2 sm:gap-3 justify-start text-sm md:text-base">
                             <button
                                 type="button"
@@ -41,7 +44,7 @@ export default function Hero() {
                     </div>
                 </div>
                 <div className="flex justify-center items-center">
-                    <img src={HeroImg} width="100%" height="100%" alt="Hero" className="w-full max-w-[420px] md:w-[80%]" />
+                    <img src={HeroImg} width="100%" height="100%" alt="Bhanu Dova Shopify Developer portfolio preview" className="w-full max-w-[420px] md:w-[80%]" />
                 </div>
             </div>
         </div>

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom"
 import BlogPostPage from "./BlogPostPage"
 import RouteNotFoundView from "./RouteNotFoundView"
 import { getBlogBySlug } from "../lib/blogs"
+import { applySeo, setJsonLd } from "../lib/seo"
 
 function toIsoDate(dateString) {
   const parsed = new Date(dateString)
@@ -15,11 +16,29 @@ export default function BlogPostRoutePage() {
   const post = slug ? getBlogBySlug(slug) : null
 
   useEffect(() => {
-    if (!post) return
+    if (!post) {
+      applySeo({
+        title: "Blog Not Found | Bhanu Dova",
+        description: "The requested Shopify article is not available.",
+        path: `/blog/${slug || ""}`,
+        robots: "noindex, follow",
+      })
+      setJsonLd("blog-post-ld-json", null)
+      return
+    }
 
-    const siteUrl = window.location.origin
-    const postUrl = `${siteUrl}/blog/${post.slug}`
+    const postPath = `/blog/${post.slug}`
+    const postUrl = `https://bhanudova.in${postPath}`
     const publishedAt = toIsoDate(post.date)
+
+    applySeo({
+      title: `${post.title} | Bhanu Dova`,
+      description: post.excerpt,
+      path: postPath,
+      type: "article",
+      keywords: post.keywords || [],
+    })
+
     const schema = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -45,21 +64,12 @@ export default function BlogPostRoutePage() {
       schema.dateModified = publishedAt
     }
 
-    const scriptId = "blog-post-ld-json"
-    const existingScript = document.getElementById(scriptId)
-    if (existingScript) existingScript.remove()
-
-    const script = document.createElement("script")
-    script.id = scriptId
-    script.type = "application/ld+json"
-    script.text = JSON.stringify(schema)
-    document.head.appendChild(script)
+    setJsonLd("blog-post-ld-json", schema)
 
     return () => {
-      const current = document.getElementById(scriptId)
-      if (current) current.remove()
+      setJsonLd("blog-post-ld-json", null)
     }
-  }, [post])
+  }, [post, slug])
 
   if (!post) {
     return (

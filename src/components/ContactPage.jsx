@@ -12,7 +12,7 @@ export default function ContactPage() {
   return (
     <main className="bg-gray-50">
       <section>
-        <div className="pt-8 pb-14 md:py-14 lg:py-[72px] w-[90%] max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[0.95fr_1.05fr] gap-8 md:gap-10 items-start">
+        <div className="pt-8 pb-14 md:py-14 lg:py-18 w-[90%] max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[0.95fr_1.05fr] gap-8 md:gap-10 items-start">
           <div>
             <p className="inline-flex rounded-xs bg-teal-100 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-700">
               <span className="mt-1">Contact Us</span>

@@ -1045,3 +1045,316 @@ export const CustomCatGrid = `
 }
 {% endschema %}
 `
+
+
+export const CustomUSPOfferSection = `
+{%- style -%}
+  .usp-section-{{ section.id }} {
+    width: 100% !important; /* Full width as per instructions */
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_vertical_mobile }}px;
+    padding-bottom: {{ section.settings.padding_vertical_mobile }}px;
+    overflow: hidden;
+  }
+
+  .usp-inner-{{ section.id }} {
+    width: 98%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .usp-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-color: #d1d5db; /* gray-300 */
+  }
+
+  .usp-item-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 4px;
+    border-left: 1px solid #d1d5db;
+  }
+
+  .usp-item-{{ section.id }}:first-child {
+    border-left: none;
+  }
+
+  .usp-icon-wrapper-{{ section.id }} {
+    width: 40px;
+    height: 40px;
+  }
+
+  .usp-content-{{ section.id }} {
+    text-align: center;
+  }
+
+  .usp-title-{{ section.id }} {
+    margin: 0;
+    font-family: {{ section.settings.font_display | default: 'Work Sans, sans-serif' }};
+    font-weight: {{ section.settings.title_weight }};
+    color: {{ section.settings.title_color }};
+    font-size: {{ section.settings.title_size_mobile }}px;
+    line-height: 1.2;
+  }
+
+  .usp-text-{{ section.id }} {
+    margin: 4px 0 0 0;
+    font-family: {{ section.settings.font_body | default: 'Noto Sans, sans-serif' }};
+    color: {{ section.settings.text_color }};
+    font-size: {{ section.settings.text_size_mobile }}px;
+  }
+
+  /* Skeleton Styles - Using visual boxes instead of text */
+  .skeleton-icon-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    background: #e0e0e0;
+    border-radius: {{ section.settings.border_radius | default: '0.25rem' }};
+  }
+
+  /* Media Queries based on provided breakpoints */
+  @media (min-width: 768px) {
+    .usp-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_vertical_desktop }}px;
+      padding-bottom: {{ section.settings.padding_vertical_desktop }}px;
+    }
+    .usp-inner-{{ section.id }} {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .usp-item-{{ section.id }} {
+      flex-direction: row;
+      text-align: left;
+      gap: 16px;
+      padding: 0 24px;
+    }
+    .usp-content-{{ section.id }} {
+      text-align: left;
+    }
+    .usp-title-{{ section.id }} {
+      font-size: {{ section.settings.title_size_tablet }}px;
+    }
+    .usp-text-{{ section.id }} {
+      font-size: {{ section.settings.text_size_tablet }}px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .usp-icon-wrapper-{{ section.id }} {
+      width: 64px;
+      height: 64px;
+    }
+    .usp-title-{{ section.id }} {
+      font-size: {{ section.settings.title_size_desktop }}px;
+    }
+    .usp-text-{{ section.id }} {
+      font-size: {{ section.settings.text_size_desktop }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="usp-section-{{ section.id }}">
+  <div class="usp-inner-{{ section.id }}">
+    <div class="usp-grid-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        <div class="usp-item-{{ section.id }}" {{ block.shopify_attributes }}>
+          <div class="usp-icon-wrapper-{{ section.id }}">
+            {%- if block.settings.icon_image != blank -%}
+              <img
+                src="{{ block.settings.icon_image | image_url: width: 128 }}"
+                alt="{{ block.settings.title | escape }}"
+                loading="lazy"
+                width="100%"
+                height="100%"
+                style="object-fit: contain;"
+              >
+            {%- else -%}
+              <div class="skeleton-icon-{{ section.id }}"></div>
+            {%- endif -%}
+          </div>
+          <div class="usp-content-{{ section.id }}">
+            <h1 class="usp-title-{{ section.id }}">{{ block.settings.title }}</h1>
+            <p class="usp-text-{{ section.id }}">{{ block.settings.subtext }}</p>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom USP Section",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f3f3f3"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#374151"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Subtext Color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "text_size_desktop",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtext Font Size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Tablet Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size_tablet",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "text_size_tablet",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtext Font Size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Mobile Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtext Font Size",
+      "default": 10
+    },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Title Weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Vertical Padding (Desktop)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical_mobile",
+      "label": "Mobile Vertical Padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "usp_item",
+      "name": "USP Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Benefit Title"
+        },
+        {
+          "type": "text",
+          "id": "subtext",
+          "label": "Subtext",
+          "default": "Add a short description here"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom USP Section",
+      "blocks": [
+        { "type": "usp_item", "settings": { "title": "Free Shipping", "subtext": "above ₹500" } },
+        { "type": "usp_item", "settings": { "title": "Cash on Delivery", "subtext": "on all orders" } },
+        { "type": "usp_item", "settings": { "title": "Easy Returns", "subtext": "for 7 days" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+`

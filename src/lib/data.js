@@ -1,8 +1,10 @@
-import { Announcement_Bar_Slider, Custom_Hero_Banner, CategorySlider, CustomCatGrid} from "./sections_code";
+import { Announcement_Bar_Slider, Custom_Hero_Banner, CategorySlider, CustomCatGrid, CustomUSPOfferSection} from "./sections_code";
 import AnnouncementImg from "../assets/cards_img/Announcement_Card.png";
 import CarouselImg from "../assets/cards_img/Carousel_Card.png";
 import ShopByCategory from "../assets/cards_img/ShopByCategory.png";
 import Custom_Cat_Grid from "../assets/cards_img/Custom_Cat_Grid.png";
+import Custom_Usp_Offer_Section from "../assets/cards_img/CustomUspOfferSection.png";
+
 const demoLiquidCode = `
 {% schema %}
 {
@@ -52,6 +54,12 @@ export const FeaturedSectionData = [
     title: "Custom Cat Grid",
     fileName: "custom-cat-grid.liquid",
     mianCode: CustomCatGrid,
+  },
+  {
+    imgSrc: Custom_Usp_Offer_Section,
+    title: "USP Offer Section",
+    fileName: "custom-usp-section.liquid",
+    mianCode: CustomUSPOfferSection,
   },
 ];
 
@@ -127,3 +135,6 @@ export const categoryDemoCards = {
     },
   ],
 };
+
+
+
