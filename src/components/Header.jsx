@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FiBookOpen, FiChevronDown, FiFolder, FiGrid, FiHome, FiMail, FiX } from "react-icons/fi";
+import { FiBookOpen, FiChevronDown, FiFolder, FiGrid, FiHome, FiInfo, FiMail, FiX } from "react-icons/fi";
 import { HiOutlineBars3 } from "react-icons/hi2";
 import { useLocation, useNavigate } from "react-router-dom";
 import { categories } from "../lib/categories";
@@ -191,6 +191,11 @@ export default function Header() {
               </button>
             </li>
             <li>
+              <button type="button" onClick={() => handleNavigate("/about")} className={navItemClass(pathname === "/about")}>
+                <span className={navUnderlineClass(pathname === "/about")}>About</span>
+              </button>
+            </li>
+            <li>
               <button type="button" onClick={() => handleNavigate("/contact")} className={navItemClass(pathname === "/contact")}>
                 <span className={navUnderlineClass(pathname === "/contact")}>Contact</span>
               </button>
@@ -321,6 +326,20 @@ export default function Header() {
                 <span className="inline-flex items-center gap-2.5">
                   <FiMail className="text-[15px]" />
                   <span>Contact</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  handleNavigate("/about");
+                  closeMobileMenu();
+                }}
+                className={mobileNavButtonClass(pathname === "/about")}
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <FiInfo className="text-[15px]" />
+                  <span>About</span>
                 </span>
               </button>
             </nav>

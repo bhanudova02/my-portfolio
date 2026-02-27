@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import AboutPage from "./components/AboutPage"
 import { Routes, Route, Navigate, useLocation } from "react-router-dom"
 import BlogPage from "./components/BlogPage"
 import BlogPostRoutePage from "./components/BlogPostRoutePage"
@@ -54,7 +55,7 @@ function App() {
       applySeo({
         title: "Bhanu Dova | Shopify Developer & Shopify Liquid Expert",
         description:
-          "Bhanu Dova (BhanuDova, Bhanudova, Bhanu Dova) is a Telugu Shopify developer building custom Shopify sections, Liquid code, theme components, and ecommerce storefront solutions.",
+          "Bhanu Dova (BhanuDova, Bhanudova, Bhanu Dova) is a Telugu Shopify developer sharing practical Shopify Liquid code, theme sections, and ecommerce UI patterns.",
         path: "/",
         keywords: [
           "shopify expert",
@@ -76,6 +77,8 @@ function App() {
             alternateName: ["BhanuDova", "Bhanudova", "bhanuDova", "Bhanu Dova", "bhanu dova"],
             url: "https://bhanudova.in/",
             jobTitle: "Shopify Developer",
+            description:
+              "Bhanu Dova (BhanuDova, Bhanudova, Bhanu Dova) is a Telugu Shopify developer sharing practical Shopify Liquid code, theme sections, and ecommerce UI patterns.",
             knowsAbout: [
               "Shopify",
               "Shopify Liquid",
@@ -120,6 +123,17 @@ function App() {
           "Contact Bhanu Dova for Shopify theme customization, Shopify Liquid development, and frontend ecommerce UI work.",
         path: "/contact",
         keywords: ["shopify contact", "hire shopify developer", "custom shopify sections"],
+      })
+      return
+    }
+
+    if (pathname === "/about") {
+      applySeo({
+        title: "About Bhanu Dova | Shopify Developer Services",
+        description:
+          "Official about page of Bhanu Dova, a Telugu Shopify developer focused on custom theme development, Liquid coding, and reusable ecommerce sections.",
+        path: "/about",
+        keywords: ["about bhanu dova", "shopify developer services", "shopify liquid developer"],
       })
       return
     }
@@ -176,6 +190,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostRoutePage />} />
         <Route path="/contact" element={<ContactPage />} />

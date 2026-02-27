@@ -17,9 +17,6 @@ export default function Hero() {
                         <div className="text-sm md:text-base lg:text-xl text-gray-700">
                             <h3>Modern Shopify UI sections, reusable Liquid snippets, and design inspiration for developers and store owners.</h3>
                         </div>
-                        <p className="text-xs md:text-sm text-gray-600">
-                            Bhanu Dova (BhanuDova, Bhanudova, Bhanu Dova) is a Telugu Shopify developer sharing practical Shopify Liquid code, theme sections, and ecommerce UI patterns.
-                        </p>
                         <div className="font-semibold flex items-center gap-2 sm:gap-3 justify-start text-sm md:text-base">
                             <button
                                 type="button"

@@ -50,6 +50,9 @@ export default function Footer() {
                     <Link to="/blog" className="hover:text-white transition cursor-pointer">Blog</Link>
                   </li>
                   <li>
+                    <Link to="/about" className="hover:text-white transition cursor-pointer">About</Link>
+                  </li>
+                  <li>
                     <Link to="/contact" className="hover:text-white transition cursor-pointer">Contact</Link>
                   </li>
                 </ul>
