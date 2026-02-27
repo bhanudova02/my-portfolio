@@ -9,7 +9,8 @@ import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton"
 import Footer from "./components/Footer"
 import Header from "./components/Header"
 import HomePage from "./components/HomePage"
-import { applySeo, setJsonLd } from "./lib/seo"
+import { applySeo, setJsonLd, getBaseSchema } from "./lib/seo"
+import { SEO_CONFIG } from "./lib/seo_config"
 
 function App() {
   const { pathname } = useLocation()
@@ -51,123 +52,42 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (pathname === "/") {
-      applySeo({
-        title: "Bhanu Dova | Shopify Developer & Shopify Liquid Expert",
-        description:
-          "Bhanu Dova (BhanuDova, Bhanudova, Bhanu Dova) is a Telugu Shopify developer sharing practical Shopify Liquid code, theme sections, and ecommerce UI patterns.",
-        path: "/",
-        keywords: [
-          "shopify expert",
-          "shopify theme developer",
-          "shopify liquid expert",
-          "ecommerce ui developer",
-          "india shopify developer",
-          "shopify related developer",
-          "bhanu dova shopify",
-        ],
-      })
-
-      setJsonLd("home-site-schema", {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            name: "Bhanu Dova",
-            alternateName: ["BhanuDova", "Bhanudova", "bhanuDova", "Bhanu Dova", "bhanu dova"],
-            url: "https://bhanudova.in/",
-            jobTitle: "Shopify Developer",
-            description:
-              "Bhanu Dova (BhanuDova, Bhanudova, Bhanu Dova) is a Telugu Shopify developer sharing practical Shopify Liquid code, theme sections, and ecommerce UI patterns.",
-            knowsAbout: [
-              "Shopify",
-              "Shopify Liquid",
-              "Shopify Theme Development",
-              "React",
-              "Frontend Development",
-            ],
-          },
-          {
-            "@type": "WebSite",
-            name: "Bhanu Dova",
-            url: "https://bhanudova.in/",
-            inLanguage: "en",
-            potentialAction: {
-              "@type": "ReadAction",
-              target: "https://bhanudova.in/blog",
-            },
-          },
-          {
-            "@type": "ProfessionalService",
-            name: "Bhanu Dova Shopify Development",
-            url: "https://bhanudova.in/",
-            serviceType: [
-              "Shopify theme development",
-              "Shopify Liquid development",
-              "Custom Shopify sections",
-              "Shopify storefront UI development",
-            ],
-            areaServed: "Worldwide",
-          },
-        ],
-      })
+    // 1. Handle Static Pages
+    if (SEO_CONFIG[pathname]) {
+      applySeo(SEO_CONFIG[pathname])
+      
+      // Global schema for home page
+      if (pathname === "/") {
+        setJsonLd("global-schema", getBaseSchema())
+      } else {
+        setJsonLd("global-schema", null)
+      }
       return
     }
 
-    setJsonLd("home-site-schema", null)
+    // 2. Clear global schema if not on Home
+    setJsonLd("global-schema", null)
 
-    if (pathname === "/contact") {
-      applySeo({
-        title: "Contact Bhanu Dova | Shopify Developer",
-        description:
-          "Contact Bhanu Dova for Shopify theme customization, Shopify Liquid development, and frontend ecommerce UI work.",
-        path: "/contact",
-        keywords: ["shopify contact", "hire shopify developer", "custom shopify sections"],
-      })
-      return
-    }
-
-    if (pathname === "/about") {
-      applySeo({
-        title: "About Bhanu Dova | Shopify Developer Services",
-        description:
-          "Official about page of Bhanu Dova, a Telugu Shopify developer focused on custom theme development, Liquid coding, and reusable ecommerce sections.",
-        path: "/about",
-        keywords: ["about bhanu dova", "shopify developer services", "shopify liquid developer"],
-      })
-      return
-    }
-
-    if (pathname === "/blog") {
-      applySeo({
-        title: "Shopify Blog | Bhanu Dova",
-        description:
-          "Read practical Shopify and Liquid tutorials by Bhanu Dova, including storefront customization and Shopify developer tips.",
-        path: "/blog",
-        keywords: ["shopify tutorials", "shopify liquid tutorial", "shopify developer blog"],
-      })
-      return
-    }
-
+    // 3. Handle Category Pages (Dynamic)
     if (pathname.startsWith("/categories/")) {
       applySeo({
         title: "Shopify Section Categories | Bhanu Dova",
-        description:
-          "Browse Shopify section categories, reusable Liquid blocks, and storefront UI examples by Bhanu Dova.",
+        description: "Browse Shopify section categories, reusable Liquid blocks, and storefront UI examples by Bhanu Dova.",
         path: pathname,
         keywords: ["shopify sections", "shopify section code", "shopify liquid sections"],
       })
       return
     }
 
+    // 4. Blog Post SEO is handled within BlogPostRoutePage
     if (pathname.startsWith("/blog/")) {
       return
     }
 
+    // 5. Default Fallback
     applySeo({
-      title: "Bhanu Dova | Shopify Developer",
-      description:
-        "Bhanu Dova is a Shopify developer focused on custom sections, Liquid development, and storefront UI performance.",
+      title: "Bhanu Dova | Experienced Shopify Developer",
+      description: "Bhanu Dova is an experienced Shopify developer specializing in custom Liquid sections, theme development, and ecommerce UI.",
       path: pathname,
       robots: "noindex, follow",
     })
