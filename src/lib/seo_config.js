@@ -1,35 +1,26 @@
 export const SEO_CONFIG = {
   "/": {
     title: "bhanudova.in",
-    description: "Bhanu Dova (BhanuDova, Bhanu Dova, Bhanudova) is a professional Telugu Shopify developer specializing in custom Liquid code, theme sections, and high-performance ecommerce storefronts.",
+    description: "Expert Shopify developer specializing in custom Liquid sections, theme customization, and high-performance storefronts. Explore reusable Shopify section code.",
+    keywords: ["shopify developer", "custom shopify sections", "liquid code", "shopify theme customization"],
     path: "/",
-    keywords: [
-      "shopify expert",
-      "experienced shopify developer",
-      "shopify theme developer",
-      "shopify liquid expert",
-      "ecommerce ui developer",
-      "india shopify developer",
-      "bhanu dova shopify",
-      "bhanudova.in",
-    ],
   },
   "/contact": {
-    title: "Contact Bhanu Dova | Hire Shopify Developer",
-    description: "Get in touch with Bhanu Dova for Shopify theme customization, expert Liquid development, and custom storefront UI work. Available for hire.",
+    title: "bhanudova.in",
+    description: "Get in touch with Bhanu Dova for custom Shopify theme development, specialized Liquid sections, and professional ecommerce solutions.",
     path: "/contact",
-    keywords: ["shopify contact", "hire shopify developer", "custom shopify sections", "bhanu dova contact"],
+    keywords: ["hire shopify developer", "shopify contact", "bhanu dova contact"],
   },
   "/about": {
-    title: "About Bhanu Dova | Professional Shopify Developer",
-    description: "Learn more about Bhanu Dova, a Telugu Shopify developer focused on delivering high-quality custom theme solutions, Liquid coding, and reusable ecommerce patterns.",
+    title: "bhanudova.in",
+    description: "Learn about Bhanu Dova, a professional Shopify developer helping business owners build beautiful, fast, and high-converting online stores.",
     path: "/about",
-    keywords: ["about bhanu dova", "shopify developer services", "shopify liquid developer", "bhanu dova portfolio"],
+    keywords: ["about bhanu dova", "shopify expert", "ecommerce developer"],
   },
   "/blog": {
-    title: "Shopify Developer Blog | Tutorials & Tips by Bhanu Dova",
-    description: "Read practical Shopify and Liquid tutorials by Bhanu Dova. Master Shopify theme development with step-by-step guides and code snippets.",
+    title: "bhanudova.in",
+    description: "Read the latest Shopify development tutorials, Liquid tips, and ecommerce growth strategies from Bhanu Dova.",
     path: "/blog",
-    keywords: ["shopify tutorials", "shopify liquid tutorial", "shopify developer blog", "bhanu dova blog"],
-  },
-}
+    keywords: ["shopify blog", "liquid tutorials", "shopify development tips"],
+  }
+};

@@ -1,20 +1,17 @@
 import { useState, useEffect } from "react";
 
-const BlogImageSlider = ({ images, sliderKey, initialIndex = 0 }) => {
+const BlogImageSlider = ({ images, initialIndex = 0 }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isLoading, setIsLoading] = useState(true);
-  const [direction, setDirection] = useState("next");
 
   const total = images.length;
 
   const handleNext = () => {
-    setDirection("next");
     setIsLoading(true);
     setCurrentIndex((prev) => (prev + 1) % total);
   };
 
   const handlePrev = () => {
-    setDirection("prev");
     setIsLoading(true);
     setCurrentIndex((prev) => (prev - 1 + total) % total);
   };

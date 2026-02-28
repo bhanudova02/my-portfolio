@@ -3,7 +3,7 @@ import AboutPage from "./components/AboutPage"
 import { Routes, Route, Navigate, useLocation } from "react-router-dom"
 import BlogPage from "./components/BlogPage"
 import BlogPostRoutePage from "./components/BlogPostRoutePage"
-import CategoryRoutePage from "./components/CategoryRoutePage"
+import CategoryRoute from "./components/CategoryRoute"
 import ContactPage from "./components/ContactPage"
 import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton"
 import Footer from "./components/Footer"
@@ -71,7 +71,7 @@ function App() {
     // 3. Handle Category Pages (Dynamic)
     if (pathname.startsWith("/categories/")) {
       applySeo({
-        title: "Shopify Section Categories | Bhanu Dova",
+        title: "bhanudova.in",
         description: "Browse Shopify section categories, reusable Liquid blocks, and storefront UI examples by Bhanu Dova.",
         path: pathname,
         keywords: ["shopify sections", "shopify section code", "shopify liquid sections"],
@@ -86,7 +86,7 @@ function App() {
 
     // 5. Default Fallback
     applySeo({
-      title: "Bhanu Dova | Experienced Shopify Developer",
+      title: "bhanudova.in",
       description: "Bhanu Dova is an experienced Shopify developer specializing in custom Liquid sections, theme development, and ecommerce UI.",
       path: pathname,
       robots: "noindex, follow",
@@ -114,7 +114,7 @@ function App() {
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostRoutePage />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="/categories/:slug" element={<CategoryRoutePage />} />
+        <Route path="/categories/:slug" element={<CategoryRoute />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 

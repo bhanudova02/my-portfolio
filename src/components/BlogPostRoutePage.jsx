@@ -18,7 +18,7 @@ export default function BlogPostRoutePage() {
   useEffect(() => {
     if (!post) {
       applySeo({
-        title: "Blog Not Found | Bhanu Dova",
+        title: "bhanudova.in",
         description: "The requested Shopify article is not available.",
         path: `/blog/${slug || ""}`,
         robots: "noindex, follow",
@@ -32,7 +32,7 @@ export default function BlogPostRoutePage() {
     const publishedAt = toIsoDate(post.date)
 
     applySeo({
-      title: `${post.title} | Bhanu Dova`,
+      title: "bhanudova.in",
       description: post.excerpt,
       path: postPath,
       type: "article",
