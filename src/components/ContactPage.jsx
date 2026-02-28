@@ -10,7 +10,10 @@ import {
   FaTelegramPlane,
   FaWhatsapp,
   FaPaperPlane,
-  FaSpinner
+  FaSpinner,
+  FaUpload,
+  FaTimes,
+  FaFileAlt
 } from "react-icons/fa";
 
 // Form Validation Schema
@@ -23,6 +26,7 @@ const contactFormSchema = z.object({
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [file, setFile] = useState(null);
   const [submitStatus, setSubmitStatus] = useState(null);
 
   const {
@@ -55,10 +59,49 @@ export default function ContactPage() {
     },
   ];
 
+  const handleFileChange = (e) => {
+    const selectedFile = e.target.files?.[0];
+    if (selectedFile) {
+      if (selectedFile.size > 5 * 1024 * 1024) {
+        alert("Maximum file size is 5MB");
+        return;
+      }
+      setFile(selectedFile);
+    }
+  };
+
+  const removeFile = () => setFile(null);
+
   const onSubmit = async (validatedData) => {
     setIsSubmitting(true);
     setSubmitStatus(null);
     try {
+      let attachmentUrl = "No attachment";
+      let attachmentName = "No attachment";
+
+      if (file) {
+        const cloudName = "djghsszsx";
+        const uploadPreset = "bhanudova";
+
+        const formDataCloudinary = new FormData();
+        formDataCloudinary.append("file", file);
+        formDataCloudinary.append("upload_preset", uploadPreset);
+        formDataCloudinary.append("folder", "contact_attachments");
+
+        const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
+          method: "POST",
+          body: formDataCloudinary,
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to upload file to Cloudinary");
+        }
+
+        const data = await response.json();
+        attachmentUrl = data.secure_url;
+        attachmentName = file.name;
+      }
+
       // Submit form data to FormSubmit.co
       const contactEmail = "dovabhanu6@gmail.com";
       const submitResponse = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
@@ -69,6 +112,8 @@ export default function ContactPage() {
         },
         body: JSON.stringify({
           ...validatedData,
+          attachmentUrl: attachmentUrl,
+          attachmentName: attachmentName,
           _subject: `New Inquiry from ${validatedData.fullName}`,
           _template: "table"
         }),
@@ -80,6 +125,7 @@ export default function ContactPage() {
 
       setSubmitStatus({ type: 'success', message: "Message sent successfully! We'll get back to you soon." });
       reset();
+      setFile(null);
     } catch (err) {
       setSubmitStatus({ type: 'error', message: err.message || "An unexpected error occurred." });
     } finally {
