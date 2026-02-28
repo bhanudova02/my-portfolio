@@ -1,6 +1,6 @@
 export const SEO_CONFIG = {
   "/": {
-    title: "Bhanu Dova | Experienced Shopify Developer & Shopify Liquid Expert",
+    title: "bhanudova.in",
     description: "Bhanu Dova (BhanuDova, Bhanu Dova, Bhanudova) is a professional Telugu Shopify developer specializing in custom Liquid code, theme sections, and high-performance ecommerce storefronts.",
     path: "/",
     keywords: [
