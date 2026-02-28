@@ -1,4 +1,0 @@
-#DB Password: 0BeVcNcuiclR0gFE
-#Project URL: https://stxrlvwlfsbsgqpegrsd.supabase.co
-#Publishable API Key: sb_publishable_2_LVktyBxYqul0P26X9PQg_zTOWDQdQ
-#postgresql://postgres:[YOUR-PASSWORD]@db.stxrlvwlfsbsgqpegrsd.supabase.co:5432/postgres
