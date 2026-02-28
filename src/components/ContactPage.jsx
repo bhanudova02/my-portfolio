@@ -1,42 +1,28 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import {
-  FaEnvelope,
-  FaInstagram,
-  FaLinkedin,
-  FaPhoneAlt,
-  FaTelegramPlane,
-  FaWhatsapp,
-  FaPaperPlane,
+import { 
+  FaEnvelope, 
+  FaInstagram, 
+  FaLinkedin, 
+  FaPhoneAlt, 
+  FaTelegramPlane, 
+  FaWhatsapp, 
+  FaPaperPlane, 
   FaSpinner,
-  FaUpload,
   FaTimes,
-  FaFileAlt
+  FaCheckCircle
 } from "react-icons/fa";
-
-// Form Validation Schema
-const contactFormSchema = z.object({
-  fullName: z.string().min(2, "Full name is required"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().min(10, "Valid phone number is required"),
-  message: z.string().optional(),
-});
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [file, setFile] = useState(null);
-  const [submitStatus, setSubmitStatus] = useState(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
 
   const {
     register,
     handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm({
-    resolver: zodResolver(contactFormSchema),
-  });
+    reset
+  } = useForm();
 
   const contactInfo = [
     {
@@ -59,50 +45,10 @@ export default function ContactPage() {
     },
   ];
 
-  const handleFileChange = (e) => {
-    const selectedFile = e.target.files?.[0];
-    if (selectedFile) {
-      if (selectedFile.size > 5 * 1024 * 1024) {
-        alert("Maximum file size is 5MB");
-        return;
-      }
-      setFile(selectedFile);
-    }
-  };
-
-  const removeFile = () => setFile(null);
-
-  const onSubmit = async (validatedData) => {
+  const onSubmit = async (data) => {
     setIsSubmitting(true);
-    setSubmitStatus(null);
+    setErrorMessage(null);
     try {
-      let attachmentUrl = "No attachment";
-      let attachmentName = "No attachment";
-
-      if (file) {
-        const cloudName = "djghsszsx";
-        const uploadPreset = "bhanudova";
-
-        const formDataCloudinary = new FormData();
-        formDataCloudinary.append("file", file);
-        formDataCloudinary.append("upload_preset", uploadPreset);
-        formDataCloudinary.append("folder", "contact_attachments");
-
-        const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
-          method: "POST",
-          body: formDataCloudinary,
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to upload file to Cloudinary");
-        }
-
-        const data = await response.json();
-        attachmentUrl = data.secure_url;
-        attachmentName = file.name;
-      }
-
-      // Submit form data to FormSubmit.co
       const contactEmail = "dovabhanu6@gmail.com";
       const submitResponse = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
         method: "POST",
@@ -111,10 +57,8 @@ export default function ContactPage() {
           "Accept": "application/json"
         },
         body: JSON.stringify({
-          ...validatedData,
-          attachmentUrl: attachmentUrl,
-          attachmentName: attachmentName,
-          _subject: `New Inquiry from ${validatedData.fullName}`,
+          ...data,
+          _subject: `New Inquiry from ${data.fullName || 'User'}`,
           _template: "table"
         }),
       });
@@ -123,11 +67,10 @@ export default function ContactPage() {
         throw new Error("Failed to submit form");
       }
 
-      setSubmitStatus({ type: 'success', message: "Message sent successfully! We'll get back to you soon." });
+      setShowSuccessModal(true);
       reset();
-      setFile(null);
     } catch (err) {
-      setSubmitStatus({ type: 'error', message: err.message || "An unexpected error occurred." });
+      setErrorMessage(err.message || "An unexpected error occurred.");
     } finally {
       setIsSubmitting(false);
     }
@@ -141,6 +84,38 @@ export default function ContactPage() {
           <div className="text-center space-y-3">
             <FaSpinner className="h-10 w-10 text-teal-600 animate-spin mx-auto" />
             <p className="text-xs font-bold uppercase tracking-widest text-zinc-800">Sending Your Message...</p>
+          </div>
+        </div>
+      )}
+
+      {/* Success Modal */}
+      {showSuccessModal && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-zinc-900/60 backdrop-blur-sm">
+          <div className="relative bg-white rounded-xl shadow-2xl max-w-sm w-full p-8 text-center animate-in fade-in zoom-in duration-300">
+            <button 
+              onClick={() => setShowSuccessModal(false)}
+              className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 transition-colors"
+            >
+              <FaTimes className="text-xl" />
+            </button>
+            
+            <div className="flex justify-center mb-4">
+              <div className="bg-teal-100 p-3 rounded-full">
+                <FaCheckCircle className="text-teal-600 text-4xl" />
+              </div>
+            </div>
+            
+            <h3 className="text-xl font-bold text-zinc-800 mb-2">Message Sent!</h3>
+            <p className="text-zinc-600 leading-relaxed mb-6">
+              Message sent successfully! We'll get back to you soon.
+            </p>
+            
+            <button 
+              onClick={() => setShowSuccessModal(false)}
+              className="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 rounded-lg transition-all"
+            >
+              Close
+            </button>
           </div>
         </div>
       )}
@@ -202,9 +177,9 @@ export default function ContactPage() {
           </div>
 
           <div className="rounded-xs bg-white p-5 md:p-8 shadow-sm border border-zinc-100">
-            {submitStatus && (
-              <div className={`mb-6 p-4 rounded-xs text-sm font-semibold ${submitStatus.type === 'success' ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
-                {submitStatus.message}
+            {errorMessage && (
+              <div className="mb-6 p-4 rounded-xs text-sm font-semibold bg-red-50 text-red-700 border border-red-200">
+                {errorMessage}
               </div>
             )}
 
@@ -217,10 +192,10 @@ export default function ContactPage() {
                   id="fullName"
                   {...register("fullName")}
                   type="text"
+                  required
                   placeholder="Enter your full name"
-                  className={`w-full rounded-xs border ${errors.fullName ? 'border-red-400' : 'border-zinc-200'} bg-zinc-50/50 px-3.5 py-3 text-sm text-zinc-700 outline-none focus:border-teal-500 focus:bg-white transition-all`}
+                  className="w-full rounded-xs border border-zinc-200 bg-zinc-50/50 px-3.5 py-3 text-sm text-zinc-700 outline-none focus:border-teal-500 focus:bg-white transition-all"
                 />
-                {errors.fullName && <p className="mt-1 text-xs text-red-500 font-medium">{errors.fullName.message}</p>}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -232,10 +207,10 @@ export default function ContactPage() {
                     id="email"
                     {...register("email")}
                     type="email"
+                    required
                     placeholder="name@email.com"
-                    className={`w-full rounded-xs border ${errors.email ? 'border-red-400' : 'border-zinc-200'} bg-zinc-50/50 px-3.5 py-3 text-sm text-zinc-700 outline-none focus:border-teal-500 focus:bg-white transition-all`}
+                    className="w-full rounded-xs border border-zinc-200 bg-zinc-50/50 px-3.5 py-3 text-sm text-zinc-700 outline-none focus:border-teal-500 focus:bg-white transition-all"
                   />
-                  {errors.email && <p className="mt-1 text-xs text-red-500 font-medium">{errors.email.message}</p>}
                 </div>
 
                 <div>
@@ -246,10 +221,10 @@ export default function ContactPage() {
                     id="phone"
                     {...register("phone")}
                     type="tel"
+                    required
                     placeholder="+91 00000 00000"
-                    className={`w-full rounded-xs border ${errors.phone ? 'border-red-400' : 'border-zinc-200'} bg-zinc-50/50 px-3.5 py-3 text-sm text-zinc-700 outline-none focus:border-teal-500 focus:bg-white transition-all`}
+                    className="w-full rounded-xs border border-zinc-200 bg-zinc-50/50 px-3.5 py-3 text-sm text-zinc-700 outline-none focus:border-teal-500 focus:bg-white transition-all"
                   />
-                  {errors.phone && <p className="mt-1 text-xs text-red-500 font-medium">{errors.phone.message}</p>}
                 </div>
               </div>
 
@@ -262,9 +237,8 @@ export default function ContactPage() {
                   {...register("message")}
                   rows={5}
                   placeholder="Tell us what custom section design you need..."
-                  className={`w-full rounded-xs border ${errors.message ? 'border-red-400' : 'border-zinc-200'} bg-zinc-50/50 px-3.5 py-3 text-sm text-zinc-700 outline-none focus:border-teal-500 focus:bg-white transition-all resize-y`}
+                  className="w-full rounded-xs border border-zinc-200 bg-zinc-50/50 px-3.5 py-3 text-sm text-zinc-700 outline-none focus:border-teal-500 focus:bg-white transition-all resize-y"
                 />
-                {errors.message && <p className="mt-1 text-xs text-red-500 font-medium">{errors.message.message}</p>}
               </div>
 
               <button
