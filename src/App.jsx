@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import AboutPage from "./components/AboutPage"
 import { Routes, Route, Navigate, useLocation } from "react-router-dom"
 import BlogPage from "./components/BlogPage"
-import BlogPostRoutePage from "./components/BlogPostRoutePage"
+import BlogPostRoute from "./components/BlogPostRoute"
 import CategoryRoute from "./components/CategoryRoute"
 import ContactPage from "./components/ContactPage"
 import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton"
@@ -112,7 +112,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/blog" element={<BlogPage />} />
-        <Route path="/blog/:slug" element={<BlogPostRoutePage />} />
+        <Route path="/blog/:slug" element={<BlogPostRoute />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/categories/:slug" element={<CategoryRoute />} />
         <Route path="*" element={<Navigate to="/" replace />} />
@@ -121,7 +121,7 @@ function App() {
       <footer>
         <Footer />
       </footer>
-      <FloatingWhatsAppButton />
+      {!pathname.startsWith("/blog/") && <FloatingWhatsAppButton />}
     </>
   )
 }

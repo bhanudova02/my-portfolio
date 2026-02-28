@@ -44,8 +44,6 @@ export const blogPosts = [
     date: "Feb 22, 2026",
     logo: BlogGooleAuthLogo,
     image: HeroImage,
-
-    // ✅ Added extra useful blog metadata (optional but recommended)
     author: "Bhanu Dova",
     category: "Shopify Development",
     rating: 4.9,
@@ -57,6 +55,298 @@ export const blogPosts = [
       "Shopify social login setup",
       "Shopify authentication guide"
     ],
+    // ✅ Modern Telugu Translation
+    telugu: {
+      title: "Shopify లో Google OAuth Login ని ఎలా యాడ్ చేయాలి",
+      excerpt: "మీ Shopify Store కి Google login ని ఎలా యాడ్ చేయాలో ఈ Guide లో సింపుల్ గా తెలుసుకోండి. దీని కోసం Google Cloud Setup ఎలా చేయాలో కూడా వివరిస్తాము.",
+      tag: "Guides",
+      steps: [
+        {
+          title: "Shopify Store లో Google OAuth Login ని ఎలా సెటప్ చేయాలి (Step-by-Step)",
+          subTitle: "",
+          description_one: "ఈ రోజుల్లో Online Shopping చేసే కస్టమర్లు ఫాస్ట్ గా లాగిన్ అవ్వాలని కోరుకుంటారు. మీ Shopify Store లో Google OAuth Login యాడ్ చేయడం వల్ల User Experience మెరుగుపడుతుంది మరియు Sales కూడా పెరుగుతాయి.",
+          description_two: "Google Login వల్ల కస్టమర్లు వాళ్ళ ఆల్రెడీ ఉన్న Google Accounts తోనే లాగిన్ అవ్వచ్చు. కొత్త Password క్రియేట్ చేయాల్సిన అవసరం ఉండదు, దీనివల్ల Checkout Process ఈజీ అవుతుంది.",
+          description_three: "ఈ కంప్లీట్ Guide లో Google Login యాడ్ చేసే Process ని Step-by-Step చూద్దాం.",
+        },
+        {
+          title: "",
+          subTitle: "ముందుగా దీని వల్ల వచ్చే ఉపయోగాలు చూద్దాం:",
+          bullets: [
+            "కస్టమర్లకు ఫాస్ట్ Login Experience",
+            "Password గుర్తుపెట్టుకునే తలనొప్పి ఉండదు",
+            "Checkout Time లో Conversion Rate పెరుగుతుంది",
+            "Safe మరియు Secure లాగిన్ మెథడ్"
+          ],
+        },
+        {
+          title: "Step 1 — Customer Accounts Settings చెక్ చేయండి",
+          subTitle: "",
+          description_one: "• మీ <b>Shopify Admin Dashboard</b> ఓపెన్ చేసి, కింద ఉన్న <b>Settings</b> ఐకాన్ Click చేయండి.",
+          description_two: "• <b>Settings Sidebar</b> లో, <b>Customer accounts</b> Option ని సెలెక్ట్ చేయండి.",
+          description_three: `• <b>"Sign-in links"</b> Section లో <b>"Customer accounts (Recommended)"</b> సెలెక్ట్ అయి ఉందో లేదో చూడండి.`,
+          description_four: `• అదే పేజీలో <b>Authentication</b> Row ని వెతికి <b>Manage</b> బటన్ ని Click చేయండి.`,
+          description_five: `• ఈ <b>Manage</b> బటన్ Click చేయడం వల్ల మీకు Login Options కనిపిస్తాయి.`,
+          description_six: `• <b>"Available connections"</b> Section కింద మీకు రకరకాల Social Providers కనిపిస్తారు.`,
+          description_seven: `• అక్కడ <b>Google</b> ని వెతికి <b>Connect</b> బటన్ ని Click చేసి Process స్టార్ట్ చేయండి.`,
+          description_eight: `• ఇప్పుడు మీరు <b>Google Cloud Console</b> నుండి వచ్చే <b>Client ID</b> మరియు <b>Client Secret</b> ని ఇక్కడ ఎంటర్ చేయాల్సి ఉంటుంది.`
+        },
+        {
+          // Images
+        },
+        {
+          title: "Step 2 — Google Cloud Console సెటప్ చేయండి",
+          subTitle: "OAuth App మరియు Credentials క్రియేట్ చేయడం",
+          description_one: "• కొత్త Tab లో <a class='underline text-blue-800' href='https://console.cloud.google.com/' target='_blank'><b>https://console.cloud.google.com</b></a> ని ఓపెన్ చేయండి.",
+          description_two: "• మీ Google Account తో సైన్ ఇన్ అవ్వండి. ఒకవేళ మీరు ఫస్ట్ టైమ్ వాడుతుంటే Setup Prompts ని ఫాలో అవ్వండి.",
+        },
+        {
+          para_setps_img_slider: [
+            {
+              paragraph: "• పైన ఉన్న బార్ లో <b>Select a project</b> Click చేసి, <b>New Project</b> ని ఎంచుకోండి. మీ Store పేరుని Project Name గా ఇచ్చి <b>Create</b> Click చేయండి.",
+              image: google_login_step_img_6
+            },
+            {
+              paragraph: "• కొనసాగించడానికి <b>“New Project”</b> ని సెలెక్ట్ చేసుకోండి.",
+              image: google_login_step_img_7
+            },
+            {
+              paragraph: "• మీ Project Details ఎంటర్ చేసి <b>Create</b> బటన్ ని నొక్కండి.",
+              image: google_login_step_img_8
+            },
+            {
+              paragraph: "• Project క్రియేట్ అవ్వడానికి కొన్ని సెకన్లు పడుతుంది. ఆ తర్వాత వచ్చే Notification లో <b>Select Project</b> ని Click చేయండి.",
+              image: google_login_step_img_9
+            },
+            {
+              paragraph: "• Navigation Menu లో <b>APIs & Services</b> కి వెళ్లి <b>OAuth consent screen</b> Option ని ఎంచుకోండి.",
+              image: google_login_step_img_10
+            },
+            {
+              paragraph: "• Sidebar లో ఉన్న <b>OAuth consent screen</b> ని Click చేయండి.",
+              image: google_login_step_img_11
+            },
+            {
+              paragraph: "• <b>Get Started</b> బటన్ ని Click చేయండి.",
+              image: google_login_step_img_12
+            },
+            {
+              paragraph: "• మీ Project Information ఫిల్ చేసి Next Click చేయండి. Audience లో <b>External</b> సెలెక్ట్ చేయండి.",
+              image: google_login_step_img_13
+            },
+            {
+              paragraph: "• మీ Email ఇచ్చి, అన్ని Conditions కి అంగీకరిస్తూ <b>Create</b> Click చేయండి.",
+              image: google_login_step_img_14
+            },
+            {
+              paragraph: "• ఇప్పుడు <b>“Create OAuth client”</b> బటన్ ని Click చేయండి.",
+              image: google_login_step_img_15
+            },
+            {
+              paragraph: "• Application Type లో <b>“Web application”</b> సెలెక్ట్ చేయండి మరియు దానికి ఒక పేరు ఇవ్వండి.",
+              image: google_login_step_img_16
+            },
+            {
+              paragraph: "• Authorized JavaScript Origins లో <b>“Add URI”</b> Click చేసి అవసరమైన Links ని యాడ్ చేయండి.",
+              image: google_login_step_img_17
+            },
+            {
+              paragraph: "• మీ Shopify Settings నుండి Link ని Copy చేసి ఇక్కడ Paste చేయండి.",
+              image: google_login_step_img_18
+            },
+            {
+              paragraph: "• Authorized Redirect URIs లో కూడా Shopify ఇచ్చిన Redirect URL ని యాడ్ చేయండి.",
+              image: google_login_step_img_19
+            },
+            {
+              paragraph: "• మీ Shopify Admin నుండి Redirect URL ని Copy చేసి ఇక్కడ Save చేయండి.",
+              image: google_login_step_img_20
+            },
+            {
+              paragraph: "• అన్ని Details సరిగ్గా ఉన్నాయో లేదో చూసి <b>Create</b> Click చేయండి.",
+              image: google_login_step_img_21
+            },
+            {
+              paragraph: "• ఇప్పుడు క్రియేట్ అయిన <b>Client ID</b> ని Copy చేసి మీ Shopify Settings లో Paste చేయండి.",
+              image: google_login_step_img_22
+            },
+            {
+              paragraph: "• Project Details లోకి వెళ్లి <b>Client Secret</b> ని కూడా Copy చేయండి.",
+              image: google_login_step_img_23
+            },
+            {
+              paragraph: "• Copy చేసిన <b>Client Secret</b> ని Shopify Dashboard లో Save చేయండి.",
+              image: google_login_step_img_24
+            },
+            {
+              paragraph: "• వివరాలన్నీ చెక్ చేసుకుని పైన ఉన్న <b>Save</b> బటన్ ని Click చేయండి.",
+              image: google_login_step_img_25
+            },
+            {
+              paragraph: "• తిరిగి మీ Shopify Admin లోని Customer Accounts పేజీ కి వెళ్లి <b>Manage</b> Click చేయండి.",
+              image: google_login_step_img_26
+            },
+            {
+              paragraph: "• Google Login పక్కన ఉన్న మూడు చుక్కలపై Click చేసి <b>“Turn On”</b> చేయండి.",
+              image: google_login_step_img_27
+            },
+            {
+              paragraph: "• ఇప్పుడు మీ వెబ్‌సైట్ ఓపెన్ చేసి Account బటన్ Click చేస్తే <b>“Continue with Google”</b> Option కనిపిస్తుంది.",
+              image: google_login_step_img_28
+            },
+            {
+              paragraph: "• Setup కంప్లీట్ అయింది. కస్టమర్లు ఇప్పుడు ఈజీగా Google తో లాగిన్ అవ్వచ్చు.",
+              image: google_login_step_img_29
+            },
+          ]
+        },
+      ]
+    },
+    // ✅ Modern Hindi Translation (Mixed with English)
+    hindi: {
+      title: "Shopify में Google OAuth Login कैसे ऐड करें",
+      excerpt: "अपने Shopify store में Google login ऐड करने का आसान तरीका इस Guide में सीखें। इसके लिए Google Cloud setup कैसे करना है, यह भी हम बताएंगे।",
+      tag: "Guides",
+      steps: [
+        {
+          title: "Shopify Store में Google OAuth Login सेट करने का Step-by-Step तरीका",
+          subTitle: "",
+          description_one: "आज के समय में Online Shopping करने वाले कस्टूमर्स फ़ास्ट लॉगिन चाहते हैं। अपने Shopify Store में Google OAuth Login ऐड करने से User Experience बेहतर होता है और Sales भी बढ़ती हैं।",
+          description_two: "Google Login की मदद से कस्टूमर्स अपने पुराने Google Accounts से ही लॉगिन कर सकते हैं। नया Password बनाने की ज़रूरत नहीं होती, जिससे Checkout Process आसान हो जाता है।",
+          description_three: "इस कम्प्लीट Guide में हम Google Login ऐड करने का Process Step-by-Step देखेंगे।",
+        },
+        {
+          title: "",
+          subTitle: "शुरू करने से पहले इसके फायदे जान लेते हैं:",
+          bullets: [
+            "कस्टूमर्स के लिए फ़ास्ट Login Experience",
+            "Password याद रखने की टेंशन खत्म",
+            "Checkout के समय Conversion Rate बढ़ता है",
+            "Safe और Secure लॉगिन मेथड"
+          ],
+        },
+        {
+          title: "Step 1 — Customer Accounts Settings चेक करें",
+          subTitle: "",
+          description_one: "• अपना <b>Shopify Admin Dashboard</b> ओपन करें और नीचे दिए गए <b>Settings</b> आइकॉन पर Click करें.",
+          description_two: "• <b>Settings Sidebar</b> में, <b>Customer accounts</b> Option को सेलेक्ट करें.",
+          description_three: `• <b>"Sign-in links"</b> Section में <b>"Customer accounts (Recommended)"</b> सेलेक्ट है या नहीं, यह चेक करें.`,
+          description_four: `• उसी पेज पर <b>Authentication</b> Row ढूँढें और <b>Manage</b> बटन पर Click करें.`,
+          description_five: `• <b>Manage</b> बटन Click करने पर आपको Login Options दिखाई देंगे.`,
+          description_six: `• <b>"Available connections"</b> Section के नीचे आपको कई Social Providers मिलेंगे.`,
+          description_seven: `• वहां <b>Google</b> को ढूँढें और <b>Connect</b> बटन पर Click करके Process शुरू करें.`,
+          description_eight: `• अब आपको <b>Google Cloud Console</b> से मिलने वाला <b>Client ID</b> और <b>Client Secret</b> यहाँ एंटर करना होगा.`
+        },
+        {
+          // Images
+        },
+        {
+          title: "Step 2 — Google Cloud Console सेटअप करें",
+          subTitle: "OAuth App और Credentials क्रिएट करना",
+          description_one: "• नए Tab में <a class='underline text-blue-800' href='https://console.cloud.google.com/' target='_blank'><b>https://console.cloud.google.com</b></a> ओपन करें.",
+          description_two: "• अपने Google Account से साइन इन करें. अगर आप पहली बार इस्तेमाल कर रहे हैं, तो Setup Prompts को फॉलो करें.",
+        },
+        {
+          para_setps_img_slider: [
+            {
+              paragraph: "• ऊपर दिए गए बार में <b>Select a project</b> पर Click करें और <b>New Project</b> चुनें. अपने स्टोर का नाम Project Name में दें और <b>Create</b> पर Click करें.",
+              image: google_login_step_img_6
+            },
+            {
+              paragraph: "• आगे बढ़ने के लिए इस Modal से <b>“New Project”</b> सेलेक्ट करें.",
+              image: google_login_step_img_7
+            },
+            {
+              paragraph: "• अपनी Project Details एंटर करें और <b>Create</b> बटन दबाएं.",
+              image: google_login_step_img_8
+            },
+            {
+              paragraph: "• Project क्रिएट होने में कुछ सेकंड्स लगेंगे. उसके बाद आने वाले Notification में <b>Select Project</b> पर Click करें.",
+              image: google_login_step_img_9
+            },
+            {
+              paragraph: "• Navigation Menu में <b>APIs & Services</b> पर जाएं और <b>OAuth consent screen</b> Option चुनें.",
+              image: google_login_step_img_10
+            },
+            {
+              paragraph: "• Sidebar में दिए गए <b>OAuth consent screen</b> पर Click करें.",
+              image: google_login_step_img_11
+            },
+            {
+              paragraph: "• <b>Get Started</b> बटन पर Click करें.",
+              image: google_login_step_img_12
+            },
+            {
+              paragraph: "• अपनी Project Information भरें और Next Click करें. Audience में <b>External</b> सेलेक्ट करें.",
+              image: google_login_step_img_13
+            },
+            {
+              paragraph: "• अपना Email दें और सभी Conditions को मानकर <b>Create</b> पर Click करें.",
+              image: google_login_step_img_14
+            },
+            {
+              paragraph: "• अब <b>“Create OAuth client”</b> बटन पर Click करें.",
+              image: google_login_step_img_15
+            },
+            {
+              paragraph: "• Application Type में <b>“Web application”</b> चुनें और उसे एक नाम दें.",
+              image: google_login_step_img_16
+            },
+            {
+              paragraph: "• Authorized JavaScript Origins में <b>“Add URI”</b> पर Click करके ज़रूरी Links ऐड करें.",
+              image: google_login_step_img_17
+            },
+            {
+              paragraph: "• अपनी Shopify Settings से Link कॉपी करके यहाँ Paste करें.",
+              image: google_login_step_img_18
+            },
+            {
+              paragraph: "• Authorized Redirect URIs में भी Shopify द्वारा दिया गया Redirect URL ऐड करें.",
+              image: google_login_step_img_19
+            },
+            {
+              paragraph: "• अपने Shopify Admin से Redirect URL कॉपी करके यहाँ सेव करें.",
+              image: google_login_step_img_20
+            },
+            {
+              paragraph: "• सभी Details चेक करें और <b>Create</b> पर Click करें.",
+              image: google_login_step_img_21
+            },
+            {
+              paragraph: "• अब क्रिएट हुआ <b>Client ID</b> कॉपी करें और अपनी Shopify Settings में Paste करें.",
+              image: google_login_step_img_22
+            },
+            {
+              paragraph: "• Project Details में जाकर <b>Client Secret</b> को भी कॉपी करें.",
+              image: google_login_step_img_23
+            },
+            {
+              paragraph: "• कॉपी किया हुआ <b>Client Secret</b> अपनी Shopify Dashboard में सेव करें.",
+              image: google_login_step_img_24
+            },
+            {
+              paragraph: "• सभी डिटेल्स चेक करके ऊपर दिए गए <b>Save</b> बटन पर Click करें.",
+              image: google_login_step_img_25
+            },
+            {
+              paragraph: "• वापस अपने Shopify Admin के Customer Accounts पेज पर जाएं और <b>Manage</b> पर Click करें.",
+              image: google_login_step_img_26
+            },
+            {
+              paragraph: "• Google Login के पास दिए गए तीन डॉट्स पर Click करके <b>“Turn On”</b> करें.",
+              image: google_login_step_img_27
+            },
+            {
+              paragraph: "• अब अपनी वेबसाइट ओपन करें और Account बटन पर Click करें, वहां आपको <b>“Continue with Google”</b> Option दिखेगा.",
+              image: google_login_step_img_28
+            },
+            {
+              paragraph: "• Setup कम्पलीट हो गया है. कस्टूमर्स अब आसानी से Google से लॉगिन कर पाएंगे.",
+              image: google_login_step_img_29
+            },
+          ]
+        },
+      ]
+    },
     steps: [
       {
         title: "Integrating Google OAuth Login in Shopify Store Theme (Step-by-Step Guide)",

@@ -84,7 +84,17 @@ const BlogImageSlider = ({ images, initialIndex = 0 }) => {
   );
 };
 
-export default function BlogPostPage({ post }) {
+export default function BlogPostPage({ post, currentLang = "English" }) {
+  // Use selected language data, fallback to English
+  const isTelugu = currentLang === "Telugu";
+  const isHindi = currentLang === "Hindi";
+  
+  let content = post;
+  if (isTelugu && post.telugu) content = post.telugu;
+  if (isHindi && post.hindi) content = post.hindi;
+
+  const steps = content.steps || post.steps;
+
   const renderStepDescription = (text) => (
     <p
       className="text-zinc-700 leading-relaxed"
@@ -97,17 +107,17 @@ export default function BlogPostPage({ post }) {
       <section>
         <div className="pt-10 md:pt-12 lg:pt-16 pb-6 w-[90%] max-w-5xl mx-auto">
           <p className="inline-flex rounded-xs bg-teal-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-700">
-            {post.tag}
+            {content.tag}
           </p>
-          <h1 className="main-title-size font-extrabold text-zinc-800 mt-4 leading-tight">{post.title}</h1>
+          <h1 className="main-title-size font-extrabold text-zinc-800 mt-4 leading-tight">{content.title}</h1>
           <div className="mt-4 flex items-center gap-3 text-sm text-zinc-500 font-medium">
             <span>{post.date}</span>
             <span>•</span>
             <span>{post.readTime}</span>
           </div>
-          <p className="my-5 text-base text-zinc-600 leading-relaxed">{post.excerpt}</p>
+          <p className="my-5 text-base text-zinc-600 leading-relaxed">{content.excerpt}</p>
           <div>
-            <img src={post.logo} alt={post.title} className="w-56" />
+            <img src={post.logo} alt={content.title} className="w-56" />
           </div>
         </div>
       </section>
@@ -115,69 +125,73 @@ export default function BlogPostPage({ post }) {
       <section>
         <div className="pb-16 md:pb-20 w-[90%] max-w-5xl mx-auto">
           <article className="bg-white rounded-xs border border-gray-200 p-6 md:p-8 space-y-12 shadow-sm">
-            {post.steps.map((step, index) => (
-              <div key={`${post.slug}-step-${index}`} className="space-y-4">
-                <div className="space-y-2 w-full">
-                  <h2 className="text-xl md:text-2xl font-bold text-zinc-800 tracking-tight">{step.title}</h2>
-                  <div className="text-sm md:text-base space-y-3">
-                    {step.subTitle && <h3 className="text-lg font-bold text-zinc-700">{step.subTitle}</h3>}
-                    {step.description_one && renderStepDescription(step.description_one)}
-                    {step.description_two && renderStepDescription(step.description_two)}
-                    {step.description_three && renderStepDescription(step.description_three)}
-                    {step.description_four && renderStepDescription(step.description_four)}
-                    {step.description_five && renderStepDescription(step.description_five)}
-                    {step.description_six && renderStepDescription(step.description_six)}
-                    {step.description_seven && renderStepDescription(step.description_seven)}
-                    {step.description_eight && renderStepDescription(step.description_eight)}
-                    {step.bullets && (
-                      <ul className="list-disc pl-5 space-y-2 text-zinc-700 font-medium">
-                        {step.bullets.map((bullet, bulletIndex) => (
-                          <li key={`${post.slug}-bullet-${bulletIndex}`}>{bullet}</li>
-                        ))}
-                      </ul>
-                    )}
+            {steps.map((step, index) => {
+              // For images, we still need to refer to the original English step object
+              // if the telugu step object doesn't have them
+              const originalStep = post.steps[index] || {};
+              
+              return (
+                <div key={`${post.slug}-step-${index}`} className="space-y-4">
+                  <div className="space-y-2 w-full">
+                    <h2 className="text-xl md:text-2xl font-bold text-zinc-800 tracking-tight">{step.title}</h2>
+                    <div className="text-sm md:text-base space-y-3">
+                      {step.subTitle && <h3 className="text-lg font-bold text-zinc-700">{step.subTitle}</h3>}
+                      {step.description_one && renderStepDescription(step.description_one)}
+                      {step.description_two && renderStepDescription(step.description_two)}
+                      {step.description_three && renderStepDescription(step.description_three)}
+                      {step.description_four && renderStepDescription(step.description_four)}
+                      {step.description_five && renderStepDescription(step.description_five)}
+                      {step.description_six && renderStepDescription(step.description_six)}
+                      {step.description_seven && renderStepDescription(step.description_seven)}
+                      {step.description_eight && renderStepDescription(step.description_eight)}
+                      {step.bullets && (
+                        <ul className="list-disc pl-5 space-y-2 text-zinc-700 font-medium">
+                          {step.bullets.map((bullet, bulletIndex) => (
+                            <li key={`${post.slug}-bullet-${bulletIndex}`}>{bullet}</li>
+                          ))}
+                        </ul>
+                      )}
 
-                    {/* Regular Step Images Slider */}
-                    {(step.setps_img || step.steps_img) && (
-                      <BlogImageSlider 
-                        images={step.setps_img || step.steps_img || []} 
-                        sliderKey={`${post.slug}-step-${index}`}
-                      />
-                    )}
+                      {/* Regular Step Images Slider - Using originalStep for images */}
+                      {(originalStep.setps_img || originalStep.steps_img) && (
+                        <BlogImageSlider 
+                          images={originalStep.setps_img || originalStep.steps_img || []} 
+                        />
+                      )}
 
-                    {/* Paragraph Step Images Slider */}
-                    {step.para_setps_img_slider && step.para_setps_img_slider.length > 0 && (
-                      <BlogImageSlider 
-                        images={step.para_setps_img_slider} 
-                        sliderKey={`${post.slug}-para-slider-${index}`}
-                      />
-                    )}
+                      {/* Paragraph Step Images Slider */}
+                      {step.para_setps_img_slider && step.para_setps_img_slider.length > 0 && (
+                        <BlogImageSlider 
+                          images={step.para_setps_img_slider} 
+                        />
+                      )}
 
-                    {step.para_setps_img && step.para_setps_img.length > 0 && step.para_setps_img.map((item, paraIndex) => (
-                      <div key={`${post.slug}-para-step-${index}-${paraIndex}`} className="mt-10 space-y-4">
-                        {item.paragraph && (
-                          <div className="bg-zinc-50 border-l-4 border-teal-500 p-4 rounded-xs">
-                            <p
-                              className="text-zinc-700 leading-relaxed font-medium"
-                              dangerouslySetInnerHTML={{ __html: item.paragraph }}
-                            />
-                          </div>
-                        )}
-                        {item.image && (
-                          <div className="overflow-hidden rounded-xs border-4 border-gray-400">
-                            <img
-                              src={item.image}
-                              alt={`Step ${index + 1} Para Image ${paraIndex + 1}`}
-                              className="w-full rounded-xs"
-                            />
-                          </div>
-                        )}
-                      </div>
-                    ))}
+                      {step.para_setps_img && step.para_setps_img.length > 0 && step.para_setps_img.map((item, paraIndex) => (
+                        <div key={`${post.slug}-para-step-${index}-${paraIndex}`} className="mt-10 space-y-4">
+                          {item.paragraph && (
+                            <div className="bg-zinc-50 border-l-4 border-teal-500 p-4 rounded-xs">
+                              <p
+                                className="text-zinc-700 leading-relaxed font-medium"
+                                dangerouslySetInnerHTML={{ __html: item.paragraph }}
+                              />
+                            </div>
+                          )}
+                          {item.image && (
+                            <div className="overflow-hidden rounded-xs border-4 border-gray-400">
+                              <img
+                                src={item.image}
+                                alt={`Step ${index + 1} Para Image ${paraIndex + 1}`}
+                                className="w-full rounded-xs"
+                              />
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </article>
         </div>
       </section>
