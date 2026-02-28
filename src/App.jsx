@@ -121,7 +121,7 @@ function App() {
       <footer>
         <Footer />
       </footer>
-      {pathname === "/contact" && <FloatingWhatsAppButton />}
+      <FloatingWhatsAppButton />
     </>
   )
 }

@@ -1,4 +1,39 @@
+import { FaCode, FaPaintBrush, FaRocket, FaChartLine, FaExchangeAlt, FaHeadset } from "react-icons/fa";
+
 export default function AboutPage() {
+  const services = [
+    {
+      title: "Custom Store Design",
+      description: "Need a unique look for your brand? I build custom Shopify themes from scratch so your store looks different from the competition and matches your brand perfectly.",
+      icon: FaPaintBrush,
+    },
+    {
+      title: "Modify Existing Themes",
+      description: "Already have a theme but want to change something? I can add new features or modify your current layout to work exactly the way you need it to.",
+      icon: FaCode,
+    },
+    {
+      title: "Faster Loading Speed",
+      description: "A slow store makes customers leave. I optimize your store to make it load lightning-fast, providing a better experience for your visitors and helping you get more sales.",
+      icon: FaRocket,
+    },
+    {
+      title: "Increase Your Sales",
+      description: "I don't just build pretty websites; I build stores that sell. I use proven design strategies to help turn your website visitors into paying customers.",
+      icon: FaChartLine,
+    },
+    {
+      title: "Switch to Shopify",
+      description: "Moving from another platform like WooCommerce or Magento? I handle the move safely, making sure all your products and customers are moved to Shopify without any issues.",
+      icon: FaExchangeAlt,
+    },
+    {
+      title: "Setup & Support",
+      description: "I provide ongoing support to keep your store running smoothly. If you have a bug or need a small update, I am always here to help you.",
+      icon: FaHeadset,
+    },
+  ];
+
   return (
     <main className="bg-gray-50">
       <section className="pt-8 pb-14 md:py-14 lg:py-18 w-[90%] max-w-6xl mx-auto">
@@ -19,57 +54,28 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-10 lg:mt-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-zinc-800 border-b border-zinc-200 pb-4 mb-8">How I Can Help You</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-zinc-800 border-b border-zinc-200 pb-4 mb-8">How I Can Help You</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            
-            {/* Service 1 */}
-            <article className="rounded-xs border border-zinc-200 bg-white p-6 md:p-8 flex flex-col h-full hover:border-teal-500 transition-colors">
-                <h3 className="text-xl font-bold text-zinc-800 mb-3">Custom Store Design</h3>
-                <p className="text-sm md:text-[15px] text-zinc-600 leading-relaxed flex-grow">
-                Need a unique look for your brand? I build custom Shopify themes from scratch so your store looks different from the competition and matches your brand perfectly.
-                </p>
-            </article>
-
-            {/* Service 2 */}
-            <article className="rounded-xs border border-zinc-200 bg-white p-6 md:p-8 flex flex-col h-full hover:border-teal-500 transition-colors">
-                <h3 className="text-xl font-bold text-zinc-800 mb-3">Modify Existing Themes</h3>
-                <p className="text-sm md:text-[15px] text-zinc-600 leading-relaxed flex-grow">
-                Already have a theme but want to change something? I can add new features or modify your current layout to work exactly the way you need it to.
-                </p>
-            </article>
-
-            {/* Service 3 */}
-            <article className="rounded-xs border border-zinc-200 bg-white p-6 md:p-8 flex flex-col h-full hover:border-teal-500 transition-colors">
-                <h3 className="text-xl font-bold text-zinc-800 mb-3">Faster Loading Speed</h3>
-                <p className="text-sm md:text-[15px] text-zinc-600 leading-relaxed flex-grow">
-                A slow store makes customers leave. I optimize your store to make it load lightning-fast, providing a better experience for your visitors and helping you get more sales.
-                </p>
-            </article>
-
-             {/* Service 4 */}
-             <article className="rounded-xs border border-zinc-200 bg-white p-6 md:p-8 flex flex-col h-full hover:border-teal-500 transition-colors">
-                <h3 className="text-xl font-bold text-zinc-800 mb-3">Increase Your Sales</h3>
-                <p className="text-sm md:text-[15px] text-zinc-600 leading-relaxed flex-grow">
-                I don't just build pretty websites; I build stores that sell. I use proven design strategies to help turn your website visitors into paying customers.
-                </p>
-            </article>
-
-            {/* Service 5 */}
-            <article className="rounded-xs border border-zinc-200 bg-white p-6 md:p-8 flex flex-col h-full hover:border-teal-500 transition-colors">
-                <h3 className="text-xl font-bold text-zinc-800 mb-3">Switch to Shopify</h3>
-                <p className="text-sm md:text-[15px] text-zinc-600 leading-relaxed flex-grow">
-                Moving from another platform like WooCommerce or Magento? I handle the move safely, making sure all your products and customers are moved to Shopify without any issues.
-                </p>
-            </article>
-
-            {/* Service 6 */}
-            <article className="rounded-xs border border-zinc-200 bg-white p-6 md:p-8 flex flex-col h-full hover:border-teal-500 transition-colors">
-                <h3 className="text-xl font-bold text-zinc-800 mb-3">Setup & Support</h3>
-                <p className="text-sm md:text-[15px] text-zinc-600 leading-relaxed flex-grow">
-                I provide ongoing support to keep your store running smoothly. If you have a bug or need a small update, I am always here to help you.
-                </p>
-            </article>
-
+              {services.map((service, index) => (
+                <article 
+                  key={index} 
+                  className="group relative overflow-hidden rounded-md border-2 border-zinc-200 bg-white p-7 md:p-9 shadow-sm transition-all duration-300 hover:border-teal-500 hover:shadow-xl hover:-translate-y-1.5"
+                >
+                  <div className="relative z-10">
+                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-600 transition-colors duration-300 group-hover:bg-teal-600 group-hover:text-white">
+                      <service.icon className="text-xl" />
+                    </div>
+                    
+                    <h3 className="text-lg font-bold text-zinc-800 mb-3 group-hover:text-teal-700 transition-colors">
+                      {service.title}
+                    </h3>
+                    
+                    <p className="text-sm md:text-[14.5px] text-zinc-500 leading-relaxed font-medium">
+                      {service.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
             </div>
         </div>
 

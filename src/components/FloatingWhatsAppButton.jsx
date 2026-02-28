@@ -1,7 +1,7 @@
 import { FaWhatsapp } from "react-icons/fa";
 
 export default function FloatingWhatsAppButton() {
-  const whatsappNumber = "919000000000";
+  const whatsappNumber = "917660952680";
   const defaultMessage = "Hi, I need help with a custom Shopify section.";
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(defaultMessage)}`;
 

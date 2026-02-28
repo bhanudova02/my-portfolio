@@ -36,7 +36,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-y-6">
               <div>
                 <h3 className="text-white font-semibold mb-4">Quick Links</h3>
                 <ul className="space-y-2 text-sm">
@@ -72,43 +72,51 @@ export default function Footer() {
               </div>
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-white font-semibold mb-4">Contact Us</h3>
+                  <h3 className="text-white font-semibold mb-4">Follow Us</h3>
                   <div className="space-y-3 text-sm">
-                    <div className="flex items-center gap-3 hover:text-white transition cursor-pointer">
+                    <a 
+                      href="https://www.instagram.com/bhanu_shopify_developer?igsh=MXVxdzdsd2pmeWM4MQ==" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 hover:text-white transition cursor-pointer"
+                    >
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
                         <FaInstagram />
                       </span>
                       Instagram
-                    </div>
+                    </a>
 
-                    <div className="flex items-center gap-3 hover:text-white transition cursor-pointer">
+                    <a 
+                      href="https://youtube.com/@bhanu_shopifydeveloper?si=x5_17hBAVPWdM5yT" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 hover:text-white transition cursor-pointer"
+                    >
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
                         <FaYoutube />
                       </span>
                       Youtube
-                    </div>
+                    </a>
 
-                    <div className="flex items-center gap-3 hover:text-white transition cursor-pointer">
+                    <a 
+                      href="https://www.linkedin.com/in/bhanu-dova-7b0295371" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 hover:text-white transition cursor-pointer"
+                    >
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
                         <FaLinkedin />
                       </span>
                       LinkedIn
-                    </div>
+                    </a>
                   </div>
                 </div>
-
-               
               </div>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-gray-400 md:flex-row md:items-center">
+          <div className="mt-10 flex  items-center justify-center gap-4 border-t border-white/10 pt-6 text-xs text-gray-400 md:flex-row md:items-center">
             <p>© 2026 bhanudova.in. All rights reserved.</p>
-            <div className="flex gap-6">
-              <span className="hover:text-white transition cursor-pointer">Privacy</span>
-              <span className="hover:text-white transition cursor-pointer">Terms</span>
-              <span className="hover:text-white transition cursor-pointer">Status</span>
-            </div>
           </div>
         </div>
       </div>
