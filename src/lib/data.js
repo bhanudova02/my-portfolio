@@ -1,4 +1,4 @@
-import { Announcement_Bar_Slider, Custom_Hero_Banner, CategorySlider, CustomCatGrid, CustomUSPOfferSection} from "./sections_code";
+import { Announcement_Bar_Slider, Custom_Hero_Banner, CategorySlider, CustomCatGrid, CustomUSPOfferSection } from "./sections_code";
 import AnnouncementImg from "../assets/cards_img/Announcement_Card.png";
 import CarouselImg from "../assets/cards_img/Carousel_Card.png";
 import ShopByCategory from "../assets/cards_img/ShopByCategory.png";
@@ -49,7 +49,7 @@ export const FeaturedSectionData = [
     fileName: "category_slider.liquid",
     mianCode: CategorySlider,
   },
-   {
+  {
     imgSrc: Custom_Cat_Grid,
     title: "Custom Cat Grid",
     fileName: "custom-cat-grid.liquid",
@@ -67,60 +67,54 @@ export const categoryDemoCards = {
   "hero-sections": [
     {
       imgSrc: CarouselImg,
-      title: "Classic Hero Banner",
-      fileName: "classic-hero-banner.liquid",
-      mianCode: demoLiquidCode,
-    },
-    {
-      imgSrc: CarouselImg,
-      title: "Split Hero CTA",
-      fileName: "split-hero-cta.liquid",
-      mianCode: demoLiquidCode,
+      title: "Hero Banner Slider",
+      fileName: "custom-hero-banner.liquid",
+      mianCode: Custom_Hero_Banner,
     },
   ],
-  carousels: [
+  "carousels": [
     {
       imgSrc: CarouselImg,
-      title: "Featured Product Carousel",
-      fileName: "featured-product-carousel.liquid",
-      mianCode: demoLiquidCode,
-    },
-    {
-      imgSrc: CarouselImg,
-      title: "Brand Stories Slider",
-      fileName: "brand-stories-slider.liquid",
-      mianCode: demoLiquidCode,
+      title: "Hero Banner Slider",
+      fileName: "custom-hero-banner.liquid",
+      mianCode: Custom_Hero_Banner,
     },
   ],
-  headers: [
+
+  "headers": [
     {
-      imgSrc: CarouselImg,
-      title: "Transparent Header",
-      fileName: "transparent-header.liquid",
-      mianCode: demoLiquidCode,
-    },
-    {
-      imgSrc: CarouselImg,
-      title: "Mega Menu Header",
-      fileName: "mega-menu-header.liquid",
-      mianCode: demoLiquidCode,
+      imgSrc: AnnouncementImg,
+      title: "Announcement Bar Slider",
+      fileName: "announcement-bar-slider.liquid",
+      mianCode: Announcement_Bar_Slider,
     },
   ],
-  grids: [
+
+  "sliders": [
     {
-      imgSrc: CarouselImg,
-      title: "Product Feature Grid",
-      fileName: "product-feature-grid.liquid",
-      mianCode: demoLiquidCode,
-    },
-    {
-      imgSrc: CarouselImg,
-      title: "Collection Masonry Grid",
-      fileName: "collection-masonry-grid.liquid",
-      mianCode: demoLiquidCode,
+      imgSrc: ShopByCategory,
+      title: "Category Slider Section",
+      fileName: "category_slider.liquid",
+      mianCode: CategorySlider,
     },
   ],
-  gallery: [
+  "category-showcases": [
+    {
+      imgSrc: Custom_Cat_Grid,
+      title: "Custom Cat Grid",
+      fileName: "custom-cat-grid.liquid",
+      mianCode: CustomCatGrid,
+    },
+  ],
+  "trust-proposition": [
+    {
+      imgSrc: Custom_Usp_Offer_Section,
+      title: "USP Offer Section",
+      fileName: "custom-usp-section.liquid",
+      mianCode: CustomUSPOfferSection,
+    },
+  ],
+  "gallery": [
     {
       imgSrc: CarouselImg,
       title: "Lifestyle Gallery",

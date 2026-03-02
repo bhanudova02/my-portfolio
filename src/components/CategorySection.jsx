@@ -4,6 +4,9 @@ import { TbLayoutNavbar } from "react-icons/tb";
 import { BsGrid } from "react-icons/bs";
 import { RiGalleryLine } from "react-icons/ri";
 import { FiArrowUpRight } from "react-icons/fi";
+import { TbCarouselHorizontal } from "react-icons/tb";
+import { BiCategoryAlt } from "react-icons/bi";
+import { HiOutlineBadgeCheck } from "react-icons/hi";
 import { categories } from "../lib/categories";
 import { useNavigate } from "react-router-dom";
 
@@ -13,6 +16,9 @@ export default function CategorySection() {
         "hero-sections": <LuShieldCheck className="text-2xl" />,
         carousels: <MdOutlineViewCarousel className="text-2xl" />,
         headers: <TbLayoutNavbar className="text-2xl" />,
+        sliders: <TbCarouselHorizontal className="text-2xl" />,
+        "category-showcases": <BiCategoryAlt className="text-2xl" />,
+        "trust-proposition": <HiOutlineBadgeCheck className="text-2xl" />,
         grids: <BsGrid className="text-2xl" />,
         gallery: <RiGalleryLine className="text-2xl" />,
     };
@@ -43,7 +49,7 @@ export default function CategorySection() {
                                 <FiArrowUpRight className="text-zinc-400 text-lg" />
                             </div>
                             <h3 className="text-gray-800 text-lg mt-4 font-semibold">{item.name}</h3>
-                            <p className="text-sm text-zinc-500 mt-2 leading-relaxed">{item.description}</p>
+                            {/* <p className="text-sm text-zinc-500 mt-2 leading-relaxed">{item.description}</p> */}
                             <p className="text-sm font-semibold text-teal-700 mt-4">View demos</p>
                         </button>
                     ))}

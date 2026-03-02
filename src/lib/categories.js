@@ -15,15 +15,25 @@ export const categories = [
     description: "Navigation and announcement header section designs.",
   },
   {
-    slug: "grids",
-    name: "Grids",
-    description: "Clean product and feature grid presentation blocks.",
+    slug: "sliders",
+    name: "Sliders",
+    description: "Dynamic sections with sliding content for storytelling.",
   },
   {
-    slug: "gallery",
-    name: "Gallery",
-    description: "Image-rich gallery sections for storytelling and brand.",
+    slug: "category-showcases",
+    name: "Category-Showcases",
+    description: "Dynamic sections with sliding content for storytelling.",
   },
+  {
+    slug: "trust-proposition",
+    name: "Trust-Proposition",
+    description: "Dynamic sections with sliding content for storytelling.",
+  },
+  // {
+  //   slug: "gallery",
+  //   name: "Gallery",
+  //   description: "Image-rich gallery sections for storytelling and brand.",
+  // },
 ];
 
 export function getCategoryBySlug(slug) {
