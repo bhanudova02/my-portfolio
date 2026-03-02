@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import AboutPage from "./components/AboutPage"
-import { Routes, Route, Navigate, useLocation } from "react-router-dom"
+import { Routes, Route, useLocation } from "react-router-dom"
 import BlogPage from "./components/BlogPage"
 import BlogPostRoute from "./components/BlogPostRoute"
 import CategoryRoute from "./components/CategoryRoute"
@@ -9,6 +9,7 @@ import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton"
 import Footer from "./components/Footer"
 import Header from "./components/Header"
 import HomePage from "./components/HomePage"
+import RouteNotFoundView from "./components/RouteNotFoundView"
 import { applySeo, setJsonLd, getBaseSchema } from "./lib/seo"
 import { SEO_CONFIG } from "./lib/seo_config"
 
@@ -115,7 +116,17 @@ function App() {
         <Route path="/blog/:slug" element={<BlogPostRoute />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/categories/:slug" element={<CategoryRoute />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="*"
+          element={
+            <RouteNotFoundView
+              title="Page not found"
+              message="The page you are trying to access does not exist."
+              buttonLabel="Go to Home"
+              onAction={() => window.location.assign("/")}
+            />
+          }
+        />
       </Routes>
 
       <footer>
