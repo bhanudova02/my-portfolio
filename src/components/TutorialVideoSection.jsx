@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 
 export default function TutorialVideoSection() {
-  const tutorialVideoUrl = "PASTE_YOUTUBE_EMBED_URL_HERE";
-  const hasVideoUrl = tutorialVideoUrl.startsWith("http");
+  const tutorialVideoUrl = "/video.mp4";
 
   return (
     <section className="bg-gray-50 border-b border-gray-200">
@@ -15,21 +14,18 @@ export default function TutorialVideoSection() {
         <div className="rounded-xs border border-gray-200 bg-white p-3 md:p-4">
           <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-4">
             <div>
-              {hasVideoUrl ? (
-                <div className="aspect-video w-full overflow-hidden rounded-xs">
-                  <iframe
-                    src={tutorialVideoUrl}
-                    title="Tutorial video"
-                    className="h-full w-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              ) : (
-                <div className="aspect-video w-full rounded-xs bg-gradient-to-br from-gray-900 to-gray-800 text-gray-200 flex items-center justify-center text-sm tracking-wide">
-                  Video Placeholder
-                </div>
-              )}
+              <div className="aspect-video w-full overflow-hidden rounded-xs">
+                <video
+                  src={tutorialVideoUrl}
+                  title="Tutorial video"
+                  className="h-full w-full"
+                  controls
+                  muted
+                  preload="metadata"
+                >
+                  Your browser does not support the video tag.
+                </video>
+              </div>
             </div>
 
             <div className="rounded-xs border border-gray-200 bg-gray-50 p-4 md:p-5">
