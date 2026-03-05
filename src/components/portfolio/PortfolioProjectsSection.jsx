@@ -59,7 +59,7 @@ export default function PortfolioProjectsSection() {
               key={project.title}
               className="group rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
             >
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden p-4">
                 <img
                   className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   src={project.imgSrc}

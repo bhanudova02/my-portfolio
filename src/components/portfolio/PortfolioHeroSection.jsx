@@ -38,7 +38,7 @@ export default function PortfolioHeroSection() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#project"
-                className="inline-flex items-center justify-center rounded-full bg-teal-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-600/30 transition hover:bg-teal-400"
+                className="inline-flex items-center justify-center rounded-full bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-600/30 transition hover:bg-teal-900"
               >
                 View Projects
               </a>
@@ -53,7 +53,7 @@ export default function PortfolioHeroSection() {
             <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-xl">
               {[
                 { value: "3+", label: "Years Experience" },
-                { value: "30+", label: "Projects Delivered" },
+                { value: "12+", label: "Projects Delivered" },
                 { value: "100%", label: "Responsive Design" },
               ].map((item) => (
                 <div key={item.label} className="rounded-xl border border-white/20 bg-white/10 px-4 py-3">
@@ -63,7 +63,7 @@ export default function PortfolioHeroSection() {
               ))}
             </div>
 
-            <button type="button" onClick={handleScroll} className="mt-8">
+            <button type="button" onClick={handleScroll} className="mt-8 cursor-pointer">
               <MdOutlineKeyboardDoubleArrowDown className="animate-bounce text-5xl p-1 rounded-full border border-white/25 bg-black/30 text-indigo-300" />
             </button>
           </div>
