@@ -22,5 +22,11 @@ export const SEO_CONFIG = {
     description: "Read the latest Shopify development tutorials, Liquid tips, and ecommerce growth strategies from Bhanu Dova.",
     path: "/blog",
     keywords: ["shopify blog", "liquid tutorials", "shopify development tips"],
+  },
+  "/shopify": {
+    title: "bhanudova.in",
+    description: "Shopify page with navigation-ready layout and an empty container for upcoming storefront content.",
+    path: "/shopify",
+    keywords: ["shopify page", "shopify navigation", "shopify layout"],
   }
 };

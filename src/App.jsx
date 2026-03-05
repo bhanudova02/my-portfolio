@@ -9,6 +9,7 @@ import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton"
 import Footer from "./components/Footer"
 import Header from "./components/Header"
 import HomePage from "./components/HomePage"
+import ShopifyPage from "./components/ShopifyPage"
 import RouteNotFoundView from "./components/RouteNotFoundView"
 import { applySeo, setJsonLd, getBaseSchema } from "./lib/seo"
 import { SEO_CONFIG } from "./lib/seo_config"
@@ -115,6 +116,7 @@ function App() {
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostRoute />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/shopify" element={<ShopifyPage />} />
         <Route path="/categories/:slug" element={<CategoryRoute />} />
         <Route
           path="*"

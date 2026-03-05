@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FiBookOpen, FiChevronDown, FiFolder, FiGrid, FiHome, FiInfo, FiMail, FiX } from "react-icons/fi";
+import { FiBookOpen, FiChevronDown, FiFolder, FiGrid, FiHome, FiInfo, FiMail, FiShoppingBag, FiX } from "react-icons/fi";
 import { HiOutlineBars3 } from "react-icons/hi2";
 import { useLocation, useNavigate } from "react-router-dom";
 import { categories } from "../lib/categories";
@@ -133,6 +133,11 @@ export default function Header() {
                 <span className={navUnderlineClass(pathname === "/")}>Home</span>
               </button>
             </li>
+            <li>
+              <button type="button" onClick={() => handleNavigate("/shopify")} className={navItemClass(pathname === "/shopify")}>
+                <span className={navUnderlineClass(pathname === "/shopify")}>Shopify</span>
+              </button>
+            </li>
 
             <li className="relative" ref={dropdownRef}>
               <button
@@ -140,7 +145,7 @@ export default function Header() {
                 onClick={() => setIsCategoriesOpen((prev) => !prev)}
                 className={`${navItemClass(pathname.startsWith("/categories/"))} flex items-center gap-1`}
               >
-                <span className={navUnderlineClass(pathname.startsWith("/categories/"))}>Categories</span>
+                <span className={navUnderlineClass(pathname.startsWith("/categories/"))}>Shopify-Categories</span>
                 <FiChevronDown
                   className={`text-sm transition-transform duration-200 ${isCategoriesOpen ? "rotate-180" : ""}`}
                 />
@@ -252,6 +257,20 @@ export default function Header() {
                 </span>
               </button>
 
+              <button
+                type="button"
+                onClick={() => {
+                  handleNavigate("/shopify");
+                  closeMobileMenu();
+                }}
+                className={mobileNavButtonClass(pathname === "/shopify")}
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <FiShoppingBag className="text-[15px]" />
+                  <span>Shopify</span>
+                </span>
+              </button>
+
               <div className="border border-gray-200 rounded-md">
                 <button
                   type="button"
@@ -263,7 +282,7 @@ export default function Header() {
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <FiGrid className="text-[15px]" />
-                    <span>Categories</span>
+                    <span>Shopify-Categories</span>
                   </span>
                   <span className="inline-flex items-center gap-2">
                     <FiFolder className="text-[15px] opacity-80" />
@@ -309,20 +328,6 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => {
-                  handleNavigate("/contact");
-                  closeMobileMenu();
-                }}
-                className={mobileNavButtonClass(pathname === "/contact")}
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <FiMail className="text-[15px]" />
-                  <span>Contact</span>
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
                   handleNavigate("/about");
                   closeMobileMenu();
                 }}
@@ -331,6 +336,20 @@ export default function Header() {
                 <span className="inline-flex items-center gap-2.5">
                   <FiInfo className="text-[15px]" />
                   <span>About</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  handleNavigate("/contact");
+                  closeMobileMenu();
+                }}
+                className={mobileNavButtonClass(pathname === "/contact")}
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <FiMail className="text-[15px]" />
+                  <span>Contact</span>
                 </span>
               </button>
             </nav>

@@ -1,15 +1,12 @@
-import CategorySection from "./CategorySection"
-import FeaturedSection from "./FeaturedSection"
-import Hero from "./Hero"
-import TutorialVideoSection from "./TutorialVideoSection"
-
 export default function HomePage() {
   return (
-    <main>
-      <Hero />
-      <FeaturedSection />
-      <TutorialVideoSection />
-      <CategorySection />
+    <main className="bg-gray-50 min-h-[60vh]">
+      <section className="w-[90%] max-w-6xl mx-auto py-10 md:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="min-h-64 rounded-md border-2 border-dashed border-zinc-300 bg-white" />
+          <div className="min-h-64 rounded-md border-2 border-dashed border-zinc-300 bg-white" />
+        </div>
+      </section>
     </main>
   )
 }
