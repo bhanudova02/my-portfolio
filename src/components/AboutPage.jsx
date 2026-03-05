@@ -3,33 +3,33 @@ import { FaCode, FaPaintBrush, FaRocket, FaChartLine, FaExchangeAlt, FaHeadset }
 export default function AboutPage() {
   const services = [
     {
-      title: "Custom Store Design",
-      description: "Need a unique look for your brand? I build custom Shopify themes from scratch so your store looks different from the competition and matches your brand perfectly.",
+      title: "Website Development",
+      description: "Need a professional website for your business or brand? I build modern, responsive, and fast websites with clean UI and user-focused structure.",
       icon: FaPaintBrush,
     },
     {
-      title: "Modify Existing Themes",
-      description: "Already have a theme but want to change something? I can add new features or modify your current layout to work exactly the way you need it to.",
+      title: "Fullstack Application Development",
+      description: "I develop complete web applications with frontend and backend integration, including APIs, database workflows, and scalable architecture.",
       icon: FaCode,
     },
     {
-      title: "Faster Loading Speed",
-      description: "A slow store makes customers leave. I optimize your store to make it load lightning-fast, providing a better experience for your visitors and helping you get more sales.",
+      title: "Custom Shopify Theme Development",
+      description: "I build custom Shopify themes from scratch that match your brand and provide a high-converting storefront experience.",
       icon: FaRocket,
     },
     {
-      title: "Increase Your Sales",
-      description: "I don't just build pretty websites; I build stores that sell. I use proven design strategies to help turn your website visitors into paying customers.",
+      title: "Shopify Store Customization",
+      description: "Already have a theme? I can customize layouts, sections, and features based on your requirements to improve store UX and performance.",
       icon: FaChartLine,
     },
     {
-      title: "Switch to Shopify",
-      description: "Moving from another platform like WooCommerce or Magento? I handle the move safely, making sure all your products and customers are moved to Shopify without any issues.",
+      title: "Speed Optimization & SEO",
+      description: "I optimize website and Shopify store speed, structure, and technical SEO to improve user experience and ranking performance.",
       icon: FaExchangeAlt,
     },
     {
-      title: "Setup & Support",
-      description: "I provide ongoing support to keep your store running smoothly. If you have a bug or need a small update, I am always here to help you.",
+      title: "Maintenance & Support",
+      description: "I provide reliable long-term support for websites, fullstack apps, and Shopify stores including fixes, updates, and feature improvements.",
       icon: FaHeadset,
     },
   ];
@@ -43,13 +43,13 @@ export default function AboutPage() {
           </p>
 
           <h1 className="main-title-size font-extrabold text-zinc-800 mt-4 leading-tight max-w-4xl">
-            I Build & Customize Shopify Stores
+            I Build Websites, Fullstack Apps,
             <br />
-            That Help Your Business Grow
+            and Shopify Stores That Grow Businesses
           </h1>
 
           <p className="mt-5 text-sm md:text-base leading-relaxed text-zinc-600 max-w-3xl">
-            I am a professional <strong>Shopify Theme Developer</strong> and <strong>Full Stack Developer</strong>. I help business owners create beautiful, fast, and easy-to-use online stores. Whether you want to start a new store or need to <strong>modify your Shopify theme based on your requirements</strong>, I can make it happen with high-quality work.
+            I am a professional <strong>Website Developer</strong>, <strong>Full Stack Developer</strong>, and <strong>Shopify Theme Developer</strong>. I help businesses build modern websites, scalable web applications, and high-performing Shopify stores with clean code and practical solutions.
           </p>
         </div>
 
@@ -80,9 +80,9 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-12 md:mt-16 rounded-xs bg-zinc-800 p-8 md:p-10 text-center text-white">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to grow your store?</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to grow your digital business?</h2>
             <p className="text-zinc-300 max-w-2xl mx-auto mb-8">
-                Let's talk about how I can build a better shopping experience for your customers today.
+                Let&apos;s discuss how I can help with website development, fullstack solutions, and Shopify store growth.
             </p>
             <a href="/contact" className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xs text-zinc-900 bg-white hover:bg-gray-100 transition-colors">
                 Contact Me Now

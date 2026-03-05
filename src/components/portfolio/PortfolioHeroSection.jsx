@@ -25,14 +25,15 @@ export default function PortfolioHeroSection() {
         <div className="container-fluid relative z-[2] min-h-[34rem] md:min-h-[40rem] lg:min-h-[36rem] flex items-center py-14">
           <div className="max-w-3xl text-white">
             <p className="inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-1 text-xs md:text-sm font-semibold tracking-wide">
-              Frontend Developer
+              Website, Fullstack & Shopify Developer
             </p>
             <h1 className="mt-4 text-3xl md:text-5xl font-black leading-tight">
               Hello, I&apos;m Mr.Bhanu
             </h1>
             <p className="mt-5 text-base md:text-lg leading-7 md:leading-8 text-slate-100/95 max-w-2xl">
-              I build clean, responsive, and modern web interfaces using React, Next.js, TypeScript, and Tailwind.
-              From landing pages to production web apps, I focus on speed, usability, and maintainable code.
+              I provide end-to-end web development services including website development, fullstack application
+              development, custom Shopify theme development, Shopify store customization, and advanced feature
+              integrations. I build modern, scalable, and high-converting solutions for businesses.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -56,7 +57,7 @@ export default function PortfolioHeroSection() {
                 { value: "12+", label: "Projects Delivered" },
                 { value: "100%", label: "Responsive Design" },
               ].map((item) => (
-                <div key={item.label} className="rounded-xl border border-white/20 bg-white/10 px-4 py-3">
+                <div key={item.label} className="rounded-md border border-white/20 bg-white/10 px-4 py-3">
                   <p className="text-xl font-bold">{item.value}</p>
                   <p className="text-xs text-slate-200">{item.label}</p>
                 </div>

@@ -21,9 +21,9 @@ export default function Footer() {
               </div>
 
               <p className="text-sm mt-4 leading-relaxed text-gray-400">
-                Expert resource for ready-to-use custom sections and Liquid code snippets.
-                Build high-performance Shopify stores with modern UI components and proven
-                storefront solutions.
+                Expert in website development, fullstack application development, and custom Shopify solutions.
+                Build high-performance websites and Shopify stores with modern UI components,
+                scalable architecture, and proven storefront strategies.
               </p>
 
               <div className="mt-6 flex items-center gap-3">

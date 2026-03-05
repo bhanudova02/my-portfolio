@@ -33,7 +33,7 @@ export default function ContactPage() {
     },
     {
       label: "Call Us",
-      value: "+91 76609 52680",
+      value: "+91 7660952680",
       href: "tel:+917660952680",
       icon: FaPhoneAlt,
     },
@@ -127,13 +127,13 @@ export default function ContactPage() {
               <span className="mt-1">Contact Us</span>
             </p>
             <h1 className="main-title-size font-extrabold text-zinc-800 mt-4 leading-tight">
-              Customize Your
+              Let&apos;s Build Your
               <br />
-              Shopify Theme
+              Website, Fullstack App, or Shopify Store
             </h1>
             <p className="mt-4 text-sm md:text-base text-zinc-600 max-w-md">
-              Share your requirement and we will help you create the exact custom section design for your Shopify
-              store.
+              Share your requirement and I will help you with website development, fullstack application development,
+              custom Shopify theme work, and Shopify store customization.
             </p>
 
             <div className="pt-4">
@@ -141,15 +141,15 @@ export default function ContactPage() {
               <div className="space-y-3 text-sm text-zinc-600 font-medium">
                 <div className="flex items-center gap-3">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-100 text-[10px] text-teal-700">1</span>
-                  <p>Tell us your idea.</p>
+                  <p>Tell us your project idea.</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-100 text-[10px] text-teal-700">2</span>
-                  <p>Share your store style.</p>
+                  <p>Share your goals and required features.</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-100 text-[10px] text-teal-700">3</span>
-                  <p>Get your custom section plan.</p>
+                  <p>Get a clear development plan and timeline.</p>
                 </div>
               </div>
             </div>
@@ -236,7 +236,7 @@ export default function ContactPage() {
                   id="message"
                   {...register("message")}
                   rows={5}
-                  placeholder="Tell us what custom section design you need..."
+                  placeholder="Tell us about your website, fullstack app, or Shopify requirement..."
                   className="w-full rounded-xs border border-zinc-200 bg-zinc-50/50 px-3.5 py-3 text-sm text-zinc-700 outline-none focus:border-teal-500 focus:bg-white transition-all resize-y"
                 />
               </div>
