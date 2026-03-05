@@ -1,29 +1,56 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { GrMapLocation } from "react-icons/gr";
 import { MdOutlineMail, MdPhoneInTalk } from "react-icons/md";
 import { IoClose } from "react-icons/io5";
+import { FaCheckCircle, FaSpinner } from "react-icons/fa";
 
 export default function PortfolioContactSection() {
-  const formRef = useRef(null);
   const [showModal, setShowModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    reset,
+  } = useForm();
+
+  const onSubmit = async (data) => {
     setIsLoading(true);
+    setErrorMessage(null);
 
-    window.setTimeout(() => {
-      setIsLoading(false);
-      setShowModal(true);
-      if (formRef.current) {
-        formRef.current.reset();
+    try {
+      const contactEmail = "dovabhanu6@gmail.com";
+      const submitResponse = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...data,
+          _subject: `New Inquiry from ${data.fullName || "User"}`,
+          _template: "table",
+        }),
+      });
+
+      if (!submitResponse.ok) {
+        throw new Error("Failed to submit form");
       }
-    }, 700);
+
+      setShowModal(true);
+      reset();
+    } catch (err) {
+      setErrorMessage(err.message || "An unexpected error occurred.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
     <>
-      <form ref={formRef} onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <div id="contact" className="bg-zinc-50 py-20">
           <div className="container-fluid mx-auto">
             <div className="flex gap-2 lg:gap-0 flex-col lg:flex-row px-2 md:px-0 shadow-md shadow-gray-100">
@@ -57,35 +84,41 @@ export default function PortfolioContactSection() {
 
               <div className="w-full lg:w-2/3 bg-teal-100/60 p-1 lg:p-2 rounded-tl rounded-bl lg:rounded-tl-none lg:rounded-bl-none rounded-tr rounded-br">
                 <div className="bg-white p-10 h-fit rounded-tr rounded-br">
+                  {errorMessage && (
+                    <div className="mb-4 p-3 rounded-md text-sm font-semibold bg-red-50 text-red-700 border border-red-200">
+                      {errorMessage}
+                    </div>
+                  )}
+
                   <h1 className="text-xl md:text-3xl text-gray-800 font-extrabold mb-6">Project Details</h1>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     <div>
                       <label className="text-gray-800 text-xs font-semibold leading-tight tracking-normal">Full Name</label>
                       <input
+                        {...register("fullName")}
                         className="focus:outline-none focus:border focus:border-teal-700 font-normal w-full md:w-64 h-10 flex items-center pl-3 text-sm border-gray-300 rounded border"
                         type="text"
                         placeholder="Enter Your Name"
-                        name="Full_Name"
                         required
                       />
                     </div>
                     <div>
                       <label className="text-gray-800 text-xs font-semibold leading-tight tracking-normal">Email</label>
                       <input
+                        {...register("email")}
                         className="focus:outline-none focus:border focus:border-teal-700 font-normal w-full md:w-64 h-10 flex items-center pl-3 text-sm border-gray-300 rounded border"
                         type="email"
                         placeholder="Enter Your Email"
-                        name="Email"
                         required
                       />
                     </div>
                     <div>
                       <label className="text-gray-800 text-xs font-semibold leading-tight tracking-normal">Phone</label>
                       <input
+                        {...register("phone")}
                         className="focus:outline-none focus:border focus:border-teal-700 font-normal w-full md:w-64 h-10 flex items-center pl-3 text-sm border-gray-300 rounded border"
                         type="text"
                         placeholder="+91 Enter 10 Digits"
-                        name="Phone"
                         required
                       />
                     </div>
@@ -95,17 +128,18 @@ export default function PortfolioContactSection() {
                     <div className="flex flex-col">
                       <label className="text-xs font-semibold text-gray-800">Message</label>
                       <textarea
+                        {...register("message")}
                         required
                         className="border-gray-300 border mb-4 rounded py-2 text-sm outline-none resize-none px-3 focus:border focus:border-teal-700"
                         rows={5}
-                        name="Message"
                       />
                     </div>
                     <button
                       type="submit"
-                      className="focus:outline-1 font-bold outline-teal-700 bg-teal-700 transition duration-150 ease-in-out hover:bg-teal-900 rounded text-white px-14 py-3 text-sm leading-6"
+                      disabled={isLoading}
+                      className="focus:outline-1 font-bold outline-teal-700 bg-teal-700 transition duration-150 ease-in-out hover:bg-teal-900 rounded text-white px-14 py-3 text-sm leading-6 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
-                      Send Message
+                      {isLoading ? "Sending..." : "Send Message"}
                     </button>
                   </div>
                 </div>
@@ -116,25 +150,42 @@ export default function PortfolioContactSection() {
       </form>
 
       {isLoading && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/50">
-          <div className="w-12 h-12 border-4 border-t-transparent rounded-full animate-spin border-blue-500" />
+        <div className="fixed inset-0 z-100 bg-white/80 backdrop-blur-sm flex items-center justify-center">
+          <div className="text-center space-y-3">
+            <FaSpinner className="h-10 w-10 text-teal-600 animate-spin mx-auto" />
+            <p className="text-xs font-bold uppercase tracking-widest text-zinc-800">Sending Your Message...</p>
+          </div>
         </div>
       )}
 
       {showModal && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/50">
-          <div className="bg-white px-4 text-center py-6 rounded-md shadow-md relative w-[80%] md:w-[40%] lg:w-[25%]">
-            <h2 className="text-base font-bold">Message Sent Successfully</h2>
-            <p className="text-sm">
-              Thanks for reaching out! I&apos;ll get back to you within the next 24 hours.
-              <span className="text-green-600 font-bold text-xl">{' '}#</span>
-            </p>
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-zinc-900/60 backdrop-blur-sm">
+          <div className="relative bg-white rounded-md shadow-2xl max-w-sm w-full p-8 text-center animate-in fade-in zoom-in duration-300">
             <button
               type="button"
-              className="bg-rose-500 absolute top-3 right-3 text-white hover:cursor-pointer hover:bg-lime-400 font-bold rounded-full inline-flex items-center text-sm"
               onClick={() => setShowModal(false)}
+              className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 transition-colors"
             >
-              <IoClose className="text-lg" />
+              <IoClose className="text-xl" />
+            </button>
+
+            <div className="flex justify-center mb-4">
+              <div className="bg-teal-100 p-3 rounded-full">
+                <FaCheckCircle className="text-teal-600 text-4xl" />
+              </div>
+            </div>
+
+            <h3 className="text-xl font-bold text-zinc-800 mb-2">Message Sent!</h3>
+            <p className="text-zinc-600 leading-relaxed mb-6">
+              Message sent successfully! We&apos;ll get back to you soon.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setShowModal(false)}
+              className="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 rounded-md transition-all"
+            >
+              Close
             </button>
           </div>
         </div>

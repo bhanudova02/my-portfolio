@@ -128,7 +128,6 @@ export default function ContactPage() {
             </p>
             <h1 className="main-title-size font-extrabold text-zinc-800 mt-4 leading-tight">
               Let&apos;s Build Your
-              <br />
               Website, Fullstack App, or Shopify Store
             </h1>
             <p className="mt-4 text-sm md:text-base text-zinc-600 max-w-md">

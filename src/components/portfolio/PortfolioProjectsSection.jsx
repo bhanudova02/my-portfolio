@@ -71,7 +71,7 @@ export default function PortfolioProjectsSection() {
 
               <div className="p-5">
                 <h3 className="font-bold text-lg md:text-xl text-zinc-900">{project.title}</h3>
-                <p className="mt-2 text-sm text-zinc-600">Modern and responsive implementation with production-focused UI.</p>
+                {/* <p className="mt-2 text-sm text-zinc-600">Modern and responsive implementation with production-focused UI.</p> */}
                 <div className="mt-4">
                   <a
                     href={project.link}
