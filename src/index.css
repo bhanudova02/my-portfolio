@@ -63,3 +63,52 @@
   @apply text-[27px] sm:text-3xl sm:leading-9 lg:text-[32px] lg:leading-[1.1];
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+.border-box-one {
+  box-shadow: 3px 4px 25px rgb(1, 31, 9);
+}
+
+.border-box-two {
+  box-shadow: 3px 4px 25px rgb(3, 25, 66);
+}
+
+.project-border {
+  box-shadow: 2px 2px 8px #071952;
+}
+
+.container-fluid {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+@media (min-width: 480px) {
+  .container-fluid {
+    max-width: 480px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-fluid {
+    max-width: 768px;
+    padding-right: 30px;
+    padding-left: 30px;
+  }
+}
+
+@media (min-width: 976px) {
+  .container-fluid {
+    max-width: 1240px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .container-fluid {
+    max-width: 1400px;
+  }
+}
