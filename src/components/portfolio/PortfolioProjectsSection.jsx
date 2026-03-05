@@ -43,35 +43,50 @@ const projectData = [
 
 export default function PortfolioProjectsSection() {
   return (
-    <div className="container-fluid mx-auto py-20" id="project">
-      <div>
-        <div className="text-center">
-          <p className="text-base md:text-lg">Browse My Recent</p>
-          <h1 className="text-xl md:text-3xl font-bold">Projects</h1>
+    <section className="bg-white py-20 md:py-24" id="project">
+      <div className="container-fluid mx-auto">
+        <div className="text-center max-w-2xl mx-auto">
+          <p className="text-sm md:text-base font-semibold uppercase tracking-[0.18em] text-teal-700">Portfolio</p>
+          <h2 className="mt-3 text-2xl md:text-4xl font-black text-zinc-900">Recent Work</h2>
+          <p className="mt-4 text-zinc-600">
+            A selection of websites and web applications I built with a focus on UI quality and performance.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-6 px-2 md:px-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
           {projectData.map((project) => (
-            <div key={project.title}>
-              <div className="max-w-sm rounded-lg overflow-hidden shadow-lg border project-border">
-                <div className="flex justify-center items-center p-4">
-                  <img className="w-[20rem] h-[10rem]" src={project.imgSrc} alt={project.title} loading="lazy" />
-                </div>
-                <div className="px-6 pt-2">
-                  <div className="font-bold text-xl md:text-3xl mb-2 text-center">{project.title}</div>
-                </div>
-                <div className="px-6 pb-2 text-center">
-                  <a href={project.link} target="_blank" rel="noreferrer">
-                    <span className="inline-block border duration-500 hover:bg-gray-200 rounded-full px-3 py-2 text-sm font-semibold text-gray-700 mr-2 mb-2">
-                      Live Demo
-                    </span>
+            <article
+              key={project.title}
+              className="group rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
+            >
+              <div className="relative overflow-hidden">
+                <img
+                  className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src={project.imgSrc}
+                  alt={project.title}
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent opacity-80" />
+              </div>
+
+              <div className="p-5">
+                <h3 className="font-bold text-lg md:text-xl text-zinc-900">{project.title}</h3>
+                <p className="mt-2 text-sm text-zinc-600">Modern and responsive implementation with production-focused UI.</p>
+                <div className="mt-4">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center rounded-full border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-900 hover:text-white hover:border-zinc-900"
+                  >
+                    Live Demo
                   </a>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
