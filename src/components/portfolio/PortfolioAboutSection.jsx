@@ -1,6 +1,6 @@
 export default function PortfolioAboutSection() {
   return (
-    <section id="about" className="bg-[radial-gradient(circle_at_top_left,_#ecfeff,_#ffffff_40%)] py-18 md:py-22">
+    <section id="about" className="bg-[radial-gradient(circle_at_top_left,_#ecfeff,_#ffffff_40%)] p-4 md:p-0 py-18 md:py-22">
       <div className="container-fluid mx-auto">
         <div className="text-center max-w-2xl mx-auto">
           <p className="inline-flex rounded-full border border-teal-200 bg-teal-50 px-4 py-1 text-xs md:text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">

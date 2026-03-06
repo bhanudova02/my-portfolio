@@ -15,7 +15,7 @@ export default function CategoryRoute() {
       applySeo({
         title: "bhanudova.in",
         description: "The requested Shopify section category does not exist.",
-        path: `/categories/${slug || ""}`,
+        path: `/shopify/${slug || ""}`,
         robots: "noindex, follow",
       })
       return
@@ -24,7 +24,7 @@ export default function CategoryRoute() {
     applySeo({
       title: "bhanudova.in",
       description: `${category.description} Explore ${category.name.toLowerCase()} Shopify section ideas and reusable Shopify Liquid UI patterns by Bhanu Dova.`,
-      path: `/categories/${category.slug}`,
+      path: `/shopify/${category.slug}`,
       keywords: [
         `${category.name} shopify sections`,
         `${category.name} shopify liquid`,

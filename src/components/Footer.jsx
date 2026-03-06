@@ -44,7 +44,7 @@ export default function Footer() {
                     <Link to="/" className="hover:text-white transition cursor-pointer">Home</Link>
                   </li>
                   <li>
-                    <Link to="/categories/hero-sections" className="hover:text-white transition cursor-pointer">Categories</Link>
+                    <Link to="/shopify/hero-sections" className="hover:text-white transition cursor-pointer">Categories</Link>
                   </li>
                   <li>
                     <Link to="/blog" className="hover:text-white transition cursor-pointer">Blog</Link>
@@ -66,7 +66,7 @@ export default function Footer() {
                 <ul className="space-y-2 text-sm">
                   {categories.map((category) => (
                     <li key={category.slug}>
-                      <Link to={`/categories/${category.slug}`} className="hover:text-white transition cursor-pointer">
+                      <Link to={`/shopify/${category.slug}`} className="hover:text-white transition cursor-pointer">
                         {category.name}
                       </Link>
                     </li>

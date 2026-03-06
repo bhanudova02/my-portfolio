@@ -17,7 +17,7 @@ export default function PortfolioHeroSection() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-fixed bg-center bg-cover bg-[url('/bg.jpg')]">
+      <section className="relative overflow-hidden bg-fixed bg-center bg-cover bg-[url('/bg.jpg')] p-4 md:p-0">
         <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/65 to-indigo-950/70" />
         <div className="absolute -top-16 right-[-10%] h-64 w-64 rounded-full bg-teal-500/20 blur-3xl" />
         <div className="absolute bottom-[-8rem] left-[-6rem] h-72 w-72 rounded-full bg-sky-400/15 blur-3xl" />

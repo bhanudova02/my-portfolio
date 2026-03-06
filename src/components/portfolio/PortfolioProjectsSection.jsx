@@ -43,7 +43,7 @@ const projectData = [
 
 export default function PortfolioProjectsSection() {
   return (
-    <section className="bg-white py-20 md:py-24" id="project">
+    <section className="bg-white p-4 md:p-0 py-20 md:py-24" id="project">
       <div className="container-fluid mx-auto">
         <div className="text-center max-w-2xl mx-auto">
           <p className="text-sm md:text-base font-semibold uppercase tracking-[0.18em] text-teal-700">Portfolio</p>

@@ -39,7 +39,7 @@ export default function CategorySection() {
                         <button
                             key={index}
                             type="button"
-                            onClick={() => navigate(`/categories/${item.slug}`)}
+                            onClick={() => navigate(`/shopify/${item.slug}`)}
                             className="bg-white px-5 py-5 border border-gray-200 hover:border-teal-300 rounded-xs transition-all duration-200 cursor-pointer select-none text-left"
                         >
                             <div className="flex items-start justify-between gap-3">

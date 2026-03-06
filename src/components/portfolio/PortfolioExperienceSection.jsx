@@ -23,7 +23,7 @@ export default function PortfolioExperienceSection() {
   ];
 
   return (
-    <section className="bg-gradient-to-b from-[#f8fafc] to-[#eef4f7] py-20 md:py-24">
+    <section className="bg-gradient-to-b from-[#f8fafc] to-[#eef4f7] p-4 md:p-0 py-20 md:py-24">
       <div id="experience" className="container-fluid mx-auto">
         <div className="text-center max-w-2xl mx-auto">
           <p className="text-sm md:text-base font-semibold uppercase tracking-[0.18em] text-teal-700">Experience</p>

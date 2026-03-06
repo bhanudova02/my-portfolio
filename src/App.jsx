@@ -71,7 +71,7 @@ function App() {
     setJsonLd("global-schema", null)
 
     // 3. Handle Category Pages (Dynamic)
-    if (pathname.startsWith("/categories/")) {
+    if (pathname.startsWith("/shopify/")) {
       applySeo({
         title: "bhanudova.in",
         description: "Browse Shopify section categories, reusable Liquid blocks, and storefront UI examples by Bhanu Dova.",
@@ -117,7 +117,7 @@ function App() {
         <Route path="/blog/:slug" element={<BlogPostRoute />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/shopify" element={<ShopifyPage />} />
-        <Route path="/categories/:slug" element={<CategoryRoute />} />
+        <Route path="/shopify/:slug" element={<CategoryRoute />} />
         <Route
           path="*"
           element={
