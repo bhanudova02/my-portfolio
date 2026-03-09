@@ -1,5 +1,4 @@
 import HeroImage from "../assets/hero.png";
-import HeroAltImage from "../assets/hero-1.jpg";
 import PromoImage from "../assets/section_img/PromotionalGridSection.png";
 
 import BlogGooleAuthLogo from "../assets/blog/logo/blog_google_logo.jpg";
