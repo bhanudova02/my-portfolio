@@ -1,5 +1,5 @@
 export const Custom_Hero_Banner = `
-    {% assign section_id = section.id %}
+   {% assign section_id = section.id %}
 
 {%- style -%}
 .hero-banner-{{ section_id }} {
@@ -7,25 +7,22 @@ export const Custom_Hero_Banner = `
   width: 100%;
   overflow: hidden;
   background: {{ section.settings.bg_color }};
-  z-index: 1; /* Lower container z-index */
+  z-index: 1;
 }
 
 .hero-slider-{{ section_id }} {
   display: flex;
-  transition: transform 500ms ease-in-out;
+  transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
   touch-action: pan-y;
-  height: {% if section.settings.image_1 == blank and section.settings.image_2 == blank and section.settings.image_3 == blank %}400px{% elsif section.settings.full_height_mobile %}100%{% else %}{{ section.settings.image_height_mobile }}px{% endif %};
+  
+  /* Mobile Height */
+  height: {% if section.settings.full_height_mobile %}100%{% else %}{{ section.settings.image_height_mobile }}px{% endif %};
 }
 
 @media (min-width: 750px) {
   .hero-slider-{{ section_id }} {
-    height: {% if section.settings.image_1 == blank and section.settings.image_2 == blank and section.settings.image_3 == blank %}400px{% elsif section.settings.full_height_tablet %}100%{% else %}{{ section.settings.image_height_tablet }}px{% endif %};
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-slider-{{ section_id }} {
-    height: {% if section.settings.image_1 == blank and section.settings.image_2 == blank and section.settings.image_3 == blank %}400px{% elsif section.settings.full_height_desktop %}100%{% else %}{{ section.settings.image_height_desktop }}px{% endif %};
+    /* Desktop & Tablet Height Combined */
+    height: {% if section.settings.full_height_desktop %}100%{% else %}{{ section.settings.image_height_desktop }}px{% endif %};
   }
 }
 
@@ -33,14 +30,17 @@ export const Custom_Hero_Banner = `
   min-width: 100%;
   flex-shrink: 0;
   position: relative;
+  height: 100%;
 }
 
 .hero-slide-{{ section_id }} img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: center;
   display: block;
+  user-select: none;
+  pointer-events: none;
 }
 
 /* SKELETON UI */
@@ -51,13 +51,13 @@ export const Custom_Hero_Banner = `
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 20px;
+  gap: 15px;
+  background: #f0f0f0;
 }
 
 .sk-pulse-{{ section_id }} {
   background: #e0e0e0;
-  border-radius: 4px;
+  border-radius: 8px;
   animation: heroSkPulse 1.8s infinite ease-in-out;
 }
 
@@ -66,77 +66,75 @@ export const Custom_Hero_Banner = `
   50% { opacity: 1; }
 }
 
-/* ARROW NAVIGATION - REDUCED Z-INDEX */
+/* NAVIGATION */
 .hero-nav-{{ section_id }} {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0,0,0,0.6);
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
   color: white;
   border: none;
-  border-radius: 9999px;
+  border-radius: 50%;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 5; /* Reduced from 10 to avoid dominating header */
-  padding: 8px;
-  transition: background 0.3s;
+  z-index: 5;
+  padding: 10px;
+  transition: all 0.3s ease;
 }
+
+.hero-nav-{{ section_id }}:hover { background: rgba(0,0,0,0.8); scale: 1.1; }
 
 .hero-nav-{{ section_id }} svg {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 2.5;
   width: {{ section.settings.arrow_size_mobile }}px;
   height: {{ section.settings.arrow_size_mobile }}px;
 }
 
 @media (min-width: 750px) {
-  .hero-nav-{{ section_id }} svg { width: {{ section.settings.arrow_size_tablet }}px; height: {{ section.settings.arrow_size_tablet }}px; }
+  .hero-nav-{{ section_id }} svg {
+    width: {{ section.settings.arrow_size_desktop }}px;
+    height: {{ section.settings.arrow_size_desktop }}px;
+  }
 }
 
-@media (min-width: 1024px) {
-  .hero-nav-{{ section_id }} svg { width: {{ section.settings.arrow_size_desktop }}px; height: {{ section.settings.arrow_size_desktop }}px; }
-}
+.prev-{{ section_id }} { left: 20px; }
+.next-{{ section_id }} { right: 20px; }
 
-.prev-{{ section_id }} { left: 15px; }
-.next-{{ section_id }} { right: 15px; }
-
-/* PROGRESS DOTS */
+/* DOTS */
 .hero-dots-{{ section_id }} {
   position: absolute;
-  bottom: 20px;
+  bottom: 25px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 8px;
-  background: rgba(0,0,0,0.25);
-  backdrop-filter: blur(8px);
-  padding: 6px 12px;
-  border-radius: 9999px;
-  z-index: 5; /* Reduced to match arrows */
+  gap: 10px;
+  background: rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border-radius: 20px;
+  z-index: 5;
 }
 
 .hero-dot-{{ section_id }} {
   height: 6px;
   width: 6px;
-  border-radius: 9999px;
+  border-radius: 10px;
   background: rgba(255,255,255,0.3);
   border: none;
   cursor: pointer;
-  position: relative;
   overflow: hidden;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 0;
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.hero-dot-{{ section_id }}.active { width: 20px; }
+.hero-dot-{{ section_id }}.active { width: 24px; background: rgba(255,255,255,0.5); }
 
 .progress-bar-{{ section_id }} {
-  position: absolute;
-  top: 0;
-  left: 0;
   height: 100%;
   width: 100%;
   background: #ffffff;
@@ -158,43 +156,43 @@ export const Custom_Hero_Banner = `
   <div class="hero-slider-{{ section_id }}" id="Slider-{{ section_id }}">
     
     {%- liquid
-      assign images_count = 0
-      if section.settings.image_1 != blank
-        assign images_count = images_count | plus: 1
-      endif
-      if section.settings.image_2 != blank
-        assign images_count = images_count | plus: 1
-      endif
-      if section.settings.image_3 != blank
-        assign images_count = images_count | plus: 1
-      endif
+      assign images_count = section.blocks.size
     -%}
 
     {% if images_count > 0 %}
       <div class="hero-slide-{{ section_id }} clone">
-         {% if section.settings.image_3 != blank %}
-           {{ section.settings.image_3 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}
-         {% elsif section.settings.image_2 != blank %}
-           {{ section.settings.image_2 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}
-         {% else %}
-           {{ section.settings.image_1 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}
-         {% endif %}
+        {% assign last_block = section.blocks | last %}
+        {% if last_block.settings.image != blank %}
+          {{ last_block.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', width: '100%', height: '100%' }}
+        {% endif %}
       </div>
 
-      {% if section.settings.image_1 != blank %}<div class="hero-slide-{{ section_id }}">{{ section.settings.image_1 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}</div>{% endif %}
-      {% if section.settings.image_2 != blank %}<div class="hero-slide-{{ section_id }}">{{ section.settings.image_2 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}</div>{% endif %}
-      {% if section.settings.image_3 != blank %}<div class="hero-slide-{{ section_id }}">{{ section.settings.image_3 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}</div>{% endif %}
+      {% for block in section.blocks %}
+        <div class="hero-slide-{{ section_id }}" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+             {% assign loading_strategy = 'lazy' %}
+             {% if forloop.first %}{% assign loading_strategy = 'eager' %}{% endif %}
+             {{ block.settings.image | image_url: width: 2000 | image_tag: loading: loading_strategy, width: '100%', height: '100%' }}
+          {% else %}
+             <div class="hero-sk-wrapper-{{ section_id }}">
+                <div class="sk-pulse-{{ section_id }}" style="width: 60%; height: 40px;"></div>
+                <div class="sk-pulse-{{ section_id }}" style="width: 40%; height: 20px;"></div>
+             </div>
+          {% endif %}
+        </div>
+      {% endfor %}
 
       <div class="hero-slide-{{ section_id }} clone">
-        {% if section.settings.image_1 != blank %}
-          {{ section.settings.image_1 | image_url: width: 2000 | image_tag: width: '100%', height: '100%' }}
+        {% assign first_block = section.blocks | first %}
+        {% if first_block.settings.image != blank %}
+          {{ first_block.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', width: '100%', height: '100%' }}
         {% endif %}
       </div>
     {% else %}
       <div class="hero-slide-{{ section_id }}">
         <div class="hero-sk-wrapper-{{ section_id }}">
-           <div class="sk-pulse-{{ section_id }}" style="width: 70%; height: 30px;"></div>
-           <div class="sk-pulse-{{ section_id }}" style="width: 50%; height: 15px;"></div>
+           <div class="sk-pulse-{{ section_id }}" style="width: 60%; height: 40px;"></div>
+           <div class="sk-pulse-{{ section_id }}" style="width: 40%; height: 20px;"></div>
         </div>
       </div>
     {% endif %}
@@ -208,8 +206,8 @@ export const Custom_Hero_Banner = `
       <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="hero-dots-{{ section_id }}">
-      {% for i in (1..images_count) %}
-        <button class="hero-dot-{{ section_id }}{% if forloop.first %} active{% endif %}" data-index="{{ i }}">
+      {% for block in section.blocks %}
+        <button class="hero-dot-{{ section_id }}{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index }}">
           <div class="progress-bar-{{ section_id }}"></div>
         </button>
       {% endfor %}
@@ -223,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!container) return;
   const slider = container.querySelector('#Slider-{{ section_id }}');
   const dots = container.querySelectorAll('.hero-dot-{{ section_id }}');
-  const totalRealSlides = {{ images_count }};
+  const totalRealSlides = {{ images_count | default: 0 }};
   if (totalRealSlides <= 1) return;
 
   let currentIndex = 1;
@@ -232,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let autoSlide;
 
   function updateSlider(animate = true) {
-    slider.style.transition = animate ? "transform 500ms ease-in-out" : "none";
+    slider.style.transition = animate ? "transform 500ms cubic-bezier(0.4, 0, 0.2, 1)" : "none";
     slider.style.transform = "translateX(-" + (currentIndex * 100) + "%)";
     
     let activeDotIndex = currentIndex - 1;
@@ -240,11 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentIndex === 0) activeDotIndex = totalRealSlides - 1;
 
     dots.forEach((dot, idx) => {
-      dot.classList.remove('active');
-      if (idx === activeDotIndex) {
-        void dot.offsetWidth; 
-        dot.classList.add('active');
-      }
+      dot.classList.toggle('active', idx === activeDotIndex);
     });
   }
 
@@ -267,6 +261,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function startAuto() { autoSlide = setInterval(next, autoTime); }
   function resetAuto() { clearInterval(autoSlide); startAuto(); }
   startAuto();
+
+  let touchStartX = 0;
+  container.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, {passive: true});
+  container.addEventListener('touchend', e => {
+    const touchEndX = e.changedTouches[0].screenX;
+    if (touchStartX - touchEndX > 50) { next(); resetAuto(); }
+    else if (touchEndX - touchStartX > 50) { prev(); resetAuto(); }
+  }, {passive: true});
 });
 </script>
 
@@ -274,25 +276,26 @@ document.addEventListener('DOMContentLoaded', () => {
 {
   "name": "Hero Banner Slider",
   "settings": [
-    { "type": "header", "content": "Images" },
-    { "type": "image_picker", "id": "image_1", "label": "Image 1" },
-    { "type": "image_picker", "id": "image_2", "label": "Image 2" },
-    { "type": "image_picker", "id": "image_3", "label": "Image 3" },
-    { "type": "header", "content": "Desktop Height" },
+    { "type": "header", "content": "Desktop & Tablet Settings" },
     { "type": "checkbox", "id": "full_height_desktop", "label": "Full Height (100%)", "default": false },
-    { "type": "range", "id": "image_height_desktop", "label": "Height (px)", "min": 300, "max": 800, "step": 10, "default": 600 },
-    { "type": "header", "content": "Tablet Height" },
-    { "type": "checkbox", "id": "full_height_tablet", "label": "Full Height (100%)", "default": false },
-    { "type": "range", "id": "image_height_tablet", "label": "Height (px)", "min": 300, "max": 800, "step": 10, "default": 500 },
-    { "type": "header", "content": "Mobile Height" },
+    { "type": "range", "id": "image_height_desktop", "label": "Height (px)", "min": 300, "max": 1000, "step": 10, "default": 600 },
+    { "type": "range", "id": "arrow_size_desktop", "label": "Arrow Size", "min": 10, "max": 40, "step": 1, "default": 20 },
+    { "type": "header", "content": "Mobile Settings" },
     { "type": "checkbox", "id": "full_height_mobile", "label": "Full Height (100%)", "default": false },
-    { "type": "range", "id": "image_height_mobile", "label": "Height (px)", "min": 200, "max": 600, "step": 10, "default": 400 },
-    { "type": "header", "content": "Arrow Navigation" },
-    { "type": "range", "id": "arrow_size_mobile", "label": "Mobile Arrow Size", "min": 2, "max": 40, "step": 1, "default": 14 },
-    { "type": "range", "id": "arrow_size_tablet", "label": "Tablet Arrow Size", "min": 2, "max": 40, "step": 1, "default": 16 },
-    { "type": "range", "id": "arrow_size_desktop", "label": "Desktop Arrow Size", "min": 2, "max": 40, "step": 1, "default": 20 },
+    { "type": "range", "id": "image_height_mobile", "label": "Height (px)", "min": 200, "max": 800, "step": 10, "default": 400 },
+    { "type": "range", "id": "arrow_size_mobile", "label": "Arrow Size", "min": 10, "max": 40, "step": 1, "default": 14 },
+    { "type": "header", "content": "General Settings" },
     { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#f8f6f6" },
     { "type": "range", "id": "auto_time", "label": "Auto Slide (Sec)", "min": 2, "max": 10, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Slide Image" }
+      ]
+    }
   ],
   "presets": [{ "name": "Hero Banner Slider" }]
 }
@@ -488,7 +491,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (isTransitioning && animate) return;
     isTransitioning = true;
     track.style.transition = animate ? 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)' : 'none';
-    track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+    track.style.transform = "translateX(-" + (currentIndex * 100) + "%)";
   }
 
   function next() {
