@@ -53,7 +53,7 @@ export default function PortfolioHeroSection() {
 
             <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-xl">
               {[
-                { value: "3+", label: "Years Experience" },
+                { value: "5+", label: "Years Experience" },
                 { value: "12+", label: "Projects Delivered" },
                 { value: "100%", label: "Responsive Design" },
               ].map((item) => (

@@ -31,7 +31,7 @@ export default function PortfolioAboutSection() {
                 <p className="text-xs text-zinc-600 mt-1">Projects Delivered</p>
               </div>
               <div className="rounded-md border border-zinc-200 bg-zinc-50 px-4 py-3">
-                <p className="text-xl font-black text-zinc-900">3+</p>
+                <p className="text-xl font-black text-zinc-900">5+</p>
                 <p className="text-xs text-zinc-600 mt-1">Years Experience</p>
               </div>
               <div className="rounded-md border border-zinc-200 bg-zinc-50 px-4 py-3">
