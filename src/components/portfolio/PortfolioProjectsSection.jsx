@@ -24,21 +24,6 @@ const projectData = [
     title: "Lawyer Portfolio",
     link: "https://lawyer-portfolio-gilt.vercel.app/",
   },
-  {
-    imgSrc: "/Project_Nine.png",
-    title: "Photography",
-    link: "https://photography-ruddy.vercel.app/",
-  },
-  {
-    imgSrc: "/project_one.png",
-    title: "UI Components",
-    link: "https://ui-components-sooty.vercel.app/",
-  },
-  {
-    imgSrc: "/Project_Ten.png",
-    title: "BootStrap Template",
-    link: "https://ui-tasks.vercel.app/projects/shopper/shopper-template.html",
-  },
 ];
 
 export default function PortfolioProjectsSection() {

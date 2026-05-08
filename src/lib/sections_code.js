@@ -1,3 +1,180 @@
+export const Announcement_Bar_Slider = `
+{%- style -%}
+  .announcement-bar-{{ section.id }} {
+    width: 100%;
+    background: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    overflow: hidden;
+  }
+
+  .announcement-bar-{{ section.id }} .announcement-track {
+    display: flex;
+    transition: transform 450ms ease;
+  }
+
+  .announcement-bar-{{ section.id }} .announcement-slide {
+    min-width: 100%;
+    padding: {{ section.settings.padding_y }}px 48px;
+    text-align: center;
+    font-size: {{ section.settings.font_size }}px;
+    font-weight: {{ section.settings.font_weight }};
+    line-height: 1.35;
+  }
+
+  .announcement-bar-{{ section.id }} .announcement-slide a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .announcement-bar-{{ section.id }} .announcement-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .announcement-bar-{{ section.id }} .announcement-prev {
+    left: 12px;
+  }
+
+  .announcement-bar-{{ section.id }} .announcement-next {
+    right: 12px;
+  }
+
+  .announcement-bar-{{ section.id }} .announcement-inner {
+    position: relative;
+  }
+
+  @media (max-width: 749px) {
+    .announcement-bar-{{ section.id }} .announcement-slide {
+      padding-left: 40px;
+      padding-right: 40px;
+      font-size: {{ section.settings.font_size_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="announcement-bar-{{ section.id }}">
+  <div class="announcement-inner">
+    <div class="announcement-track" data-announcement-track>
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="announcement-slide" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+            {%- else -%}
+              {{ block.settings.text }}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="announcement-slide">{{ section.settings.fallback_text }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 1 -%}
+      <button class="announcement-nav announcement-prev" type="button" aria-label="Previous announcement" data-announcement-prev>
+        &#8249;
+      </button>
+      <button class="announcement-nav announcement-next" type="button" aria-label="Next announcement" data-announcement-next>
+        &#8250;
+      </button>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.querySelector('.announcement-bar-{{ section.id }}');
+    if (!root) return;
+
+    const track = root.querySelector('[data-announcement-track]');
+    const slides = root.querySelectorAll('.announcement-slide');
+    const prev = root.querySelector('[data-announcement-prev]');
+    const next = root.querySelector('[data-announcement-next]');
+    const autoplay = {{ section.settings.autoplay | json }};
+    const interval = {{ section.settings.autoplay_speed | times: 1000 }};
+    let index = 0;
+    let timer;
+
+    function showSlide(nextIndex) {
+      if (!track || slides.length < 2) return;
+      index = (nextIndex + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + index * 100 + '%)';
+    }
+
+    function resetTimer() {
+      if (!autoplay || slides.length < 2) return;
+      clearInterval(timer);
+      timer = setInterval(() => showSlide(index + 1), interval);
+    }
+
+    prev?.addEventListener('click', () => {
+      showSlide(index - 1);
+      resetTimer();
+    });
+
+    next?.addEventListener('click', () => {
+      showSlide(index + 1);
+      resetTimer();
+    });
+
+    resetTimer();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Announcement Bar Slider",
+  "settings": [
+    { "type": "text", "id": "fallback_text", "label": "Fallback text", "default": "Free shipping on orders over $75" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#111827" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "range", "id": "padding_y", "min": 6, "max": 24, "step": 1, "unit": "px", "label": "Vertical padding", "default": 10 },
+    { "type": "range", "id": "font_size", "min": 10, "max": 24, "step": 1, "unit": "px", "label": "Desktop font size", "default": 14 },
+    { "type": "range", "id": "font_size_mobile", "min": 10, "max": 20, "step": 1, "unit": "px", "label": "Mobile font size", "default": 13 },
+    { "type": "select", "id": "font_weight", "label": "Font weight", "options": [
+      { "value": "400", "label": "Regular" },
+      { "value": "500", "label": "Medium" },
+      { "value": "600", "label": "Semi-bold" },
+      { "value": "700", "label": "Bold" }
+    ], "default": "500" },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
+    { "type": "range", "id": "autoplay_speed", "min": 2, "max": 10, "step": 1, "unit": "s", "label": "Autoplay speed", "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping on orders over $75" },
+        { "type": "url", "id": "link", "label": "Optional link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar Slider",
+      "blocks": [
+        { "type": "announcement" },
+        { "type": "announcement", "settings": { "text": "New styles just landed" } },
+        { "type": "announcement", "settings": { "text": "Easy returns within 30 days" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+`;
+
 export const Custom_Hero_Banner = `
  {% assign section_id = section.id %}
 
